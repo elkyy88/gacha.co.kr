@@ -3,6 +3,9 @@
    - "창업 문의", "창업 문의하기", "구매 문의하기" 버튼을 누르면 팝업이 열립니다.
    - 접수 연결: 아래 FORM 설정에 구글 설문지 주소와 항목 ID를 넣으면
      팝업에서 보낸 내용이 설문지(= 구글 시트)로 자동 저장됩니다.
+   - 알림 메일: 접수와 동시에 MAIL 설정의 주소(elkyy@naver.com)로 메일이 갑니다.
+     (무료 메일 전달 서비스 FormSubmit 사용 — 처음 한 번은 그 주소로 온 확인 메일의
+      'Activate Form'을 눌러야 전달이 시작됩니다.)
    ============================================================ */
 (function () {
   'use strict';
@@ -13,6 +16,8 @@
     /* 설문지 각 질문의 항목 ID (휴대폰 번호 / 성함 또는 회사명 / 문의 종류 / 문의 페이지) */
     fields: { phone: 'entry.1053297654', name: 'entry.1740194914', type: 'entry.349837658', page: 'entry.1700384703' }
   };
+  /* 문의 알림 메일 — 문의가 들어올 때마다 이 주소로 휴대폰 번호·성함이 담긴 메일이 바로 갑니다. */
+  var MAIL = { to: 'elkyy@naver.com', endpoint: 'https://formsubmit.co/ajax/elkyy@naver.com' };
   /* claude.ai 미리보기 주소에서는 보안 제한으로 뒤에서 조용히 보내는 방식이 막혀 있어,
      구글 설문지의 '응답이 기록되었습니다' 페이지를 새 창으로 열어 접수합니다.
      실제 호스팅(자체 도메인)에 올리면 새 창 없이 조용히 전송됩니다. */
@@ -315,9 +320,40 @@
     return body;
   }
 
+  /* 구글 설문지에 저장 */
+  function sendForm(data) {
+    if (!FORM.action) return Promise.resolve(false);
+    return fetch(FORM.action, { method: 'POST', mode: 'no-cors', body: encode(data) })
+      .then(function () { return true; }, function () { return false; });
+  }
+
+  /* 알림 메일 (FormSubmit → MAIL.to) */
+  function sendMail(data) {
+    if (!MAIL.endpoint || PREVIEW_HOST) return Promise.resolve(false);
+    var when = '';
+    try { when = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }); } catch (e) { when = String(new Date()); }
+    var body = {
+      _subject: '[홈페이지 ' + data.type + '] ' + data.name + ' ' + data.phone,
+      _template: 'table',
+      _captcha: 'false'
+    };
+    body['문의 종류'] = data.type;
+    body['휴대폰 번호'] = data.phone;
+    body['성함 또는 회사명'] = data.name;
+    body['보낸 페이지'] = data.page;
+    body['접수 시각'] = when;
+    return fetch(MAIL.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.ok; }, function () { return false; });
+  }
+
+  /* 둘 중 하나라도 되면 접수 완료로 봄 */
   function send(data) {
-    if (!FORM.action) return Promise.resolve();
-    return fetch(FORM.action, { method: 'POST', mode: 'no-cors', body: encode(data) });
+    return Promise.all([sendForm(data), sendMail(data)]).then(function (r) {
+      if (!r[0] && !r[1]) throw new Error('send failed');
+    });
   }
 
   function closeMobileNav() {
