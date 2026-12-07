@@ -4,8 +4,7 @@
    - 접수 연결: 아래 FORM 설정에 구글 설문지 주소와 항목 ID를 넣으면
      팝업에서 보낸 내용이 설문지(= 구글 시트)로 자동 저장됩니다.
    - 알림 메일: 접수와 동시에 MAIL 설정의 주소(elkyy@naver.com)로 메일이 갑니다.
-     (무료 메일 전달 서비스 FormSubmit 사용 — 처음 한 번은 그 주소로 온 확인 메일의
-      'Activate Form'을 눌러야 전달이 시작됩니다.)
+     (무료 메일 전달 서비스 Web3Forms 사용 — key 는 elkyy@naver.com 으로 받은 접속 키)
    ============================================================ */
 (function () {
   'use strict';
@@ -17,7 +16,7 @@
     fields: { phone: 'entry.1053297654', name: 'entry.1740194914', type: 'entry.349837658', page: 'entry.1700384703' }
   };
   /* 문의 알림 메일 — 문의가 들어올 때마다 이 주소로 휴대폰 번호·성함이 담긴 메일이 바로 갑니다. */
-  var MAIL = { to: 'elkyy@naver.com', endpoint: 'https://formsubmit.co/ajax/elkyy@naver.com' };
+  var MAIL = { to: 'elkyy@naver.com', endpoint: 'https://api.web3forms.com/submit', key: '377603d0-1314-4296-adb9-e9a12af36108' };
   /* claude.ai 미리보기 주소에서는 보안 제한으로 뒤에서 조용히 보내는 방식이 막혀 있어,
      구글 설문지의 '응답이 기록되었습니다' 페이지를 새 창으로 열어 접수합니다.
      실제 호스팅(자체 도메인)에 올리면 새 창 없이 조용히 전송됩니다. */
@@ -327,15 +326,15 @@
       .then(function () { return true; }, function () { return false; });
   }
 
-  /* 알림 메일 (FormSubmit → MAIL.to) */
+  /* 알림 메일 (Web3Forms → MAIL.to) */
   function sendMail(data) {
-    if (!MAIL.endpoint || PREVIEW_HOST) return Promise.resolve(false);
+    if (!MAIL.key || PREVIEW_HOST) return Promise.resolve(false);
     var when = '';
     try { when = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }); } catch (e) { when = String(new Date()); }
     var body = {
-      _subject: '[홈페이지 ' + data.type + '] ' + data.name + ' ' + data.phone,
-      _template: 'table',
-      _captcha: 'false'
+      access_key: MAIL.key,
+      subject: '[홈페이지 ' + data.type + '] ' + data.name + ' ' + data.phone,
+      from_name: '미디어캡슐 홈페이지'
     };
     body['문의 종류'] = data.type;
     body['휴대폰 번호'] = data.phone;
@@ -346,7 +345,9 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(body)
-    }).then(function (r) { return r.ok; }, function () { return false; });
+    }).then(function (r) {
+      return r.json().then(function (j) { return !!(j && j.success); }, function () { return r.ok; });
+    }, function () { return false; });
   }
 
   /* 둘 중 하나라도 되면 접수 완료로 봄 */
