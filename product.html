@@ -538,7 +538,8 @@ th{background:var(--tint);color:var(--brand-ink)}
       spec.innerHTML=rows.map(function(r){ return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'; }).join('');
       var PHOTO=ORDER.main;
       var page = idx<PHOTO ? Math.floor(idx/24)+1 : Math.ceil(PHOTO/24)+Math.floor((idx-PHOTO)/24)+1;  // 목록과 같은 페이지 나누기
-      document.getElementById('back').href='toys.html'+(page>1?'#page='+page:'');
+      var kept=''; try{ kept=sessionStorage.getItem('mc-list')||''; }catch(e){}   // 분류를 골라 보던 중이면 그 목록으로
+      document.getElementById('back').href='toys.html'+(/^#[\w=&]+$/.test(kept)?kept:(page>1?'#page='+page:''));
       var prev=idx>0?PRODUCTS[idx-1]:null, next=idx<PRODUCTS.length-1?PRODUCTS[idx+1]:null;
       pn.innerHTML=(prev?'<a class="prev" href="product.html#id='+encodeURIComponent(prev.id)+'"><span>‹ 이전 상품</span><b>'+esc(prev.name)+'</b></a>':'<a class="prev off"></a>')
                  +(next?'<a class="next" href="product.html#id='+encodeURIComponent(next.id)+'"><span>다음 상품 ›</span><b>'+esc(next.name)+'</b></a>':'<a class="next off"></a>');
