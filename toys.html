@@ -573,11 +573,12 @@ html:not(.js) .toy-tabs,html:not(.js) .toy-sub,html:not(.js) .toy-count{display:
     'new':{name:'신상품',base:isNew,sort:function(x,y){ return photoLast(x,y)||(x.date<y.date?1:x.date>y.date?-1:0); },
       subs:MONTHS.map(function(m){ return ['m'+m.replace('-',''),Number(m.slice(5))+'월',function(p){ return (p.date||'').slice(0,7)===m; }]; })},
     'hot':{name:'인기상품',base:isHot,sort:function(x,y){ return x.hot-y.hot; },
-      subs:[['top10','TOP 10',function(p){ return p.hot<=10; }]].concat(CHAR.filter(function(c){ return ALL.filter(function(p){ return isHot(p)&&c[2](p); }).length>1; }))},
+      only:true,   // '전체' 칸 없이 세 가지로만 나눔
+      subs:[['top10','TOP 10',function(p){ return p.hot<=10; }],['kidult','키덜트',function(p){ return !(p.age<14); }],['kids','아동',function(p){ return p.age<14; }]]},
     'brand':{name:'브랜드별',base:any,subs:BRAND},
     'char':{name:'캐릭터별',base:any,subs:CHAR.concat([['under3000','3천원 이하',function(p){ return Number(p.price)<=3000; }]])}
   };
-  Object.keys(TABS).forEach(function(k){ TABS[k].subs=[['','전체',any]].concat(TABS[k].subs); });
+  Object.keys(TABS).forEach(function(k){ if(!TABS[k].only) TABS[k].subs=[['','전체',any]].concat(TABS[k].subs); });
   var tab='', sub='';
   var tabsBox=document.getElementById('toy-tabs'), subBox=document.getElementById('toy-sub'), chipBox=document.getElementById('sub-chips');
   var tiles=[].slice.call(tabsBox.querySelectorAll('.toy-tab'));
@@ -589,7 +590,7 @@ html:not(.js) .toy-tabs,html:not(.js) .toy-sub,html:not(.js) .toy-count{display:
       :k==='char'?['산리오','포켓몬','미니언즈'].map(function(v){ return ALL.filter(function(p){ return p.cat===v&&p.img; })[0]; })
       :pickList(k,'').filter(function(p){ return p.img; }).slice(0,3);
     b.querySelector('.pics').innerHTML=a.filter(Boolean).map(function(p){ return '<img src="'+esc(p.thumb||p.img)+'" alt="" width="68" height="68">'; }).join('');
-    b.addEventListener('click',function(){ if(tab===k){ tab='';sub=''; } else { tab=k;sub=''; } filter(1); if(tab) subBox.scrollIntoView({block:'nearest',behavior:'smooth'}); });
+    b.addEventListener('click',function(){ if(tab===k){ tab='';sub=''; } else { tab=k;sub=TABS[k].subs[0][0]; } filter(1); if(tab) subBox.scrollIntoView({block:'nearest',behavior:'smooth'}); });
   });
   document.getElementById('sub-all').addEventListener('click',function(){ tab='';sub=''; filter(1); });
   function filter(n){
@@ -601,7 +602,7 @@ html:not(.js) .toy-tabs,html:not(.js) .toy-sub,html:not(.js) .toy-count{display:
       document.getElementById('sub-name').textContent=TABS[tab].name;
       TABS[tab].subs.forEach(function(o){
         var c=pickList(tab,o[0]).length, b=document.createElement('button'); if(!c) return;
-        b.type='button'; b.className='chip'; b.setAttribute('aria-pressed',o[0]===sub?'true':'false'); b.innerHTML=esc(o[1])+' <span>'+c+'</span>';
+        b.type='button'; b.className='chip'; b.setAttribute('aria-pressed',o[0]===sub?'true':'false'); b.innerHTML=esc(o[1])+(o[0]==='top10'?'':' <span>'+c+'</span>');
         b.addEventListener('click',function(){ sub=o[0]; filter(1); var f=chipBox.querySelector('[aria-pressed="true"]'); if(f) f.focus({preventScroll:true}); });
         chipBox.appendChild(b);
       });
@@ -615,7 +616,7 @@ html:not(.js) .toy-tabs,html:not(.js) .toy-sub,html:not(.js) .toy-count{display:
   function card(p,i){
     var ph = p.img ? '<div class="ph has-img"><img src="'+esc(p.thumb||p.img)+'" alt="'+esc(p.name)+'" loading="lazy"></div>'
                    : '<div class="ph"><div><svg class="cap-ico'+variants[i%3]+'" aria-hidden="true"><use href="#cap"/></svg>사진 준비 중</div></div>';
-    if(tab==='hot'&&p.hot<=10) ph=ph.replace(/<\/div>$/,'<span class="rank">'+p.hot+'</span></div>');
+    if(tab==='hot'&&sub==='top10') ph=ph.replace(/<\/div>$/,'<span class="rank">'+p.hot+'</span></div>');
     return '<a class="product" href="'+(p.u?'item/'+p.u+'.html':'product.html#id='+encodeURIComponent(p.id))+'">'+ph+'<div class="body"><h3>'+esc(p.name)+'</h3></div></a>';   // 가격은 표시하지 않음 (업체용 카탈로그에서만 표시)
   }
   function show(n,scroll){
