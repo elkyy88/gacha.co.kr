@@ -7,6 +7,8 @@
 <!-- SEO -->
 <meta name="robots" content="noindex, follow">
 <!-- /SEO -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
@@ -511,6 +513,7 @@ th{background:var(--tint);color:var(--brand-ink)}
       document.title='상품 상세 — 미디어캡슐';
     } else {
       var p=PRODUCTS[idx];
+      if(p.u){ location.replace('item/'+p.u+'.html'); return; }   // 상품마다 따로 있는 페이지로
       document.title=p.name+' — 미디어캡슐';
       document.getElementById('crumb-name').textContent=p.name;
       document.getElementById('p-name').textContent=p.name;

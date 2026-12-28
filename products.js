@@ -6,6 +6,7 @@
 //   brand: 브랜드별 분류(POP 오른쪽 위 회사명)
 //   cat: 캐릭터별 분류("산리오","포켓몬","귀멸의 칼날","하이큐","주술회전","일본애니"(나머지 애니),"디즈니","톰과 제리","미니언즈","해리포터","토미카","별의 커비","무민","빤쮸토끼","동물", 해당 없으면 "")
 //   hot: 인기상품 순서(1, 2, 3 …) — 최근 3개월 출고량 순. 인기상품이 아니면 hot 없음.
+//   u: 상품 페이지 주소 (item/여기.html — seo 스크립트가 자동으로 넣음)
 //   pin: 첫 페이지 고정 순서(1, 2, 3 …) — 최신 상품 6개 바로 다음에 이 순서로 나옵니다. 고정하지 않을 상품은 pin 없음.
 // - 엑셀 파일을 다시 주시면 이 파일을 통째로 다시 만들어 드립니다.  (생성: 2026-11-13, 200종)
 // - 2026-11-30: 신상 카탈로그 상품 31종을 맨 앞에 추가 (총 231종)
@@ -24,7 +25,8 @@ window.MC_PRODUCTS = [
   "barcode": "455642",
   "code": "700020455642",
   "img": "",
-  "thumb": ""
+  "thumb": "",
+  "u": "455642"
  },
  {
   "id": "600030719463",
@@ -37,7 +39,8 @@ window.MC_PRODUCTS = [
   "barcode": "719463",
   "code": "600030719463",
   "img": "images/products/600030719463.jpg",
-  "thumb": "images/products/600030719463-s.jpg"
+  "thumb": "images/products/600030719463-s.jpg",
+  "u": "719463"
  },
  {
   "id": "600030719456",
@@ -50,7 +53,8 @@ window.MC_PRODUCTS = [
   "barcode": "719456",
   "code": "600030719456",
   "img": "",
-  "thumb": ""
+  "thumb": "",
+  "u": "719456"
  },
  {
   "id": "800020335953",
@@ -63,7 +67,8 @@ window.MC_PRODUCTS = [
   "barcode": "335953",
   "code": "800020335953",
   "img": "images/products/800020335953.jpg",
-  "thumb": "images/products/800020335953-s.jpg"
+  "thumb": "images/products/800020335953-s.jpg",
+  "u": "335953"
  },
  {
   "id": "450040719128",
@@ -76,7 +81,8 @@ window.MC_PRODUCTS = [
   "barcode": "719128",
   "code": "450040719128",
   "img": "",
-  "thumb": ""
+  "thumb": "",
+  "u": "719128"
  },
  {
   "id": "400050122301",
@@ -89,7 +95,8 @@ window.MC_PRODUCTS = [
   "barcode": "2026122301",
   "code": "400050122301",
   "img": "images/products/400050122301.jpg",
-  "thumb": "images/products/400050122301-s.jpg"
+  "thumb": "images/products/400050122301-s.jpg",
+  "u": "2026122301"
  },
  {
   "id": "400040051524",
@@ -102,7 +109,8 @@ window.MC_PRODUCTS = [
   "barcode": "051524",
   "code": "400040051524",
   "img": "images/products/400040051524.jpg",
-  "thumb": "images/products/400040051524-s.jpg"
+  "thumb": "images/products/400040051524-s.jpg",
+  "u": "051524"
  },
  {
   "id": "500030905971",
@@ -115,7 +123,8 @@ window.MC_PRODUCTS = [
   "barcode": "905971",
   "code": "500030905971",
   "img": "images/products/500030905971.jpg",
-  "thumb": "images/products/500030905971-s.jpg"
+  "thumb": "images/products/500030905971-s.jpg",
+  "u": "905971"
  },
  {
   "id": "500030905216",
@@ -128,7 +137,8 @@ window.MC_PRODUCTS = [
   "barcode": "905216",
   "code": "500030905216",
   "img": "images/products/500030905216.jpg",
-  "thumb": "images/products/500030905216-s.jpg"
+  "thumb": "images/products/500030905216-s.jpg",
+  "u": "905216"
  },
  {
   "id": "500030904479",
@@ -141,7 +151,8 @@ window.MC_PRODUCTS = [
   "barcode": "904479",
   "code": "500030904479",
   "img": "images/products/500030904479.jpg",
-  "thumb": "images/products/500030904479-s.jpg"
+  "thumb": "images/products/500030904479-s.jpg",
+  "u": "904479"
  },
  {
   "id": "500030903717",
@@ -154,7 +165,8 @@ window.MC_PRODUCTS = [
   "barcode": "903717",
   "code": "500030903717",
   "img": "images/products/500030903717.jpg",
-  "thumb": "images/products/500030903717-s.jpg"
+  "thumb": "images/products/500030903717-s.jpg",
+  "u": "903717"
  },
  {
   "id": "500030903410",
@@ -167,7 +179,8 @@ window.MC_PRODUCTS = [
   "barcode": "903410",
   "code": "500030903410",
   "img": "images/products/500030903410.jpg",
-  "thumb": "images/products/500030903410-s.jpg"
+  "thumb": "images/products/500030903410-s.jpg",
+  "u": "903410"
  },
  {
   "id": "500030903137",
@@ -180,7 +193,8 @@ window.MC_PRODUCTS = [
   "barcode": "903137",
   "code": "500030903137",
   "img": "images/products/500030903137.jpg",
-  "thumb": "images/products/500030903137-s.jpg"
+  "thumb": "images/products/500030903137-s.jpg",
+  "u": "903137"
  },
  {
   "id": "400040901577",
@@ -193,7 +207,8 @@ window.MC_PRODUCTS = [
   "barcode": "901577",
   "code": "400040901577",
   "img": "images/products/400040901577.jpg",
-  "thumb": "images/products/400040901577-s.jpg"
+  "thumb": "images/products/400040901577-s.jpg",
+  "u": "901577"
  },
  {
   "id": "400040903861",
@@ -206,7 +221,8 @@ window.MC_PRODUCTS = [
   "barcode": "903861",
   "code": "400040903861",
   "img": "images/products/400040903861.jpg",
-  "thumb": "images/products/400040903861-s.jpg"
+  "thumb": "images/products/400040903861-s.jpg",
+  "u": "903861"
  },
  {
   "id": "300050110501",
@@ -219,7 +235,8 @@ window.MC_PRODUCTS = [
   "barcode": "2026110501",
   "code": "300050110501",
   "img": "images/products/300050110501.jpg",
-  "thumb": "images/products/300050110501-s.jpg"
+  "thumb": "images/products/300050110501-s.jpg",
+  "u": "2026110501"
  },
  {
   "id": "300050121502",
@@ -232,7 +249,8 @@ window.MC_PRODUCTS = [
   "barcode": "2026121502",
   "code": "300050121502",
   "img": "images/products/300050121502.jpg",
-  "thumb": "images/products/300050121502-s.jpg"
+  "thumb": "images/products/300050121502-s.jpg",
+  "u": "2026121502"
  },
  {
   "id": "3000502121501",
@@ -245,7 +263,8 @@ window.MC_PRODUCTS = [
   "barcode": "2026121501",
   "code": "3000502121501",
   "img": "images/products/3000502121501.jpg",
-  "thumb": "images/products/3000502121501-s.jpg"
+  "thumb": "images/products/3000502121501-s.jpg",
+  "u": "2026121501"
  },
  {
   "id": "500030903663",
@@ -258,7 +277,8 @@ window.MC_PRODUCTS = [
   "barcode": "903663",
   "code": "500030903663",
   "img": "images/products/500030903663.jpg",
-  "thumb": "images/products/500030903663-s.jpg"
+  "thumb": "images/products/500030903663-s.jpg",
+  "u": "903663"
  },
  {
   "id": "200050908217",
@@ -271,7 +291,8 @@ window.MC_PRODUCTS = [
   "barcode": "908217",
   "code": "200050908217",
   "img": "images/products/200050908217.jpg",
-  "thumb": "images/products/200050908217-s.jpg"
+  "thumb": "images/products/200050908217-s.jpg",
+  "u": "908217"
  },
  {
   "id": "400040903991",
@@ -285,7 +306,8 @@ window.MC_PRODUCTS = [
   "code": "400040903991",
   "img": "images/products/400040903991.jpg",
   "thumb": "images/products/400040903991-s.jpg",
-  "hot": 47
+  "hot": 47,
+  "u": "903991"
  },
  {
   "id": "400040903328",
@@ -298,7 +320,8 @@ window.MC_PRODUCTS = [
   "barcode": "903328",
   "code": "400040903328",
   "img": "images/products/400040903328.jpg",
-  "thumb": "images/products/400040903328-s.jpg"
+  "thumb": "images/products/400040903328-s.jpg",
+  "u": "903328"
  },
  {
   "id": "500030910456",
@@ -311,7 +334,8 @@ window.MC_PRODUCTS = [
   "barcode": "910456",
   "code": "500030910456",
   "img": "images/products/500030910456.jpg",
-  "thumb": "images/products/500030910456-s.jpg"
+  "thumb": "images/products/500030910456-s.jpg",
+  "u": "910456"
  },
  {
   "id": "400040098826",
@@ -324,7 +348,8 @@ window.MC_PRODUCTS = [
   "barcode": "098826",
   "code": "400040098826",
   "img": "images/products/400040098826.jpg",
-  "thumb": "images/products/400040098826-s.jpg"
+  "thumb": "images/products/400040098826-s.jpg",
+  "u": "098826"
  },
  {
   "id": "500030095047",
@@ -338,7 +363,8 @@ window.MC_PRODUCTS = [
   "code": "500030095047",
   "img": "images/products/500030095047.jpg",
   "thumb": "images/products/500030095047-s.jpg",
-  "hot": 6
+  "hot": 6,
+  "u": "095047"
  },
  {
   "id": "500030903601",
@@ -352,7 +378,8 @@ window.MC_PRODUCTS = [
   "code": "500030903601",
   "img": "images/products/500030903601.jpg",
   "thumb": "images/products/500030903601-s.jpg",
-  "hot": 10
+  "hot": 10,
+  "u": "903601"
  },
  {
   "id": "600020090646",
@@ -366,7 +393,8 @@ window.MC_PRODUCTS = [
   "code": "600020090646",
   "img": "images/products/600020090646.jpg",
   "thumb": "images/products/600020090646-s.jpg",
-  "hot": 3
+  "hot": 3,
+  "u": "090646"
  },
  {
   "id": "400040098697",
@@ -380,7 +408,8 @@ window.MC_PRODUCTS = [
   "code": "400040098697",
   "img": "images/products/400040098697.jpg",
   "thumb": "images/products/400040098697-s.jpg",
-  "hot": 46
+  "hot": 46,
+  "u": "098697"
  },
  {
   "id": "500030099373",
@@ -393,7 +422,8 @@ window.MC_PRODUCTS = [
   "barcode": "099373",
   "code": "500030099373",
   "img": "images/products/500030099373.jpg",
-  "thumb": "images/products/500030099373-s.jpg"
+  "thumb": "images/products/500030099373-s.jpg",
+  "u": "099373"
  },
  {
   "id": "500030902420",
@@ -406,7 +436,8 @@ window.MC_PRODUCTS = [
   "barcode": "902420",
   "code": "500030902420",
   "img": "images/products/500030902420.jpg",
-  "thumb": "images/products/500030902420-s.jpg"
+  "thumb": "images/products/500030902420-s.jpg",
+  "u": "902420"
  },
  {
   "id": "500030904462",
@@ -419,7 +450,8 @@ window.MC_PRODUCTS = [
   "barcode": "904462",
   "code": "500030904462",
   "img": "images/products/500030904462.jpg",
-  "thumb": "images/products/500030904462-s.jpg"
+  "thumb": "images/products/500030904462-s.jpg",
+  "u": "904462"
  },
  {
   "id": "500030902901",
@@ -432,7 +464,8 @@ window.MC_PRODUCTS = [
   "barcode": "902901",
   "code": "500030902901",
   "img": "images/products/500030902901.jpg",
-  "thumb": "images/products/500030902901-s.jpg"
+  "thumb": "images/products/500030902901-s.jpg",
+  "u": "902901"
  },
  {
   "id": "500030906770",
@@ -445,7 +478,8 @@ window.MC_PRODUCTS = [
   "barcode": "906770",
   "code": "500030906770",
   "img": "images/products/500030906770.jpg",
-  "thumb": "images/products/500030906770-s.jpg"
+  "thumb": "images/products/500030906770-s.jpg",
+  "u": "906770"
  },
  {
   "id": "500030906671",
@@ -458,7 +492,8 @@ window.MC_PRODUCTS = [
   "barcode": "906671",
   "code": "500030906671",
   "img": "images/products/500030906671.jpg",
-  "thumb": "images/products/500030906671-s.jpg"
+  "thumb": "images/products/500030906671-s.jpg",
+  "u": "906671"
  },
  {
   "id": "500030904837",
@@ -471,7 +506,8 @@ window.MC_PRODUCTS = [
   "barcode": "904837",
   "code": "500030904837",
   "img": "images/products/500030904837.jpg",
-  "thumb": "images/products/500030904837-s.jpg"
+  "thumb": "images/products/500030904837-s.jpg",
+  "u": "904837"
  },
  {
   "id": "500030086113",
@@ -485,7 +521,8 @@ window.MC_PRODUCTS = [
   "code": "500030086113",
   "img": "images/products/500030086113.jpg",
   "thumb": "images/products/500030086113-s.jpg",
-  "hot": 36
+  "hot": 36,
+  "u": "086113"
  },
  {
   "id": "400040901140",
@@ -498,7 +535,8 @@ window.MC_PRODUCTS = [
   "barcode": "901140",
   "code": "400040901140",
   "img": "images/products/400040901140.jpg",
-  "thumb": "images/products/400040901140-s.jpg"
+  "thumb": "images/products/400040901140-s.jpg",
+  "u": "901140"
  },
  {
   "id": "400040099038",
@@ -511,7 +549,8 @@ window.MC_PRODUCTS = [
   "barcode": "099038",
   "code": "400040099038",
   "img": "images/products/400040099038.jpg",
-  "thumb": "images/products/400040099038-s.jpg"
+  "thumb": "images/products/400040099038-s.jpg",
+  "u": "099038"
  },
  {
   "id": "500030099137",
@@ -524,7 +563,8 @@ window.MC_PRODUCTS = [
   "barcode": "099137",
   "code": "500030099137",
   "img": "images/products/500030099137.jpg",
-  "thumb": "images/products/500030099137-s.jpg"
+  "thumb": "images/products/500030099137-s.jpg",
+  "u": "099137"
  },
  {
   "id": "400040906633",
@@ -537,7 +577,8 @@ window.MC_PRODUCTS = [
   "barcode": "906633",
   "code": "400040906633",
   "img": "images/products/400040906633.jpg",
-  "thumb": "images/products/400040906633-s.jpg"
+  "thumb": "images/products/400040906633-s.jpg",
+  "u": "906633"
  },
  {
   "id": "500030099595",
@@ -550,7 +591,8 @@ window.MC_PRODUCTS = [
   "barcode": "099595",
   "code": "500030099595",
   "img": "images/products/500030099595.jpg",
-  "thumb": "images/products/500030099595-s.jpg"
+  "thumb": "images/products/500030099595-s.jpg",
+  "u": "099595"
  },
  {
   "id": "500030097362",
@@ -563,7 +605,8 @@ window.MC_PRODUCTS = [
   "barcode": "097362",
   "code": "500030097362",
   "img": "images/products/500030097362.jpg",
-  "thumb": "images/products/500030097362-s.jpg"
+  "thumb": "images/products/500030097362-s.jpg",
+  "u": "097362"
  },
  {
   "id": "500030900945",
@@ -576,7 +619,8 @@ window.MC_PRODUCTS = [
   "barcode": "900945",
   "code": "500030900945",
   "img": "images/products/500030900945.jpg",
-  "thumb": "images/products/500030900945-s.jpg"
+  "thumb": "images/products/500030900945-s.jpg",
+  "u": "900945"
  },
  {
   "id": "500030906268",
@@ -589,7 +633,8 @@ window.MC_PRODUCTS = [
   "barcode": "906268",
   "code": "500030906268",
   "img": "images/products/500030906268.jpg",
-  "thumb": "images/products/500030906268-s.jpg"
+  "thumb": "images/products/500030906268-s.jpg",
+  "u": "906268"
  },
  {
   "id": "500030099571",
@@ -602,7 +647,8 @@ window.MC_PRODUCTS = [
   "barcode": "099571",
   "code": "500030099571",
   "img": "images/products/500030099571.jpg",
-  "thumb": "images/products/500030099571-s.jpg"
+  "thumb": "images/products/500030099571-s.jpg",
+  "u": "099571"
  },
  {
   "id": "500030900822",
@@ -615,7 +661,8 @@ window.MC_PRODUCTS = [
   "barcode": "900822",
   "code": "500030900822",
   "img": "images/products/500030900822.jpg",
-  "thumb": "images/products/500030900822-s.jpg"
+  "thumb": "images/products/500030900822-s.jpg",
+  "u": "900822"
  },
  {
   "id": "500030901508",
@@ -628,7 +675,8 @@ window.MC_PRODUCTS = [
   "barcode": "901508",
   "code": "500030901508",
   "img": "images/products/500030901508.jpg",
-  "thumb": "images/products/500030901508-s.jpg"
+  "thumb": "images/products/500030901508-s.jpg",
+  "u": "901508"
  },
  {
   "id": "500030094552",
@@ -641,7 +689,8 @@ window.MC_PRODUCTS = [
   "barcode": "094552",
   "code": "500030094552",
   "img": "images/products/500030094552.jpg",
-  "thumb": "images/products/500030094552-s.jpg"
+  "thumb": "images/products/500030094552-s.jpg",
+  "u": "094552"
  },
  {
   "id": "500030902147",
@@ -654,7 +703,8 @@ window.MC_PRODUCTS = [
   "barcode": "902147",
   "code": "500030902147",
   "img": "images/products/500030902147.jpg",
-  "thumb": "images/products/500030902147-s.jpg"
+  "thumb": "images/products/500030902147-s.jpg",
+  "u": "902147"
  },
  {
   "id": "400040098284",
@@ -667,7 +717,8 @@ window.MC_PRODUCTS = [
   "barcode": "098284",
   "code": "400040098284",
   "img": "images/products/400040098284.jpg",
-  "thumb": "images/products/400040098284-s.jpg"
+  "thumb": "images/products/400040098284-s.jpg",
+  "u": "098284"
  },
  {
   "id": "500030097041",
@@ -680,7 +731,8 @@ window.MC_PRODUCTS = [
   "barcode": "097041",
   "code": "500030097041",
   "img": "images/products/500030097041.jpg",
-  "thumb": "images/products/500030097041-s.jpg"
+  "thumb": "images/products/500030097041-s.jpg",
+  "u": "097041"
  },
  {
   "id": "400040901959",
@@ -693,7 +745,8 @@ window.MC_PRODUCTS = [
   "barcode": "901959",
   "code": "400040901959",
   "img": "images/products/400040901959.jpg",
-  "thumb": "images/products/400040901959-s.jpg"
+  "thumb": "images/products/400040901959-s.jpg",
+  "u": "901959"
  },
  {
   "id": "400040903885",
@@ -706,7 +759,8 @@ window.MC_PRODUCTS = [
   "barcode": "903885",
   "code": "400040903885",
   "img": "images/products/400040903885.jpg",
-  "thumb": "images/products/400040903885-s.jpg"
+  "thumb": "images/products/400040903885-s.jpg",
+  "u": "903885"
  },
  {
   "id": "400040906480",
@@ -719,7 +773,8 @@ window.MC_PRODUCTS = [
   "barcode": "906480",
   "code": "400040906480",
   "img": "images/products/400040906480.jpg",
-  "thumb": "images/products/400040906480-s.jpg"
+  "thumb": "images/products/400040906480-s.jpg",
+  "u": "906480"
  },
  {
   "id": "400040905841",
@@ -732,7 +787,8 @@ window.MC_PRODUCTS = [
   "barcode": "905841",
   "code": "400040905841",
   "img": "images/products/400040905841.jpg",
-  "thumb": "images/products/400040905841-s.jpg"
+  "thumb": "images/products/400040905841-s.jpg",
+  "u": "905841"
  },
  {
   "id": "400040058318",
@@ -746,7 +802,8 @@ window.MC_PRODUCTS = [
   "code": "",
   "img": "images/products/400040058318.jpg",
   "thumb": "images/products/400040058318-s.jpg",
-  "hot": 17
+  "hot": 17,
+  "u": "058318"
  },
  {
   "id": "500030094156",
@@ -759,7 +816,8 @@ window.MC_PRODUCTS = [
   "barcode": "094156",
   "code": "500030094156",
   "img": "images/products/500030094156.jpg",
-  "thumb": "images/products/500030094156-s.jpg"
+  "thumb": "images/products/500030094156-s.jpg",
+  "u": "094156"
  },
  {
   "id": "400040098710",
@@ -773,7 +831,8 @@ window.MC_PRODUCTS = [
   "code": "400040098710",
   "img": "images/products/400040098710.jpg",
   "thumb": "images/products/400040098710-s.jpg",
-  "hot": 19
+  "hot": 19,
+  "u": "098710"
  },
  {
   "id": "400040098840",
@@ -786,7 +845,8 @@ window.MC_PRODUCTS = [
   "barcode": "098840",
   "code": "400040098840",
   "img": "images/products/400040098840.jpg",
-  "thumb": "images/products/400040098840-s.jpg"
+  "thumb": "images/products/400040098840-s.jpg",
+  "u": "098840"
  },
  {
   "id": "400040099687",
@@ -799,7 +859,8 @@ window.MC_PRODUCTS = [
   "barcode": "099687",
   "code": "400040099687",
   "img": "images/products/400040099687.jpg",
-  "thumb": "images/products/400040099687-s.jpg"
+  "thumb": "images/products/400040099687-s.jpg",
+  "u": "099687"
  },
  {
   "id": "400040083831",
@@ -813,7 +874,8 @@ window.MC_PRODUCTS = [
   "code": "400040083831",
   "img": "images/products/400040083831.jpg",
   "thumb": "images/products/400040083831-s.jpg",
-  "hot": 23
+  "hot": 23,
+  "u": "083181"
  },
  {
   "id": "600020092954",
@@ -826,7 +888,8 @@ window.MC_PRODUCTS = [
   "barcode": "092954",
   "code": "600020092954",
   "img": "images/products/600020092954.jpg",
-  "thumb": "images/products/600020092954-s.jpg"
+  "thumb": "images/products/600020092954-s.jpg",
+  "u": "092954"
  },
  {
   "id": "20261104085507",
@@ -840,7 +903,8 @@ window.MC_PRODUCTS = [
   "code": "400050MC001",
   "img": "images/products/20261104085507.jpg",
   "thumb": "images/products/20261104085507-s.jpg",
-  "hot": 20
+  "hot": 20,
+  "u": "MC001"
  },
  {
   "id": "20261103174102",
@@ -854,7 +918,8 @@ window.MC_PRODUCTS = [
   "code": "500030097287",
   "img": "images/products/20261103174102.jpg",
   "thumb": "images/products/20261103174102-s.jpg",
-  "hot": 48
+  "hot": 48,
+  "u": "097287"
  },
  {
   "id": "20261102134641",
@@ -867,7 +932,8 @@ window.MC_PRODUCTS = [
   "barcode": "429841",
   "code": "",
   "img": "images/products/20261102134641.jpg",
-  "thumb": "images/products/20261102134641-s.jpg"
+  "thumb": "images/products/20261102134641-s.jpg",
+  "u": "429841"
  },
  {
   "id": "20261102134143",
@@ -880,7 +946,8 @@ window.MC_PRODUCTS = [
   "barcode": "719111",
   "code": "600030719111",
   "img": "images/products/20261102134143.jpg",
-  "thumb": "images/products/20261102134143-s.jpg"
+  "thumb": "images/products/20261102134143-s.jpg",
+  "u": "719111"
  },
  {
   "id": "20261102133641",
@@ -894,7 +961,8 @@ window.MC_PRODUCTS = [
   "code": "",
   "img": "images/products/20261102133641.jpg",
   "thumb": "images/products/20261102133641-s.jpg",
-  "hot": 5
+  "hot": 5,
+  "u": "719074"
  },
  {
   "id": "20261102133408",
@@ -908,7 +976,8 @@ window.MC_PRODUCTS = [
   "code": "600030719043",
   "img": "images/products/20261102133408.jpg",
   "thumb": "images/products/20261102133408-s.jpg",
-  "hot": 9
+  "hot": 9,
+  "u": "719043"
  },
  {
   "id": "20261020132523",
@@ -921,7 +990,8 @@ window.MC_PRODUCTS = [
   "barcode": "904271",
   "code": "500030904271",
   "img": "images/products/20261020132523.jpg",
-  "thumb": "images/products/20261020132523-s.jpg"
+  "thumb": "images/products/20261020132523-s.jpg",
+  "u": "904271"
  },
  {
   "id": "20261019120906",
@@ -935,7 +1005,8 @@ window.MC_PRODUCTS = [
   "code": "500030090257",
   "img": "images/products/20261019120906.jpg",
   "thumb": "images/products/20261019120906-s.jpg",
-  "hot": 1
+  "hot": 1,
+  "u": "90257"
  },
  {
   "id": "20261019120519",
@@ -949,7 +1020,8 @@ window.MC_PRODUCTS = [
   "code": "500030905919",
   "img": "images/products/20261019120519.jpg",
   "thumb": "images/products/20261019120519-s.jpg",
-  "hot": 4
+  "hot": 4,
+  "u": "905919"
  },
  {
   "id": "20261016110500",
@@ -962,7 +1034,8 @@ window.MC_PRODUCTS = [
   "barcode": "20261016",
   "code": "3000500029",
   "img": "images/products/20261016110500.jpg",
-  "thumb": "images/products/20261016110500-s.jpg"
+  "thumb": "images/products/20261016110500-s.jpg",
+  "u": "20261016"
  },
  {
   "id": "20261016105647",
@@ -976,7 +1049,8 @@ window.MC_PRODUCTS = [
   "code": "600030718893",
   "img": "images/products/20261016105647.jpg",
   "thumb": "images/products/20261016105647-s.jpg",
-  "hot": 7
+  "hot": 7,
+  "u": "718893"
  },
  {
   "id": "20261016105024",
@@ -990,7 +1064,8 @@ window.MC_PRODUCTS = [
   "code": "600030718763",
   "img": "images/products/20261016105024.jpg",
   "thumb": "images/products/20261016105024-s.jpg",
-  "hot": 38
+  "hot": 38,
+  "u": "718763"
  },
  {
   "id": "20261016104601",
@@ -1004,7 +1079,8 @@ window.MC_PRODUCTS = [
   "code": "600030718534",
   "img": "images/products/20261016104601.jpg",
   "thumb": "images/products/20261016104601-s.jpg",
-  "hot": 2
+  "hot": 2,
+  "u": "718534"
  },
  {
   "id": "20261015130211",
@@ -1018,7 +1094,8 @@ window.MC_PRODUCTS = [
   "code": "200050084447-r",
   "img": "images/products/20261015130211.jpg",
   "thumb": "images/products/20261015130211-s.jpg",
-  "hot": 26
+  "hot": 26,
+  "u": "20261015130211"
  },
  {
   "id": "20261015113556",
@@ -1031,7 +1108,8 @@ window.MC_PRODUCTS = [
   "barcode": "905230",
   "code": "400040905230",
   "img": "images/products/20261015113556.jpg",
-  "thumb": "images/products/20261015113556-s.jpg"
+  "thumb": "images/products/20261015113556-s.jpg",
+  "u": "905230"
  },
  {
   "id": "20261015113233",
@@ -1044,7 +1122,8 @@ window.MC_PRODUCTS = [
   "barcode": "099762",
   "code": "400040099762",
   "img": "images/products/20261015113233.jpg",
-  "thumb": "images/products/20261015113233-s.jpg"
+  "thumb": "images/products/20261015113233-s.jpg",
+  "u": "099762"
  },
  {
   "id": "20261015112959",
@@ -1057,7 +1136,8 @@ window.MC_PRODUCTS = [
   "barcode": "905858",
   "code": "500030905858",
   "img": "images/products/20261015112959.jpg",
-  "thumb": "images/products/20261015112959-s.jpg"
+  "thumb": "images/products/20261015112959-s.jpg",
+  "u": "905858"
  },
  {
   "id": "20261015112645",
@@ -1070,7 +1150,8 @@ window.MC_PRODUCTS = [
   "barcode": "900709",
   "code": "500030900709",
   "img": "images/products/20261015112645.jpg",
-  "thumb": "images/products/20261015112645-s.jpg"
+  "thumb": "images/products/20261015112645-s.jpg",
+  "u": "900709"
  },
  {
   "id": "20261015112130",
@@ -1083,7 +1164,8 @@ window.MC_PRODUCTS = [
   "barcode": "906961",
   "code": "500030906961",
   "img": "images/products/20261015112130.jpg",
-  "thumb": "images/products/20261015112130-s.jpg"
+  "thumb": "images/products/20261015112130-s.jpg",
+  "u": "906961"
  },
  {
   "id": "20261008141641",
@@ -1096,7 +1178,8 @@ window.MC_PRODUCTS = [
   "barcode": "901560",
   "code": "500030901560",
   "img": "images/products/20261008141641.jpg",
-  "thumb": "images/products/20261008141641-s.jpg"
+  "thumb": "images/products/20261008141641-s.jpg",
+  "u": "901560"
  },
  {
   "id": "20260922094034",
@@ -1109,7 +1192,8 @@ window.MC_PRODUCTS = [
   "barcode": "12333",
   "code": "30005012333",
   "img": "",
-  "thumb": ""
+  "thumb": "",
+  "u": "12333"
  },
  {
   "id": "20260922093400",
@@ -1122,7 +1206,8 @@ window.MC_PRODUCTS = [
   "barcode": "12332",
   "code": "20005012332",
   "img": "images/products/20260922093400.jpg",
-  "thumb": "images/products/20260922093400-s.jpg"
+  "thumb": "images/products/20260922093400-s.jpg",
+  "u": "12332"
  },
  {
   "id": "20260914093001",
@@ -1135,7 +1220,8 @@ window.MC_PRODUCTS = [
   "barcode": "086847",
   "code": "600020086847",
   "img": "images/products/20260914093001.jpg",
-  "thumb": "images/products/20260914093001-s.jpg"
+  "thumb": "images/products/20260914093001-s.jpg",
+  "u": "086847"
  },
  {
   "id": "20260914092615",
@@ -1149,7 +1235,8 @@ window.MC_PRODUCTS = [
   "code": "600020900648",
   "img": "images/products/20260914092615.jpg",
   "thumb": "images/products/20260914092615-s.jpg",
-  "hot": 11
+  "hot": 11,
+  "u": "900648"
  },
  {
   "id": "20260914092207",
@@ -1163,7 +1250,8 @@ window.MC_PRODUCTS = [
   "code": "500030093166",
   "img": "images/products/20260914092207.jpg",
   "thumb": "images/products/20260914092207-s.jpg",
-  "hot": 12
+  "hot": 12,
+  "u": "093166"
  },
  {
   "id": "20260904112042",
@@ -1177,7 +1265,8 @@ window.MC_PRODUCTS = [
   "code": "800020378620",
   "img": "images/products/20260904112042.jpg",
   "thumb": "images/products/20260904112042-s.jpg",
-  "hot": 25
+  "hot": 25,
+  "u": "378620"
  },
  {
   "id": "20260904111805",
@@ -1191,7 +1280,8 @@ window.MC_PRODUCTS = [
   "code": "800020378613",
   "img": "images/products/20260904111805.jpg",
   "thumb": "images/products/20260904111805-s.jpg",
-  "hot": 27
+  "hot": 27,
+  "u": "378613"
  },
  {
   "id": "20260904111022",
@@ -1205,7 +1295,8 @@ window.MC_PRODUCTS = [
   "code": "800020437358",
   "img": "images/products/20260904111022.jpg",
   "thumb": "images/products/20260904111022-s.jpg",
-  "hot": 14
+  "hot": 14,
+  "u": "437358"
  },
  {
   "id": "20260904104451",
@@ -1219,7 +1310,8 @@ window.MC_PRODUCTS = [
   "code": "500030901423",
   "img": "images/products/20260904104451.jpg",
   "thumb": "images/products/20260904104451-s.jpg",
-  "hot": 15
+  "hot": 15,
+  "u": "901423"
  },
  {
   "id": "600020093340",
@@ -1233,7 +1325,8 @@ window.MC_PRODUCTS = [
   "code": "600020093340",
   "img": "images/products/600020093340.jpg",
   "thumb": "images/products/600020093340-s.jpg",
-  "hot": 33
+  "hot": 33,
+  "u": "093340"
  },
  {
   "id": "20260903151545",
@@ -1246,7 +1339,8 @@ window.MC_PRODUCTS = [
   "barcode": "426291",
   "code": "700020426291",
   "img": "images/products/20260903151545.jpg",
-  "thumb": "images/products/20260903151545-s.jpg"
+  "thumb": "images/products/20260903151545-s.jpg",
+  "u": "426291"
  },
  {
   "id": "20260903150937",
@@ -1259,7 +1353,8 @@ window.MC_PRODUCTS = [
   "barcode": "424284",
   "code": "700020424284",
   "img": "images/products/20260903150937.jpg",
-  "thumb": "images/products/20260903150937-s.jpg"
+  "thumb": "images/products/20260903150937-s.jpg",
+  "u": "424284"
  },
  {
   "id": "20260825140340",
@@ -1272,7 +1367,8 @@ window.MC_PRODUCTS = [
   "barcode": "903922",
   "code": "500030903922",
   "img": "images/products/20260825140340.jpg",
-  "thumb": "images/products/20260825140340-s.jpg"
+  "thumb": "images/products/20260825140340-s.jpg",
+  "u": "903922"
  },
  {
   "id": "20260825135752",
@@ -1285,7 +1381,8 @@ window.MC_PRODUCTS = [
   "barcode": "098659",
   "code": "500030098659",
   "img": "images/products/20260825135752.jpg",
-  "thumb": "images/products/20260825135752-s.jpg"
+  "thumb": "images/products/20260825135752-s.jpg",
+  "u": "098659"
  },
  {
   "id": "20260825135453",
@@ -1298,7 +1395,8 @@ window.MC_PRODUCTS = [
   "barcode": "900914",
   "code": "500030900914",
   "img": "images/products/20260825135453.jpg",
-  "thumb": "images/products/20260825135453-s.jpg"
+  "thumb": "images/products/20260825135453-s.jpg",
+  "u": "900914"
  },
  {
   "id": "20260825135106",
@@ -1311,7 +1409,8 @@ window.MC_PRODUCTS = [
   "barcode": "901546",
   "code": "500030901546",
   "img": "images/products/20260825135106.jpg",
-  "thumb": "images/products/20260825135106-s.jpg"
+  "thumb": "images/products/20260825135106-s.jpg",
+  "u": "901546"
  },
  {
   "id": "20260825133854",
@@ -1324,7 +1423,8 @@ window.MC_PRODUCTS = [
   "barcode": "901362",
   "code": "500030901362",
   "img": "images/products/20260825133854.jpg",
-  "thumb": "images/products/20260825133854-s.jpg"
+  "thumb": "images/products/20260825133854-s.jpg",
+  "u": "901362"
  },
  {
   "id": "20260825133639",
@@ -1337,7 +1437,8 @@ window.MC_PRODUCTS = [
   "barcode": "099359",
   "code": "500030099359",
   "img": "images/products/20260825133639.jpg",
-  "thumb": "images/products/20260825133639-s.jpg"
+  "thumb": "images/products/20260825133639-s.jpg",
+  "u": "099359"
  },
  {
   "id": "20260825125940",
@@ -1350,7 +1451,8 @@ window.MC_PRODUCTS = [
   "barcode": "900921",
   "code": "500030900921",
   "img": "images/products/20260825125940.jpg",
-  "thumb": "images/products/20260825125940-s.jpg"
+  "thumb": "images/products/20260825125940-s.jpg",
+  "u": "900921"
  },
  {
   "id": "20260825125035",
@@ -1363,7 +1465,8 @@ window.MC_PRODUCTS = [
   "barcode": "905957",
   "code": "500030905957",
   "img": "images/products/20260825125035.jpg",
-  "thumb": "images/products/20260825125035-s.jpg"
+  "thumb": "images/products/20260825125035-s.jpg",
+  "u": "905957"
  },
  {
   "id": "20260825124804",
@@ -1376,7 +1479,8 @@ window.MC_PRODUCTS = [
   "barcode": "905643",
   "code": "400040905643",
   "img": "images/products/20260825124804.jpg",
-  "thumb": "images/products/20260825124804-s.jpg"
+  "thumb": "images/products/20260825124804-s.jpg",
+  "u": "905643"
  },
  {
   "id": "20260825124448",
@@ -1390,7 +1494,8 @@ window.MC_PRODUCTS = [
   "code": "400040900624",
   "img": "images/products/20260825124448.jpg",
   "thumb": "images/products/20260825124448-s.jpg",
-  "hot": 30
+  "hot": 30,
+  "u": "900624"
  },
  {
   "id": "20260825123945",
@@ -1403,7 +1508,8 @@ window.MC_PRODUCTS = [
   "barcode": "901867",
   "code": "400040901867",
   "img": "images/products/20260825123945.jpg",
-  "thumb": "images/products/20260825123945-s.jpg"
+  "thumb": "images/products/20260825123945-s.jpg",
+  "u": "901867"
  },
  {
   "id": "20260825123701",
@@ -1416,7 +1522,8 @@ window.MC_PRODUCTS = [
   "barcode": "904226",
   "code": "400040904226",
   "img": "images/products/20260825123701.jpg",
-  "thumb": "images/products/20260825123701-s.jpg"
+  "thumb": "images/products/20260825123701-s.jpg",
+  "u": "904226"
  },
  {
   "id": "20260825123259",
@@ -1429,7 +1536,8 @@ window.MC_PRODUCTS = [
   "barcode": "904813",
   "code": "400040904813",
   "img": "images/products/20260825123259.jpg",
-  "thumb": "images/products/20260825123259-s.jpg"
+  "thumb": "images/products/20260825123259-s.jpg",
+  "u": "904813"
  },
  {
   "id": "20260825122952",
@@ -1443,7 +1551,8 @@ window.MC_PRODUCTS = [
   "code": "400040902048",
   "img": "images/products/20260825122952.jpg",
   "thumb": "images/products/20260825122952-s.jpg",
-  "pin": 4
+  "pin": 4,
+  "u": "902048"
  },
  {
   "id": "20260825122355",
@@ -1457,7 +1566,8 @@ window.MC_PRODUCTS = [
   "code": "400040099526",
   "img": "images/products/20260825122355.jpg",
   "thumb": "images/products/20260825122355-s.jpg",
-  "hot": 16
+  "hot": 16,
+  "u": "099526"
  },
  {
   "id": "20260818181218",
@@ -1470,7 +1580,8 @@ window.MC_PRODUCTS = [
   "barcode": "426260",
   "code": "600020426260",
   "img": "images/products/20260818181218.jpg",
-  "thumb": "images/products/20260818181218-s.jpg"
+  "thumb": "images/products/20260818181218-s.jpg",
+  "u": "426260"
  },
  {
   "id": "20260814133606",
@@ -1483,7 +1594,8 @@ window.MC_PRODUCTS = [
   "barcode": "718695",
   "code": "600030718695",
   "img": "images/products/20260814133606.jpg",
-  "thumb": "images/products/20260814133606-s.jpg"
+  "thumb": "images/products/20260814133606-s.jpg",
+  "u": "718695"
  },
  {
   "id": "20260814130733",
@@ -1496,7 +1608,8 @@ window.MC_PRODUCTS = [
   "barcode": "718800",
   "code": "450040718800",
   "img": "images/products/20260814130733.jpg",
-  "thumb": "images/products/20260814130733-s.jpg"
+  "thumb": "images/products/20260814130733-s.jpg",
+  "u": "718800"
  },
  {
   "id": "20260814130214",
@@ -1509,7 +1622,8 @@ window.MC_PRODUCTS = [
   "barcode": "333850",
   "code": "800020333850",
   "img": "images/products/20260814130214.jpg",
-  "thumb": "images/products/20260814130214-s.jpg"
+  "thumb": "images/products/20260814130214-s.jpg",
+  "u": "333850"
  },
  {
   "id": "20260813164015",
@@ -1523,7 +1637,8 @@ window.MC_PRODUCTS = [
   "code": "400040098574",
   "img": "images/products/20260813164015.jpg",
   "thumb": "images/products/20260813164015-s.jpg",
-  "pin": 2
+  "pin": 2,
+  "u": "098574"
  },
  {
   "id": "20260813163835",
@@ -1538,7 +1653,8 @@ window.MC_PRODUCTS = [
   "img": "images/products/20260813163835.jpg",
   "thumb": "images/products/20260813163835-s.jpg",
   "pin": 3,
-  "hot": 22
+  "hot": 22,
+  "u": "901614"
  },
  {
   "id": "20260813163209",
@@ -1552,7 +1668,8 @@ window.MC_PRODUCTS = [
   "code": "500030093197",
   "img": "images/products/20260813163209.jpg",
   "thumb": "images/products/20260813163209-s.jpg",
-  "hot": 24
+  "hot": 24,
+  "u": "093197"
  },
  {
   "id": "20260813162823",
@@ -1565,7 +1682,8 @@ window.MC_PRODUCTS = [
   "barcode": "900792",
   "code": "500030900792",
   "img": "images/products/20260813162823.jpg",
-  "thumb": "images/products/20260813162823-s.jpg"
+  "thumb": "images/products/20260813162823-s.jpg",
+  "u": "900792"
  },
  {
   "id": "20260813161402",
@@ -1579,7 +1697,8 @@ window.MC_PRODUCTS = [
   "code": "600020089640",
   "img": "images/products/20260813161402.jpg",
   "thumb": "images/products/20260813161402-s.jpg",
-  "hot": 35
+  "hot": 35,
+  "u": "089640"
  },
  {
   "id": "20260810143541",
@@ -1592,7 +1711,8 @@ window.MC_PRODUCTS = [
   "barcode": "902086",
   "code": "400040902086",
   "img": "images/products/20260810143541.jpg",
-  "thumb": "images/products/20260810143541-s.jpg"
+  "thumb": "images/products/20260810143541-s.jpg",
+  "u": "902086"
  },
  {
   "id": "20260810123939",
@@ -1605,7 +1725,8 @@ window.MC_PRODUCTS = [
   "barcode": "907494",
   "code": "400040907494",
   "img": "images/products/20260810123939.jpg",
-  "thumb": "images/products/20260810123939-s.jpg"
+  "thumb": "images/products/20260810123939-s.jpg",
+  "u": "907494"
  },
  {
   "id": "20260810103900",
@@ -1618,7 +1739,8 @@ window.MC_PRODUCTS = [
   "barcode": "097058",
   "code": "500030097058",
   "img": "images/products/20260810103900.jpg",
-  "thumb": "images/products/20260810103900-s.jpg"
+  "thumb": "images/products/20260810103900-s.jpg",
+  "u": "097058"
  },
  {
   "id": "20260810103320",
@@ -1632,7 +1754,8 @@ window.MC_PRODUCTS = [
   "code": "500030083044",
   "img": "images/products/20260810103320.jpg",
   "thumb": "images/products/20260810103320-s.jpg",
-  "hot": 28
+  "hot": 28,
+  "u": "083044"
  },
  {
   "id": "20260806101220",
@@ -1645,7 +1768,8 @@ window.MC_PRODUCTS = [
   "barcode": "900808",
   "code": "500030900808",
   "img": "images/products/20260806101220.jpg",
-  "thumb": "images/products/20260806101220-s.jpg"
+  "thumb": "images/products/20260806101220-s.jpg",
+  "u": "900808"
  },
  {
   "id": "20260728110715",
@@ -1658,7 +1782,8 @@ window.MC_PRODUCTS = [
   "barcode": "084560",
   "code": "500030084560",
   "img": "images/products/20260728110715.jpg",
-  "thumb": "images/products/20260728110715-s.jpg"
+  "thumb": "images/products/20260728110715-s.jpg",
+  "u": "084560"
  },
  {
   "id": "20260728105403",
@@ -1671,7 +1796,8 @@ window.MC_PRODUCTS = [
   "barcode": "902215",
   "code": "400040902215",
   "img": "images/products/20260728105403.jpg",
-  "thumb": "images/products/20260728105403-s.jpg"
+  "thumb": "images/products/20260728105403-s.jpg",
+  "u": "902215"
  },
  {
   "id": "20260723104606",
@@ -1684,7 +1810,8 @@ window.MC_PRODUCTS = [
   "barcode": "093395",
   "code": "400040093395",
   "img": "images/products/20260723104606.jpg",
-  "thumb": "images/products/20260723104606-s.jpg"
+  "thumb": "images/products/20260723104606-s.jpg",
+  "u": "093395"
  },
  {
   "id": "20260720154532",
@@ -1697,7 +1824,8 @@ window.MC_PRODUCTS = [
   "barcode": "094576",
   "code": "50003009457",
   "img": "images/products/20260720154532.jpg",
-  "thumb": "images/products/20260720154532-s.jpg"
+  "thumb": "images/products/20260720154532-s.jpg",
+  "u": "094576"
  },
  {
   "id": "20260720154208",
@@ -1711,7 +1839,8 @@ window.MC_PRODUCTS = [
   "code": "400040098550",
   "img": "images/products/20260720154208.jpg",
   "thumb": "images/products/20260720154208-s.jpg",
-  "pin": 1
+  "pin": 1,
+  "u": "098550"
  },
  {
   "id": "20260713151508",
@@ -1725,7 +1854,8 @@ window.MC_PRODUCTS = [
   "code": "400040099434",
   "img": "images/products/20260713151508.jpg",
   "thumb": "images/products/20260713151508-s.jpg",
-  "pin": 5
+  "pin": 5,
+  "u": "099434"
  },
  {
   "id": "20260713150953",
@@ -1738,7 +1868,8 @@ window.MC_PRODUCTS = [
   "barcode": "097430",
   "code": "400040097430",
   "img": "images/products/20260713150953.jpg",
-  "thumb": "images/products/20260713150953-s.jpg"
+  "thumb": "images/products/20260713150953-s.jpg",
+  "u": "097430"
  },
  {
   "id": "20260710152333",
@@ -1751,7 +1882,8 @@ window.MC_PRODUCTS = [
   "barcode": "695884",
   "code": "450040695884",
   "img": "images/products/20260710152333.jpg",
-  "thumb": "images/products/20260710152333-s.jpg"
+  "thumb": "images/products/20260710152333-s.jpg",
+  "u": "695884"
  },
  {
   "id": "20260709112617",
@@ -1764,7 +1896,8 @@ window.MC_PRODUCTS = [
   "barcode": "903724",
   "code": "400040903724",
   "img": "images/products/20260709112617.jpg",
-  "thumb": "images/products/20260709112617-s.jpg"
+  "thumb": "images/products/20260709112617-s.jpg",
+  "u": "903724"
  },
  {
   "id": "20260709111901",
@@ -1777,7 +1910,8 @@ window.MC_PRODUCTS = [
   "barcode": "076398",
   "code": "500030076398",
   "img": "images/products/20260709111901.jpg",
-  "thumb": "images/products/20260709111901-s.jpg"
+  "thumb": "images/products/20260709111901-s.jpg",
+  "u": "076398"
  },
  {
   "id": "20260709111249",
@@ -1790,7 +1924,8 @@ window.MC_PRODUCTS = [
   "barcode": "097645",
   "code": "400040097645",
   "img": "images/products/20260709111249.jpg",
-  "thumb": "images/products/20260709111249-s.jpg"
+  "thumb": "images/products/20260709111249-s.jpg",
+  "u": "097645"
  },
  {
   "id": "20260709100653",
@@ -1803,7 +1938,8 @@ window.MC_PRODUCTS = [
   "barcode": "718626",
   "code": "450040718626",
   "img": "images/products/20260709100653.jpg",
-  "thumb": "images/products/20260709100653-s.jpg"
+  "thumb": "images/products/20260709100653-s.jpg",
+  "u": "718626"
  },
  {
   "id": "20260630094535",
@@ -1818,7 +1954,8 @@ window.MC_PRODUCTS = [
   "img": "images/products/20260630094535.jpg",
   "thumb": "images/products/20260630094535-s.jpg",
   "pin": 6,
-  "hot": 13
+  "hot": 13,
+  "u": "094453"
  },
  {
   "id": "20260630093019",
@@ -1831,7 +1968,8 @@ window.MC_PRODUCTS = [
   "barcode": "094262",
   "code": "500030094262",
   "img": "images/products/20260630093019.jpg",
-  "thumb": "images/products/20260630093019-s.jpg"
+  "thumb": "images/products/20260630093019-s.jpg",
+  "u": "094262"
  },
  {
   "id": "20260630092630",
@@ -1844,7 +1982,8 @@ window.MC_PRODUCTS = [
   "barcode": "098796",
   "code": "500030098796",
   "img": "images/products/20260630092630.jpg",
-  "thumb": "images/products/20260630092630-s.jpg"
+  "thumb": "images/products/20260630092630-s.jpg",
+  "u": "098796"
  },
  {
   "id": "20260630092219",
@@ -1857,7 +1996,8 @@ window.MC_PRODUCTS = [
   "barcode": "077968",
   "code": "500030077968",
   "img": "images/products/20260630092219.jpg",
-  "thumb": "images/products/20260630092219-s.jpg"
+  "thumb": "images/products/20260630092219-s.jpg",
+  "u": "077968"
  },
  {
   "id": "20260616112513",
@@ -1870,7 +2010,8 @@ window.MC_PRODUCTS = [
   "barcode": "202606160002",
   "code": "202606160002",
   "img": "images/products/20260616112513.jpg",
-  "thumb": "images/products/20260616112513-s.jpg"
+  "thumb": "images/products/20260616112513-s.jpg",
+  "u": "202606160002"
  },
  {
   "id": "20260616111927",
@@ -1883,7 +2024,8 @@ window.MC_PRODUCTS = [
   "barcode": "2026061601",
   "code": "300050260203",
   "img": "images/products/20260616111927.jpg",
-  "thumb": "images/products/20260616111927-s.jpg"
+  "thumb": "images/products/20260616111927-s.jpg",
+  "u": "2026061601"
  },
  {
   "id": "20260601132512",
@@ -1896,7 +2038,8 @@ window.MC_PRODUCTS = [
   "barcode": "901928",
   "code": "200050901928",
   "img": "images/products/20260601132512.jpg",
-  "thumb": "images/products/20260601132512-s.jpg"
+  "thumb": "images/products/20260601132512-s.jpg",
+  "u": "901928"
  },
  {
   "id": "20260524193244",
@@ -1909,7 +2052,8 @@ window.MC_PRODUCTS = [
   "barcode": "099076",
   "code": "500030099076",
   "img": "images/products/20260524193244.jpg",
-  "thumb": "images/products/20260524193244-s.jpg"
+  "thumb": "images/products/20260524193244-s.jpg",
+  "u": "099076"
  },
  {
   "id": "20260524193124",
@@ -1923,7 +2067,8 @@ window.MC_PRODUCTS = [
   "code": "500030092084",
   "img": "images/products/20260524193124.jpg",
   "thumb": "images/products/20260524193124-s.jpg",
-  "hot": 29
+  "hot": 29,
+  "u": "092084"
  },
  {
   "id": "20260524192540",
@@ -1936,7 +2081,8 @@ window.MC_PRODUCTS = [
   "barcode": "092824",
   "code": "500030092824",
   "img": "images/products/20260524192540.jpg",
-  "thumb": "images/products/20260524192540-s.jpg"
+  "thumb": "images/products/20260524192540-s.jpg",
+  "u": "092824"
  },
  {
   "id": "20260524192509",
@@ -1949,7 +2095,8 @@ window.MC_PRODUCTS = [
   "barcode": "903113",
   "code": "500030903113",
   "img": "images/products/20260524192509.jpg",
-  "thumb": "images/products/20260524192509-s.jpg"
+  "thumb": "images/products/20260524192509-s.jpg",
+  "u": "903113"
  },
  {
   "id": "20260524192430",
@@ -1962,7 +2109,8 @@ window.MC_PRODUCTS = [
   "barcode": "901348",
   "code": "500030901348",
   "img": "images/products/20260524192430.jpg",
-  "thumb": "images/products/20260524192430-s.jpg"
+  "thumb": "images/products/20260524192430-s.jpg",
+  "u": "901348"
  },
  {
   "id": "20260524192324",
@@ -1975,7 +2123,8 @@ window.MC_PRODUCTS = [
   "barcode": "094255",
   "code": "500030094255",
   "img": "images/products/20260524192324.jpg",
-  "thumb": "images/products/20260524192324-s.jpg"
+  "thumb": "images/products/20260524192324-s.jpg",
+  "u": "094255"
  },
  {
   "id": "20260524192253",
@@ -1988,7 +2137,8 @@ window.MC_PRODUCTS = [
   "barcode": "900976",
   "code": "500030900976",
   "img": "images/products/20260524192253.jpg",
-  "thumb": "images/products/20260524192253-s.jpg"
+  "thumb": "images/products/20260524192253-s.jpg",
+  "u": "900976"
  },
  {
   "id": "20260524192224",
@@ -2001,7 +2151,8 @@ window.MC_PRODUCTS = [
   "barcode": "093470",
   "code": "500030093470",
   "img": "images/products/20260524192224.jpg",
-  "thumb": "images/products/20260524192224-s.jpg"
+  "thumb": "images/products/20260524192224-s.jpg",
+  "u": "093470"
  },
  {
   "id": "20260524192153",
@@ -2014,7 +2165,8 @@ window.MC_PRODUCTS = [
   "barcode": "097423",
   "code": "500030097423",
   "img": "images/products/20260524192153.jpg",
-  "thumb": "images/products/20260524192153-s.jpg"
+  "thumb": "images/products/20260524192153-s.jpg",
+  "u": "097423"
  },
  {
   "id": "20260524191946",
@@ -2027,7 +2179,8 @@ window.MC_PRODUCTS = [
   "barcode": "099656",
   "code": "500030099656",
   "img": "images/products/20260524191946.jpg",
-  "thumb": "images/products/20260524191946-s.jpg"
+  "thumb": "images/products/20260524191946-s.jpg",
+  "u": "099656"
  },
  {
   "id": "20260524191912",
@@ -2040,7 +2193,8 @@ window.MC_PRODUCTS = [
   "barcode": "099458",
   "code": "500030099458",
   "img": "images/products/20260524191912.jpg",
-  "thumb": "images/products/20260524191912-s.jpg"
+  "thumb": "images/products/20260524191912-s.jpg",
+  "u": "099458"
  },
  {
   "id": "20260524191832",
@@ -2053,7 +2207,8 @@ window.MC_PRODUCTS = [
   "barcode": "901645",
   "code": "500030901645",
   "img": "images/products/20260524191832.jpg",
-  "thumb": "images/products/20260524191832-s.jpg"
+  "thumb": "images/products/20260524191832-s.jpg",
+  "u": "901645"
  },
  {
   "id": "20260524191749",
@@ -2066,7 +2221,8 @@ window.MC_PRODUCTS = [
   "barcode": "084157",
   "code": "500030084157",
   "img": "images/products/20260524191749.jpg",
-  "thumb": "images/products/20260524191749-s.jpg"
+  "thumb": "images/products/20260524191749-s.jpg",
+  "u": "084157"
  },
  {
   "id": "20260524191717",
@@ -2079,7 +2235,8 @@ window.MC_PRODUCTS = [
   "barcode": "096433",
   "code": "500030096433",
   "img": "images/products/20260524191717.jpg",
-  "thumb": "images/products/20260524191717-s.jpg"
+  "thumb": "images/products/20260524191717-s.jpg",
+  "u": "096433"
  },
  {
   "id": "20260524191644",
@@ -2092,7 +2249,8 @@ window.MC_PRODUCTS = [
   "barcode": "087592",
   "code": "500030087592",
   "img": "images/products/20260524191644.jpg",
-  "thumb": "images/products/20260524191644-s.jpg"
+  "thumb": "images/products/20260524191644-s.jpg",
+  "u": "087592"
  },
  {
   "id": "20260524191609",
@@ -2105,7 +2263,8 @@ window.MC_PRODUCTS = [
   "barcode": "094231",
   "code": "500030094231",
   "img": "images/products/20260524191609.jpg",
-  "thumb": "images/products/20260524191609-s.jpg"
+  "thumb": "images/products/20260524191609-s.jpg",
+  "u": "094231"
  },
  {
   "id": "20260524191525",
@@ -2118,7 +2277,8 @@ window.MC_PRODUCTS = [
   "barcode": "085925",
   "code": "400040085925",
   "img": "images/products/20260524191525.jpg",
-  "thumb": "images/products/20260524191525-s.jpg"
+  "thumb": "images/products/20260524191525-s.jpg",
+  "u": "085925"
  },
  {
   "id": "20260524191334",
@@ -2131,7 +2291,8 @@ window.MC_PRODUCTS = [
   "barcode": "901355",
   "code": "400040901355",
   "img": "images/products/20260524191334.jpg",
-  "thumb": "images/products/20260524191334-s.jpg"
+  "thumb": "images/products/20260524191334-s.jpg",
+  "u": "901355"
  },
  {
   "id": "20260524191259",
@@ -2145,7 +2306,8 @@ window.MC_PRODUCTS = [
   "code": "400040900419",
   "img": "images/products/20260524191259.jpg",
   "thumb": "images/products/20260524191259-s.jpg",
-  "hot": 41
+  "hot": 41,
+  "u": "900419"
  },
  {
   "id": "20260524191140",
@@ -2158,7 +2320,8 @@ window.MC_PRODUCTS = [
   "barcode": "902888",
   "code": "400040902888",
   "img": "images/products/20260524191140.jpg",
-  "thumb": "images/products/20260524191140-s.jpg"
+  "thumb": "images/products/20260524191140-s.jpg",
+  "u": "902888"
  },
  {
   "id": "20260524191056",
@@ -2171,7 +2334,8 @@ window.MC_PRODUCTS = [
   "barcode": "099564",
   "code": "400040099564",
   "img": "images/products/20260524191056.jpg",
-  "thumb": "images/products/20260524191056-s.jpg"
+  "thumb": "images/products/20260524191056-s.jpg",
+  "u": "099564"
  },
  {
   "id": "20260524190857",
@@ -2184,7 +2348,8 @@ window.MC_PRODUCTS = [
   "barcode": "091841",
   "code": "4000400091841",
   "img": "images/products/20260524190857.jpg",
-  "thumb": "images/products/20260524190857-s.jpg"
+  "thumb": "images/products/20260524190857-s.jpg",
+  "u": "091841"
  },
  {
   "id": "20260524190821",
@@ -2197,7 +2362,8 @@ window.MC_PRODUCTS = [
   "barcode": "090660",
   "code": "400040090660",
   "img": "images/products/20260524190821.jpg",
-  "thumb": "images/products/20260524190821-s.jpg"
+  "thumb": "images/products/20260524190821-s.jpg",
+  "u": "090660"
  },
  {
   "id": "20260519101911",
@@ -2210,7 +2376,8 @@ window.MC_PRODUCTS = [
   "barcode": "099786",
   "code": "500030099786",
   "img": "images/products/20260519101911.jpg",
-  "thumb": "images/products/20260519101911-s.jpg"
+  "thumb": "images/products/20260519101911-s.jpg",
+  "u": "099786"
  },
  {
   "id": "20260519101737",
@@ -2223,7 +2390,8 @@ window.MC_PRODUCTS = [
   "barcode": "099601",
   "code": "400040099601",
   "img": "images/products/20260519101737.jpg",
-  "thumb": "images/products/20260519101737-s.jpg"
+  "thumb": "images/products/20260519101737-s.jpg",
+  "u": "099601"
  },
  {
   "id": "20260519101458",
@@ -2236,7 +2404,8 @@ window.MC_PRODUCTS = [
   "barcode": "865763",
   "code": "400040865763",
   "img": "images/products/20260519101458.jpg",
-  "thumb": "images/products/20260519101458-s.jpg"
+  "thumb": "images/products/20260519101458-s.jpg",
+  "u": "865763"
  },
  {
   "id": "20260519101406",
@@ -2249,7 +2418,8 @@ window.MC_PRODUCTS = [
   "barcode": "099502",
   "code": "400040099502",
   "img": "images/products/20260519101406.jpg",
-  "thumb": "images/products/20260519101406-s.jpg"
+  "thumb": "images/products/20260519101406-s.jpg",
+  "u": "099502"
  },
  {
   "id": "20260513094726",
@@ -2263,7 +2433,8 @@ window.MC_PRODUCTS = [
   "code": "400040098581",
   "img": "images/products/20260513094726.jpg",
   "thumb": "images/products/20260513094726-s.jpg",
-  "hot": 42
+  "hot": 42,
+  "u": "098581"
  },
  {
   "id": "20260513094645",
@@ -2277,7 +2448,8 @@ window.MC_PRODUCTS = [
   "code": "400040087189",
   "img": "images/products/20260513094645.jpg",
   "thumb": "images/products/20260513094645-s.jpg",
-  "hot": 21
+  "hot": 21,
+  "u": "087189"
  },
  {
   "id": "20260513094529",
@@ -2291,7 +2463,8 @@ window.MC_PRODUCTS = [
   "code": "400040067624",
   "img": "images/products/20260513094529.jpg",
   "thumb": "images/products/20260513094529-s.jpg",
-  "hot": 31
+  "hot": 31,
+  "u": "067624"
  },
  {
   "id": "20260513083444",
@@ -2304,7 +2477,8 @@ window.MC_PRODUCTS = [
   "barcode": "900990",
   "code": "400040900990",
   "img": "images/products/20260513083444.jpg",
-  "thumb": "images/products/20260513083444-s.jpg"
+  "thumb": "images/products/20260513083444-s.jpg",
+  "u": "900990"
  },
  {
   "id": "600020085680",
@@ -2317,7 +2491,8 @@ window.MC_PRODUCTS = [
   "barcode": "085680",
   "code": "600020085680",
   "img": "images/products/600020085680.jpg",
-  "thumb": "images/products/600020085680-s.jpg"
+  "thumb": "images/products/600020085680-s.jpg",
+  "u": "085680"
  },
  {
   "id": "20260421201817",
@@ -2330,7 +2505,8 @@ window.MC_PRODUCTS = [
   "barcode": "2026042102",
   "code": "40006426042102",
   "img": "images/products/20260421201817.jpg",
-  "thumb": "images/products/20260421201817-s.jpg"
+  "thumb": "images/products/20260421201817-s.jpg",
+  "u": "2026042102"
  },
  {
   "id": "20260421160923",
@@ -2343,7 +2519,8 @@ window.MC_PRODUCTS = [
   "barcode": "098536",
   "code": "500030098536",
   "img": "images/products/20260421160923.jpg",
-  "thumb": "images/products/20260421160923-s.jpg"
+  "thumb": "images/products/20260421160923-s.jpg",
+  "u": "098536"
  },
  {
   "id": "20260421160845",
@@ -2356,7 +2533,8 @@ window.MC_PRODUCTS = [
   "barcode": "092442",
   "code": "500030092442",
   "img": "images/products/20260421160845.jpg",
-  "thumb": "images/products/20260421160845-s.jpg"
+  "thumb": "images/products/20260421160845-s.jpg",
+  "u": "092442"
  },
  {
   "id": "20260421160733",
@@ -2369,7 +2547,8 @@ window.MC_PRODUCTS = [
   "barcode": "903014",
   "code": "500030903014",
   "img": "images/products/20260421160733.jpg",
-  "thumb": "images/products/20260421160733-s.jpg"
+  "thumb": "images/products/20260421160733-s.jpg",
+  "u": "903014"
  },
  {
   "id": "20260421160650",
@@ -2382,7 +2561,8 @@ window.MC_PRODUCTS = [
   "barcode": "902949",
   "code": "500030902949",
   "img": "images/products/20260421160650.jpg",
-  "thumb": "images/products/20260421160650-s.jpg"
+  "thumb": "images/products/20260421160650-s.jpg",
+  "u": "902949"
  },
  {
   "id": "20260421160523",
@@ -2396,7 +2576,8 @@ window.MC_PRODUCTS = [
   "code": "400040902932",
   "img": "images/products/20260421160523.jpg",
   "thumb": "images/products/20260421160523-s.jpg",
-  "hot": 44
+  "hot": 44,
+  "u": "902932"
  },
  {
   "id": "20260421160424",
@@ -2409,7 +2590,8 @@ window.MC_PRODUCTS = [
   "barcode": "902895",
   "code": "400040902895",
   "img": "images/products/20260421160424.jpg",
-  "thumb": "images/products/20260421160424-s.jpg"
+  "thumb": "images/products/20260421160424-s.jpg",
+  "u": "902895"
  },
  {
   "id": "20260421160108",
@@ -2422,7 +2604,8 @@ window.MC_PRODUCTS = [
   "barcode": "095856",
   "code": "400040095856",
   "img": "images/products/20260421160108.jpg",
-  "thumb": "images/products/20260421160108-s.jpg"
+  "thumb": "images/products/20260421160108-s.jpg",
+  "u": "095856"
  },
  {
   "id": "20260421160031",
@@ -2435,7 +2618,8 @@ window.MC_PRODUCTS = [
   "barcode": "093104",
   "code": "400040093104",
   "img": "images/products/20260421160031.jpg",
-  "thumb": "images/products/20260421160031-s.jpg"
+  "thumb": "images/products/20260421160031-s.jpg",
+  "u": "093104"
  },
  {
   "id": "20260413100736",
@@ -2448,7 +2632,8 @@ window.MC_PRODUCTS = [
   "barcode": "900952",
   "code": "400040900952",
   "img": "images/products/20260413100736.jpg",
-  "thumb": "images/products/20260413100736-s.jpg"
+  "thumb": "images/products/20260413100736-s.jpg",
+  "u": "900952"
  },
  {
   "id": "20260413095043",
@@ -2461,7 +2646,8 @@ window.MC_PRODUCTS = [
   "barcode": "093227",
   "code": "600020093227",
   "img": "images/products/20260413095043.jpg",
-  "thumb": "images/products/20260413095043-s.jpg"
+  "thumb": "images/products/20260413095043-s.jpg",
+  "u": "093227"
  },
  {
   "id": "20260413094833",
@@ -2474,7 +2660,8 @@ window.MC_PRODUCTS = [
   "barcode": "095573",
   "code": "500030095573",
   "img": "images/products/20260413094833.jpg",
-  "thumb": "images/products/20260413094833-s.jpg"
+  "thumb": "images/products/20260413094833-s.jpg",
+  "u": "095573"
  },
  {
   "id": "20260413094017",
@@ -2487,7 +2674,8 @@ window.MC_PRODUCTS = [
   "barcode": "099816",
   "code": "400040099816",
   "img": "images/products/20260413094017.jpg",
-  "thumb": "images/products/20260413094017-s.jpg"
+  "thumb": "images/products/20260413094017-s.jpg",
+  "u": "099816"
  },
  {
   "id": "20260413093938",
@@ -2500,7 +2688,8 @@ window.MC_PRODUCTS = [
   "barcode": "099700",
   "code": "400040099700",
   "img": "images/products/20260413093938.jpg",
-  "thumb": "images/products/20260413093938-s.jpg"
+  "thumb": "images/products/20260413093938-s.jpg",
+  "u": "099700"
  },
  {
   "id": "20260413093858",
@@ -2513,7 +2702,8 @@ window.MC_PRODUCTS = [
   "barcode": "099557",
   "code": "400040099557",
   "img": "images/products/20260413093858.jpg",
-  "thumb": "images/products/20260413093858-s.jpg"
+  "thumb": "images/products/20260413093858-s.jpg",
+  "u": "099557"
  },
  {
   "id": "20260413093706",
@@ -2526,7 +2716,8 @@ window.MC_PRODUCTS = [
   "barcode": "094958",
   "code": "400040094958",
   "img": "images/products/20260413093706.jpg",
-  "thumb": "images/products/20260413093706-s.jpg"
+  "thumb": "images/products/20260413093706-s.jpg",
+  "u": "094958"
  },
  {
   "id": "20260331132002",
@@ -2539,7 +2730,8 @@ window.MC_PRODUCTS = [
   "barcode": "098475",
   "code": "400040098475",
   "img": "images/products/20260331132002.jpg",
-  "thumb": "images/products/20260331132002-s.jpg"
+  "thumb": "images/products/20260331132002-s.jpg",
+  "u": "098475"
  },
  {
   "id": "20260330084802",
@@ -2552,7 +2744,8 @@ window.MC_PRODUCTS = [
   "barcode": "093111",
   "code": "500030093111",
   "img": "images/products/20260330084802.jpg",
-  "thumb": "images/products/20260330084802-s.jpg"
+  "thumb": "images/products/20260330084802-s.jpg",
+  "u": "093111"
  },
  {
   "id": "20260330084700",
@@ -2565,7 +2758,8 @@ window.MC_PRODUCTS = [
   "barcode": "098482",
   "code": "500030098482",
   "img": "images/products/20260330084700.jpg",
-  "thumb": "images/products/20260330084700-s.jpg"
+  "thumb": "images/products/20260330084700-s.jpg",
+  "u": "098482"
  },
  {
   "id": "20260330084519",
@@ -2578,7 +2772,8 @@ window.MC_PRODUCTS = [
   "barcode": "900754",
   "code": "400040900754",
   "img": "images/products/20260330084519.jpg",
-  "thumb": "images/products/20260330084519-s.jpg"
+  "thumb": "images/products/20260330084519-s.jpg",
+  "u": "900754"
  },
  {
   "id": "20260318135640",
@@ -2591,7 +2786,8 @@ window.MC_PRODUCTS = [
   "barcode": "091599",
   "code": "500030091599",
   "img": "images/products/20260318135640.jpg",
-  "thumb": "images/products/20260318135640-s.jpg"
+  "thumb": "images/products/20260318135640-s.jpg",
+  "u": "091599"
  },
  {
   "id": "20260318135501",
@@ -2604,7 +2800,8 @@ window.MC_PRODUCTS = [
   "barcode": "095863",
   "code": "400040095863",
   "img": "images/products/20260318135501.jpg",
-  "thumb": "images/products/20260318135501-s.jpg"
+  "thumb": "images/products/20260318135501-s.jpg",
+  "u": "095863"
  },
  {
   "id": "20260311132514",
@@ -2617,7 +2814,8 @@ window.MC_PRODUCTS = [
   "barcode": "301004",
   "code": "450040301004",
   "img": "images/products/20260311132514.jpg",
-  "thumb": "images/products/20260311132514-s.jpg"
+  "thumb": "images/products/20260311132514-s.jpg",
+  "u": "301004"
  },
  {
   "id": "20260311131827",
@@ -2630,7 +2828,8 @@ window.MC_PRODUCTS = [
   "barcode": "332655",
   "code": "650030332655",
   "img": "images/products/20260311131827.jpg",
-  "thumb": "images/products/20260311131827-s.jpg"
+  "thumb": "images/products/20260311131827-s.jpg",
+  "u": "332655"
  },
  {
   "id": "20260311125846",
@@ -2644,7 +2843,8 @@ window.MC_PRODUCTS = [
   "code": "500040332594",
   "img": "images/products/20260311125846.jpg",
   "thumb": "images/products/20260311125846-s.jpg",
-  "hot": 34
+  "hot": 34,
+  "u": "332594"
  },
  {
   "id": "20260303153849",
@@ -2657,7 +2857,8 @@ window.MC_PRODUCTS = [
   "barcode": "092770",
   "code": "600020092770",
   "img": "images/products/20260303153849.jpg",
-  "thumb": "images/products/20260303153849-s.jpg"
+  "thumb": "images/products/20260303153849-s.jpg",
+  "u": "092770"
  },
  {
   "id": "20260303151023",
@@ -2670,7 +2871,8 @@ window.MC_PRODUCTS = [
   "barcode": "096235",
   "code": "500030096235",
   "img": "images/products/20260303151023.jpg",
-  "thumb": "images/products/20260303151023-s.jpg"
+  "thumb": "images/products/20260303151023-s.jpg",
+  "u": "096235"
  },
  {
   "id": "20260303150935",
@@ -2683,7 +2885,8 @@ window.MC_PRODUCTS = [
   "barcode": "098871",
   "code": "400040098871",
   "img": "images/products/20260303150935.jpg",
-  "thumb": "images/products/20260303150935-s.jpg"
+  "thumb": "images/products/20260303150935-s.jpg",
+  "u": "098871"
  },
  {
   "id": "20260303150704",
@@ -2696,7 +2899,8 @@ window.MC_PRODUCTS = [
   "barcode": "092992",
   "code": "400040092992",
   "img": "images/products/20260303150704.jpg",
-  "thumb": "images/products/20260303150704-s.jpg"
+  "thumb": "images/products/20260303150704-s.jpg",
+  "u": "092992"
  },
  {
   "id": "20260215132031",
@@ -2709,7 +2913,8 @@ window.MC_PRODUCTS = [
   "barcode": "718183",
   "code": "600030718183",
   "img": "images/products/20260215132031.jpg",
-  "thumb": "images/products/20260215132031-s.jpg"
+  "thumb": "images/products/20260215132031-s.jpg",
+  "u": "718183"
  },
  {
   "id": "20260215131741",
@@ -2722,7 +2927,8 @@ window.MC_PRODUCTS = [
   "barcode": "718169",
   "code": "600030718169",
   "img": "images/products/20260215131741.jpg",
-  "thumb": "images/products/20260215131741-s.jpg"
+  "thumb": "images/products/20260215131741-s.jpg",
+  "u": "718169"
  },
  {
   "id": "20260215130135",
@@ -2735,7 +2941,8 @@ window.MC_PRODUCTS = [
   "barcode": "200429",
   "code": "450040200429",
   "img": "images/products/20260215130135.jpg",
-  "thumb": "images/products/20260215130135-s.jpg"
+  "thumb": "images/products/20260215130135-s.jpg",
+  "u": "200429"
  },
  {
   "id": "20260210140748",
@@ -2748,7 +2955,8 @@ window.MC_PRODUCTS = [
   "barcode": "096471",
   "code": "500030096471",
   "img": "images/products/20260210140748.jpg",
-  "thumb": "images/products/20260210140748-s.jpg"
+  "thumb": "images/products/20260210140748-s.jpg",
+  "u": "096471"
  },
  {
   "id": "20260210140418",
@@ -2761,7 +2969,8 @@ window.MC_PRODUCTS = [
   "barcode": "099069",
   "code": "400040099069",
   "img": "images/products/20260210140418.jpg",
-  "thumb": "images/products/20260210140418-s.jpg"
+  "thumb": "images/products/20260210140418-s.jpg",
+  "u": "099069"
  },
  {
   "id": "20260210140008",
@@ -2774,7 +2983,8 @@ window.MC_PRODUCTS = [
   "barcode": "092718",
   "code": "400040092718",
   "img": "images/products/20260210140008.jpg",
-  "thumb": "images/products/20260210140008-s.jpg"
+  "thumb": "images/products/20260210140008-s.jpg",
+  "u": "092718"
  },
  {
   "id": "20260210135843",
@@ -2787,7 +2997,8 @@ window.MC_PRODUCTS = [
   "barcode": "093388",
   "code": "400040093388",
   "img": "images/products/20260210135843.jpg",
-  "thumb": "images/products/20260210135843-s.jpg"
+  "thumb": "images/products/20260210135843-s.jpg",
+  "u": "093388"
  },
  {
   "id": "20260120091311",
@@ -2800,7 +3011,8 @@ window.MC_PRODUCTS = [
   "barcode": "307549",
   "code": "650030307549",
   "img": "images/products/20260120091311.jpg",
-  "thumb": "images/products/20260120091311-s.jpg"
+  "thumb": "images/products/20260120091311-s.jpg",
+  "u": "307549"
  },
  {
   "id": "20260106113645",
@@ -2813,7 +3025,8 @@ window.MC_PRODUCTS = [
   "barcode": "094910",
   "code": "400040094910",
   "img": "images/products/20260106113645.jpg",
-  "thumb": "images/products/20260106113645-s.jpg"
+  "thumb": "images/products/20260106113645-s.jpg",
+  "u": "094910"
  },
  {
   "id": "20260106113250",
@@ -2826,7 +3039,8 @@ window.MC_PRODUCTS = [
   "barcode": "060922",
   "code": "400040060922",
   "img": "images/products/20260106113250.jpg",
-  "thumb": "images/products/20260106113250-s.jpg"
+  "thumb": "images/products/20260106113250-s.jpg",
+  "u": "060922"
  },
  {
   "id": "20260106112741",
@@ -2839,7 +3053,8 @@ window.MC_PRODUCTS = [
   "barcode": "095641",
   "code": "400040095641",
   "img": "images/products/20260106112741.jpg",
-  "thumb": "images/products/20260106112741-s.jpg"
+  "thumb": "images/products/20260106112741-s.jpg",
+  "u": "095641"
  },
  {
   "id": "20251230141521",
@@ -2853,7 +3068,8 @@ window.MC_PRODUCTS = [
   "code": "400040097621",
   "img": "images/products/20251230141521.jpg",
   "thumb": "images/products/20251230141521-s.jpg",
-  "hot": 32
+  "hot": 32,
+  "u": "097621"
  },
  {
   "id": "20251230141442",
@@ -2866,7 +3082,8 @@ window.MC_PRODUCTS = [
   "barcode": "097591",
   "code": "400040097591",
   "img": "images/products/20251230141442.jpg",
-  "thumb": "images/products/20251230141442-s.jpg"
+  "thumb": "images/products/20251230141442-s.jpg",
+  "u": "097591"
  },
  {
   "id": "20251223151117",
@@ -2879,7 +3096,8 @@ window.MC_PRODUCTS = [
   "barcode": "900082",
   "code": "400040900082",
   "img": "images/products/20251223151117.jpg",
-  "thumb": "images/products/20251223151117-s.jpg"
+  "thumb": "images/products/20251223151117-s.jpg",
+  "u": "900082"
  },
  {
   "id": "20251223151026",
@@ -2892,7 +3110,8 @@ window.MC_PRODUCTS = [
   "barcode": "091674",
   "code": "400040091674",
   "img": "images/products/20251223151026.jpg",
-  "thumb": "images/products/20251223151026-s.jpg"
+  "thumb": "images/products/20251223151026-s.jpg",
+  "u": "091674"
  },
  {
   "id": "20251223150851",
@@ -2905,7 +3124,8 @@ window.MC_PRODUCTS = [
   "barcode": "094170",
   "code": "400040094170",
   "img": "images/products/20251223150851.jpg",
-  "thumb": "images/products/20251223150851-s.jpg"
+  "thumb": "images/products/20251223150851-s.jpg",
+  "u": "094170"
  },
  {
   "id": "20251223150739",
@@ -2919,7 +3139,8 @@ window.MC_PRODUCTS = [
   "code": "200050098314",
   "img": "images/products/20251223150739.jpg",
   "thumb": "images/products/20251223150739-s.jpg",
-  "hot": 43
+  "hot": 43,
+  "u": "098314"
  },
  {
   "id": "20251217101607",
@@ -2932,7 +3153,8 @@ window.MC_PRODUCTS = [
   "barcode": "672487",
   "code": "600020672487",
   "img": "images/products/20251217101607.jpg",
-  "thumb": "images/products/20251217101607-s.jpg"
+  "thumb": "images/products/20251217101607-s.jpg",
+  "u": "672487"
  },
  {
   "id": "20251207121021",
@@ -2945,7 +3167,8 @@ window.MC_PRODUCTS = [
   "barcode": "090028",
   "code": "400040090028",
   "img": "images/products/20251207121021.jpg",
-  "thumb": "images/products/20251207121021-s.jpg"
+  "thumb": "images/products/20251207121021-s.jpg",
+  "u": "090028"
  },
  {
   "id": "20251205132726",
@@ -2958,7 +3181,8 @@ window.MC_PRODUCTS = [
   "barcode": "717780",
   "code": "450040717780",
   "img": "images/products/20251205132726.jpg",
-  "thumb": "images/products/20251205132726-s.jpg"
+  "thumb": "images/products/20251205132726-s.jpg",
+  "u": "717780"
  },
  {
   "id": "20251205132550",
@@ -2971,7 +3195,8 @@ window.MC_PRODUCTS = [
   "barcode": "717049",
   "code": "450040717049",
   "img": "images/products/20251205132550.jpg",
-  "thumb": "images/products/20251205132550-s.jpg"
+  "thumb": "images/products/20251205132550-s.jpg",
+  "u": "717049"
  },
  {
   "id": "20251125094237",
@@ -2985,7 +3210,8 @@ window.MC_PRODUCTS = [
   "code": "300050251125",
   "img": "images/products/20251125094237.jpg",
   "thumb": "images/products/20251125094237-s.jpg",
-  "hot": 8
+  "hot": 8,
+  "u": "2025112501"
  },
  {
   "id": "20251124091324",
@@ -2998,7 +3224,8 @@ window.MC_PRODUCTS = [
   "barcode": "2025112404",
   "code": "300050251124",
   "img": "images/products/20251124091324.jpg",
-  "thumb": "images/products/20251124091324-s.jpg"
+  "thumb": "images/products/20251124091324-s.jpg",
+  "u": "2025112404"
  },
  {
   "id": "20251124091210",
@@ -3011,7 +3238,8 @@ window.MC_PRODUCTS = [
   "barcode": "2025112403",
   "code": "300050251124",
   "img": "images/products/20251124091210.jpg",
-  "thumb": "images/products/20251124091210-s.jpg"
+  "thumb": "images/products/20251124091210-s.jpg",
+  "u": "2025112403"
  },
  {
   "id": "20251124091135",
@@ -3024,7 +3252,8 @@ window.MC_PRODUCTS = [
   "barcode": "2025112402",
   "code": "300050251124",
   "img": "images/products/20251124091135.jpg",
-  "thumb": "images/products/20251124091135-s.jpg"
+  "thumb": "images/products/20251124091135-s.jpg",
+  "u": "2025112402"
  },
  {
   "id": "20251124085642",
@@ -3038,7 +3267,8 @@ window.MC_PRODUCTS = [
   "code": "300050251124",
   "img": "images/products/20251124085642.jpg",
   "thumb": "images/products/20251124085642-s.jpg",
-  "hot": 18
+  "hot": 18,
+  "u": "20251124"
  },
  {
   "id": "20251101192027",
@@ -3051,7 +3281,8 @@ window.MC_PRODUCTS = [
   "barcode": "084461",
   "code": "500030084461",
   "img": "images/products/20251101192027.jpg",
-  "thumb": "images/products/20251101192027-s.jpg"
+  "thumb": "images/products/20251101192027-s.jpg",
+  "u": "084461"
  },
  {
   "id": "20251101191530",
@@ -3064,7 +3295,8 @@ window.MC_PRODUCTS = [
   "barcode": "090776",
   "code": "400040090776",
   "img": "images/products/20251101191530.jpg",
-  "thumb": "images/products/20251101191530-s.jpg"
+  "thumb": "images/products/20251101191530-s.jpg",
+  "u": "090776"
  },
  {
   "id": "20251101191410",
@@ -3078,7 +3310,8 @@ window.MC_PRODUCTS = [
   "code": "400040097553",
   "img": "images/products/20251101191410.jpg",
   "thumb": "images/products/20251101191410-s.jpg",
-  "hot": 45
+  "hot": 45,
+  "u": "097553"
  },
  {
   "id": "20251101191158",
@@ -3091,7 +3324,8 @@ window.MC_PRODUCTS = [
   "barcode": "097652",
   "code": "400040097652",
   "img": "images/products/20251101191158.jpg",
-  "thumb": "images/products/20251101191158-s.jpg"
+  "thumb": "images/products/20251101191158-s.jpg",
+  "u": "097652"
  },
  {
   "id": "20251101190858",
@@ -3104,7 +3338,8 @@ window.MC_PRODUCTS = [
   "barcode": "091834",
   "code": "400040091834",
   "img": "images/products/20251101190858.jpg",
-  "thumb": "images/products/20251101190858-s.jpg"
+  "thumb": "images/products/20251101190858-s.jpg",
+  "u": "091834"
  },
  {
   "id": "20251101190710",
@@ -3117,7 +3352,8 @@ window.MC_PRODUCTS = [
   "barcode": "095740",
   "code": "200050095740",
   "img": "images/products/20251101190710.jpg",
-  "thumb": "images/products/20251101190710-s.jpg"
+  "thumb": "images/products/20251101190710-s.jpg",
+  "u": "095740"
  },
  {
   "id": "500030088797",
@@ -3130,7 +3366,8 @@ window.MC_PRODUCTS = [
   "barcode": "088797",
   "code": "500030088797",
   "img": "images/products/500030088797.jpg",
-  "thumb": "images/products/500030088797-s.jpg"
+  "thumb": "images/products/500030088797-s.jpg",
+  "u": "088797"
  },
  {
   "id": "20251027102119",
@@ -3143,7 +3380,8 @@ window.MC_PRODUCTS = [
   "barcode": "251027",
   "code": "3000500067",
   "img": "",
-  "thumb": ""
+  "thumb": "",
+  "u": "251027"
  },
  {
   "id": "20251021144059",
@@ -3156,7 +3394,8 @@ window.MC_PRODUCTS = [
   "barcode": "090653",
   "code": "40004009834",
   "img": "images/products/20251021144059.jpg",
-  "thumb": "images/products/20251021144059-s.jpg"
+  "thumb": "images/products/20251021144059-s.jpg",
+  "u": "090653"
  },
  {
   "id": "20251018100906",
@@ -3169,7 +3408,8 @@ window.MC_PRODUCTS = [
   "barcode": "251018",
   "code": "3000500065",
   "img": "images/products/20251018100906.jpg",
-  "thumb": "images/products/20251018100906-s.jpg"
+  "thumb": "images/products/20251018100906-s.jpg",
+  "u": "251018"
  },
  {
   "id": "20250925130047",
@@ -3182,7 +3422,8 @@ window.MC_PRODUCTS = [
   "barcode": "081736",
   "code": "200050005550",
   "img": "images/products/20250925130047.jpg",
-  "thumb": "images/products/20250925130047-s.jpg"
+  "thumb": "images/products/20250925130047-s.jpg",
+  "u": "081736"
  },
  {
   "id": "20250912081428",
@@ -3195,7 +3436,8 @@ window.MC_PRODUCTS = [
   "barcode": "2509012",
   "code": "3000B50N9003",
   "img": "images/products/20250912081428.jpg",
-  "thumb": "images/products/20250912081428-s.jpg"
+  "thumb": "images/products/20250912081428-s.jpg",
+  "u": "2509012"
  },
  {
   "id": "20250912081147",
@@ -3208,7 +3450,8 @@ window.MC_PRODUCTS = [
   "barcode": "2509011",
   "code": "3000B50N9002",
   "img": "images/products/20250912081147.jpg",
-  "thumb": "images/products/20250912081147-s.jpg"
+  "thumb": "images/products/20250912081147-s.jpg",
+  "u": "2509011"
  },
  {
   "id": "20250912081040",
@@ -3221,7 +3464,8 @@ window.MC_PRODUCTS = [
   "barcode": "2509010",
   "code": "3000B50N9001",
   "img": "images/products/20250912081040.jpg",
-  "thumb": "images/products/20250912081040-s.jpg"
+  "thumb": "images/products/20250912081040-s.jpg",
+  "u": "2509010"
  },
  {
   "id": "20250911121933",
@@ -3234,7 +3478,8 @@ window.MC_PRODUCTS = [
   "barcode": "",
   "code": "",
   "img": "images/products/20250911121933.jpg",
-  "thumb": "images/products/20250911121933-s.jpg"
+  "thumb": "images/products/20250911121933-s.jpg",
+  "u": "20250911121933"
  },
  {
   "id": "20250911112341",
@@ -3247,7 +3492,8 @@ window.MC_PRODUCTS = [
   "barcode": "093258",
   "code": "4000B4050048",
   "img": "images/products/20250911112341.jpg",
-  "thumb": "images/products/20250911112341-s.jpg"
+  "thumb": "images/products/20250911112341-s.jpg",
+  "u": "093258"
  },
  {
   "id": "20250901094004",
@@ -3260,7 +3506,8 @@ window.MC_PRODUCTS = [
   "barcode": "250901",
   "code": "2000100075",
   "img": "images/products/20250901094004.jpg",
-  "thumb": "images/products/20250901094004-s.jpg"
+  "thumb": "images/products/20250901094004-s.jpg",
+  "u": "250901"
  },
  {
   "id": "20250826202505",
@@ -3274,7 +3521,8 @@ window.MC_PRODUCTS = [
   "code": "1000100076",
   "img": "images/products/20250826202505.jpg",
   "thumb": "images/products/20250826202505-s.jpg",
-  "hot": 40
+  "hot": 40,
+  "u": "073939"
  },
  {
   "id": "20250826201719",
@@ -3287,7 +3535,8 @@ window.MC_PRODUCTS = [
   "barcode": "087196",
   "code": "2000500070",
   "img": "images/products/20250826201719.jpg",
-  "thumb": "images/products/20250826201719-s.jpg"
+  "thumb": "images/products/20250826201719-s.jpg",
+  "u": "087196"
  },
  {
   "id": "20250826201603",
@@ -3300,7 +3549,8 @@ window.MC_PRODUCTS = [
   "barcode": "087233",
   "code": "2000500069",
   "img": "images/products/20250826201603.jpg",
-  "thumb": "images/products/20250826201603-s.jpg"
+  "thumb": "images/products/20250826201603-s.jpg",
+  "u": "087233"
  },
  {
   "id": "20250826201305",
@@ -3314,7 +3564,8 @@ window.MC_PRODUCTS = [
   "code": "200050082450",
   "img": "images/products/20250826201305.jpg",
   "thumb": "images/products/20250826201305-s.jpg",
-  "hot": 39
+  "hot": 39,
+  "u": "082450"
  },
  {
   "id": "20250826200912",
@@ -3327,7 +3578,8 @@ window.MC_PRODUCTS = [
   "barcode": "070266",
   "code": "2000500063",
   "img": "images/products/20250826200912.jpg",
-  "thumb": "images/products/20250826200912-s.jpg"
+  "thumb": "images/products/20250826200912-s.jpg",
+  "u": "070266"
  },
  {
   "id": "20250826200047",
@@ -3340,7 +3592,8 @@ window.MC_PRODUCTS = [
   "barcode": "250829",
   "code": "3000500060",
   "img": "images/products/20250826200047.jpg",
-  "thumb": "images/products/20250826200047-s.jpg"
+  "thumb": "images/products/20250826200047-s.jpg",
+  "u": "250829"
  },
  {
   "id": "20250826195108",
@@ -3353,7 +3606,8 @@ window.MC_PRODUCTS = [
   "barcode": "250828",
   "code": "3000500055",
   "img": "images/products/20250826195108.jpg",
-  "thumb": "images/products/20250826195108-s.jpg"
+  "thumb": "images/products/20250826195108-s.jpg",
+  "u": "250828"
  },
  {
   "id": "20250826192744",
@@ -3366,7 +3620,8 @@ window.MC_PRODUCTS = [
   "barcode": "096327",
   "code": "4000400046",
   "img": "images/products/20250826192744.jpg",
-  "thumb": "images/products/20250826192744-s.jpg"
+  "thumb": "images/products/20250826192744-s.jpg",
+  "u": "096327"
  },
  {
   "id": "20250826192256",
@@ -3380,7 +3635,8 @@ window.MC_PRODUCTS = [
   "code": "4000500044",
   "img": "images/products/20250826192256.jpg",
   "thumb": "images/products/20250826192256-s.jpg",
-  "hot": 37
+  "hot": 37,
+  "u": "250827"
  },
  {
   "id": "20250826190300",
@@ -3393,7 +3649,8 @@ window.MC_PRODUCTS = [
   "barcode": "089824",
   "code": "4000400031",
   "img": "images/products/20250826190300.jpg",
-  "thumb": "images/products/20250826190300-s.jpg"
+  "thumb": "images/products/20250826190300-s.jpg",
+  "u": "089824"
  },
  {
   "id": "20250826184610",
@@ -3406,6 +3663,7 @@ window.MC_PRODUCTS = [
   "barcode": "088919",
   "code": "5000300021",
   "img": "images/products/20250826184610.jpg",
-  "thumb": "images/products/20250826184610-s.jpg"
+  "thumb": "images/products/20250826184610-s.jpg",
+  "u": "088919"
  }
 ];
