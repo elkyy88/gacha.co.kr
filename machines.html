@@ -359,7 +359,11 @@ th{background:var(--tint);color:var(--brand-ink)}
 .swipe-hint{display:none}
 @media (max-width:640px){ .swipe-hint{display:flex} }
 /* 머신 사진 아래 '사양 확인' — 누르면 그 머신의 사양이 펼쳐짐 */
-.machine{align-content:start}
+.machine{grid-template-rows:auto auto 1fr auto}
+.machine .body{align-content:start}
+/* 카드 맨 아래 '가격 문의' — 누르면 문의 창(inquiry.js)이 열림 */
+.price-ask{padding:0 22px 22px}
+.price-ask .btn{display:flex;justify-content:center;width:100%;box-sizing:border-box}
 .machines:has(.mc-spec[open]){align-items:start}
 .mc-spec{border-bottom:1px solid var(--line);background:var(--tint)}
 .machine .photo:has(+ .mc-spec){border-bottom:0}
@@ -469,6 +473,7 @@ th{background:var(--tint);color:var(--brand-ink)}
             <p>1단부터 3단까지 쌓을 수 있습니다. (위의 사진은 2단입니다)</p>
             <ul><li>카드 결제</li><li>무인 운영</li><li>매출 자동 집계</li></ul>
           </div>
+          <div class="price-ask"><a class="btn btn-primary" href="business.html#contact" data-form="purchase" data-about="카드자판기형" aria-label="카드자판기형 가격 문의">가격 문의</a></div>
         </article>
         <article class="machine">
           <figure class="photo"><img src="images/machine-token.jpg" alt="토큰자판기형 캡슐머신" loading="lazy"></figure>
@@ -487,6 +492,7 @@ th{background:var(--tint);color:var(--brand-ink)}
             <p>토큰 교환기에서 토큰을 산 뒤 머신에 넣어 뽑습니다. 여러 대를 한곳에 모아 운영하는 가챠샵에 알맞습니다.</p>
             <ul><li>토큰 결제</li><li>여러 대 운영</li><li>가챠샵·뽑기샵</li></ul>
           </div>
+          <div class="price-ask"><a class="btn btn-primary" href="business.html#contact" data-form="purchase" data-about="토큰자판기형" aria-label="토큰자판기형 가격 문의">가격 문의</a></div>
         </article>
         <article class="machine">
           <figure class="photo"><img src="images/machine-coin.jpg" alt="동전자판기형 캡슐머신" loading="lazy"></figure>
@@ -505,6 +511,7 @@ th{background:var(--tint);color:var(--brand-ink)}
             <p>500원 동전을 넣고 손잡이를 돌리는 가장 익숙한 방식입니다. 전원이 필요 없어 어디든 둘 수 있습니다.</p>
             <ul><li>동전 결제</li><li>전원 불필요</li><li>설치 간편</li></ul>
           </div>
+          <div class="price-ask"><a class="btn btn-primary" href="business.html#contact" data-form="purchase" data-about="동전자판기형" aria-label="동전자판기형 가격 문의">가격 문의</a></div>
         </article>
       </div>
       <p class="swipe-hint" aria-hidden="true">옆으로 넘겨서 더 보기</p>

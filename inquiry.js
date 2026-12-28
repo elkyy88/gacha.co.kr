@@ -1,6 +1,7 @@
 /* ============================================================
    창업·구매 문의 팝업 (모든 페이지 공통)
    - "창업 문의", "창업 문의하기", "구매 문의하기" 버튼을 누르면 팝업이 열립니다.
+   - 버튼에 data-about="머신 이름"을 넣으면 그 머신의 "가격 문의"로 접수됩니다. (캡슐머신 페이지)
    - 접수 연결: 아래 FORM 설정에 구글 설문지 주소와 항목 ID를 넣으면
      팝업에서 보낸 내용이 설문지(= 구글 시트)로 자동 저장됩니다.
    - 알림 메일: 접수와 동시에 MAIL 설정의 주소(elkyy@naver.com)로 메일이 갑니다.
@@ -138,7 +139,7 @@
   ].join('\n');
 
   var modal, box, form, phone, name, agree, submitBtn, failMsg;
-  var state = { type: 'business', standalone: false, prevFocus: null };
+  var state = { type: 'business', about: '', standalone: false, prevFocus: null };
 
   function $(sel, root) { return (root || modal).querySelector(sel); }
 
@@ -218,7 +219,9 @@
       phone: phone.value,
       name: name.value.trim(),
       type: state.type === 'purchase' ? '구매 문의' : '창업 문의',
-      page: (document.title || '') + ' · ' + location.href.replace(/[?#].*$/, '')
+      about: state.about,
+      /* 설문지의 '문의 종류'는 정해진 값만 받을 수 있어, 어떤 머신의 가격 문의인지는 '문의 페이지' 칸 앞에 적습니다. */
+      page: (state.about ? '[' + state.about + ' 가격 문의] ' : '') + (document.title || '') + ' · ' + location.href.replace(/[?#].*$/, '')
     };
   }
 
@@ -269,8 +272,17 @@
     }
   }
 
-  function open(type, view) {
+  function setTitle() {
+    var h = $('#iq-title'), em = document.createElement('em');
+    h.textContent = state.about ? state.about + ' 가격 문의' : '연락처를 남겨주시면';
+    em.textContent = state.about ? '연락처를 남겨주시면 신속하게 안내드릴게요.' : '담당자가 신속하게 연락드릴게요.';
+    h.appendChild(em);
+  }
+
+  function open(type, view, about) {
     state.type = type || 'business';
+    state.about = about || '';
+    setTitle();
     state.standalone = view === 'consent';
     state.prevFocus = document.activeElement;
     failMsg.classList.remove('show');
@@ -333,10 +345,11 @@
     try { when = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }); } catch (e) { when = String(new Date()); }
     var body = {
       access_key: MAIL.key,
-      subject: '[홈페이지 ' + data.type + '] ' + data.name + ' ' + data.phone,
+      subject: '[홈페이지 ' + (data.about ? '가격 문의 · ' + data.about : data.type) + '] ' + data.name + ' ' + data.phone,
       from_name: '미디어캡슐 홈페이지'
     };
-    body['문의 종류'] = data.type;
+    body['문의 종류'] = data.about ? '가격 문의' : data.type;
+    if (data.about) body['문의한 머신'] = data.about;
     body['휴대폰 번호'] = data.phone;
     body['성함 또는 회사명'] = data.name;
     body['보낸 페이지'] = data.page;
@@ -381,7 +394,7 @@
       if (df === 'business' || df === 'purchase') {
         e.preventDefault(); e.stopPropagation();
         closeMobileNav();
-        open(df);
+        open(df, null, t.getAttribute('data-about'));
       } else if (/#contact$/.test(href)) {
         e.preventDefault();
         closeMobileNav();
