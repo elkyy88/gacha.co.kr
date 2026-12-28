@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>가챠머신 종류 — 카드·토큰·동전 캡슐머신 | 미디어캡슐</title>
 <!-- SEO -->
-<meta name="description" content="카드자판기형·토큰자판기형·동전자판기형 가챠머신(캡슐머신)의 결제 방식, 전원, 크기, 캡슐 규격을 비교해 보세요. 공간 위치와 크기를 알려 주시면 알맞은 머신과 대수를 제안해 드립니다.">
+<meta name="description" content="카드자판기형·토큰자판기형·동전자판기형 가챠머신(캡슐머신)의 결제 방식, 전원, 크기, 캡슐 규격을 확인해 보세요. 공간 위치와 크기를 알려 주시면 알맞은 머신과 대수를 제안해 드립니다.">
 <link rel="canonical" href="https://www.gacha.co.kr/machines.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="미디어캡슐">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="가챠머신 종류 — 카드·토큰·동전 캡슐머신 | 미디어캡슐">
-<meta property="og:description" content="카드자판기형·토큰자판기형·동전자판기형 가챠머신(캡슐머신)의 결제 방식, 전원, 크기, 캡슐 규격을 비교해 보세요. 공간 위치와 크기를 알려 주시면 알맞은 머신과 대수를 제안해 드립니다.">
+<meta property="og:description" content="카드자판기형·토큰자판기형·동전자판기형 가챠머신(캡슐머신)의 결제 방식, 전원, 크기, 캡슐 규격을 확인해 보세요. 공간 위치와 크기를 알려 주시면 알맞은 머신과 대수를 제안해 드립니다.">
 <meta property="og:url" content="https://www.gacha.co.kr/machines.html">
 <meta property="og:image" content="https://www.gacha.co.kr/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -358,6 +358,21 @@ th{background:var(--tint);color:var(--brand-ink)}
 }
 .swipe-hint{display:none}
 @media (max-width:640px){ .swipe-hint{display:flex} }
+/* 머신 사진 아래 '사양 확인' — 누르면 그 머신의 사양이 펼쳐짐 */
+.machine{align-content:start}
+.machines:has(.mc-spec[open]){align-items:start}
+.mc-spec{border-bottom:1px solid var(--line);background:var(--tint)}
+.machine .photo:has(+ .mc-spec){border-bottom:0}
+.mc-spec summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:0 22px;font-size:15px;font-weight:700;color:var(--brand-ink)}
+.mc-spec summary::-webkit-details-marker{display:none}
+.mc-spec summary::after{content:"+";flex:none;font-size:22px;line-height:1;font-weight:700;color:var(--accent)}
+.mc-spec[open] summary::after{content:"−"}
+.mc-spec summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.mc-spec dl{margin:0;padding:2px 22px 12px;background:var(--surface);border-top:1px solid var(--line)}
+.mc-spec dl div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5}
+.mc-spec dl div:last-child{border-bottom:0}
+.mc-spec dt{color:var(--muted);font-weight:600}
+.mc-spec dd{margin:0;color:var(--brand-ink);font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -416,7 +431,6 @@ th{background:var(--tint);color:var(--brand-ink)}
       <p>카드, 토큰, 동전. 공간과 손님에 맞는 결제 방식의 머신을 고를 수 있습니다.</p>
       <div class="actions">
         <a class="btn btn-primary" href="business.html#contact">구매 문의하기</a>
-        <a class="btn btn-ghost" href="#compare">사양 비교</a>
       </div>
       </div>
       <svg class="caps" viewBox="0 0 230 190" aria-hidden="true">
@@ -439,6 +453,16 @@ th{background:var(--tint);color:var(--brand-ink)}
       <div class="machines m-swipe">
         <article class="machine">
           <figure class="photo"><img src="images/machine-card.jpg" alt="카드자판기형 캡슐머신" loading="lazy"></figure>
+          <details class="mc-spec">
+            <summary>사양 확인</summary>
+            <dl>
+              <div><dt>결제 방식</dt><dd>신용·체크카드</dd></div>
+              <div><dt>전원</dt><dd>일반 콘센트 (110/220V 12W)</dd></div>
+              <div><dt>크기</dt><dd>380 × 440 × 630&nbsp;mm <span style="white-space:nowrap">(가로×세로×높이)</span></dd></div>
+              <div><dt>캡슐 규격</dt><dd>45&nbsp;mm ~ 100&nbsp;mm</dd></div>
+              <div><dt>어울리는 공간</dt><dd>백화점·쇼핑몰, 무인 매장</dd></div>
+            </dl>
+          </details>
           <div class="body">
             <h3>카드자판기형</h3>
             <p>신용카드·체크카드로 바로 결제합니다. 현금 없이도 누구나 이용할 수 있어 무인 운영에 가장 알맞습니다.</p>
@@ -448,6 +472,16 @@ th{background:var(--tint);color:var(--brand-ink)}
         </article>
         <article class="machine">
           <figure class="photo"><img src="images/machine-token.jpg" alt="토큰자판기형 캡슐머신" loading="lazy"></figure>
+          <details class="mc-spec">
+            <summary>사양 확인</summary>
+            <dl>
+              <div><dt>결제 방식</dt><dd>토큰 (교환기에서 구매)</dd></div>
+              <div><dt>전원</dt><dd>토큰 교환기만 콘센트</dd></div>
+              <div><dt>크기</dt><dd>가로 320&nbsp;mm × 세로 586&nbsp;mm</dd></div>
+              <div><dt>캡슐 규격</dt><dd>45&nbsp;mm ~ 75&nbsp;mm</dd></div>
+              <div><dt>어울리는 공간</dt><dd>가챠샵·뽑기샵, 여러 대 운영</dd></div>
+            </dl>
+          </details>
           <div class="body">
             <h3>토큰자판기형</h3>
             <p>토큰 교환기에서 토큰을 산 뒤 머신에 넣어 뽑습니다. 여러 대를 한곳에 모아 운영하는 가챠샵에 알맞습니다.</p>
@@ -456,6 +490,16 @@ th{background:var(--tint);color:var(--brand-ink)}
         </article>
         <article class="machine">
           <figure class="photo"><img src="images/machine-coin.jpg" alt="동전자판기형 캡슐머신" loading="lazy"></figure>
+          <details class="mc-spec">
+            <summary>사양 확인</summary>
+            <dl>
+              <div><dt>결제 방식</dt><dd>500원 동전</dd></div>
+              <div><dt>전원</dt><dd>동전교환기 또는 지폐교환기만 콘센트</dd></div>
+              <div><dt>크기</dt><dd>가로 320&nbsp;mm × 세로 586&nbsp;mm</dd></div>
+              <div><dt>캡슐 규격</dt><dd>45&nbsp;mm ~ 75&nbsp;mm</dd></div>
+              <div><dt>어울리는 공간</dt><dd>소매점·관광지, 소규모</dd></div>
+            </dl>
+          </details>
           <div class="body">
             <h3>동전자판기형</h3>
             <p>500원 동전을 넣고 손잡이를 돌리는 가장 익숙한 방식입니다. 전원이 필요 없어 어디든 둘 수 있습니다.</p>
@@ -464,30 +508,6 @@ th{background:var(--tint);color:var(--brand-ink)}
         </article>
       </div>
       <p class="swipe-hint" aria-hidden="true">옆으로 넘겨서 더 보기</p>
-    </div>
-  </section>
-
-  <section class="band tint" id="compare">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">사양 비교</span>
-        <h2>어떤 머신이 맞을까요?</h2>
-        <p class="lead">세 가지 머신의 결제 방식, 전원, 크기, 캡슐 규격을 한눈에 비교해 보세요.</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>항목</th><th>카드자판기형</th><th>토큰자판기형</th><th>동전자판기형</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>결제 방식</td><td data-label="카드자판기형">신용·체크카드</td><td data-label="토큰자판기형">토큰 (교환기에서 구매)</td><td data-label="동전자판기형">500원 동전</td></tr>
-            <tr><td>전원</td><td data-label="카드자판기형">일반 콘센트 (110/220V 12W)</td><td data-label="토큰자판기형">토큰 교환기만 콘센트</td><td data-label="동전자판기형">동전교환기 또는 지폐교환기만 콘센트</td></tr>
-            <tr><td>크기</td><td data-label="카드자판기형">380 × 440 × 630 mm (가로×세로×높이)</td><td data-label="토큰자판기형">가로 320 mm × 세로 586 mm</td><td data-label="동전자판기형">가로 320 mm × 세로 586 mm</td></tr>
-            <tr><td>캡슐 규격</td><td data-label="카드자판기형">45 mm ~ 100 mm</td><td data-label="토큰자판기형">45 mm ~ 75 mm</td><td data-label="동전자판기형">45 mm ~ 75 mm</td></tr>
-            <tr><td>어울리는 공간</td><td data-label="카드자판기형">백화점·쇼핑몰, 무인 매장</td><td data-label="토큰자판기형">가챠샵·뽑기샵, 여러 대 운영</td><td data-label="동전자판기형">소매점·관광지, 소규모</td></tr>
-          </tbody>
-        </table>
-      </div>
     </div>
   </section>
 
