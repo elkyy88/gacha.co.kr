@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>미디어캡슐</title>
-<style>body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#FBF8F3;color:#14213D;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{display:inline-block;margin-top:14px;background:#D62839;color:#FBF8F3;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700}</style>
+<title>페이지를 찾을 수 없습니다 | 미디어캡슐</title>
+<meta name="robots" content="noindex">
+<style>body{display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box;background:#004F9D url(/images/ui/doodle.svg) 50% 50%/960px auto;color:#14181D;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center;word-break:keep-all}
+div{padding:44px 40px;border-radius:26px;background:#fff;max-width:520px}h1{margin:0 0 10px;font-size:27px;font-weight:900;letter-spacing:-.02em}p{margin:0;color:#3F454D;line-height:1.7}
+a{display:inline-block;margin-top:22px;padding:14px 28px;border-radius:99px;background:#D01E50;color:#fff;font-weight:700;text-decoration:none}</style>
 </head>
 <body>
-<div><p>페이지를 찾을 수 없습니다.</p><a id="home" href="./">홈으로</a></div>
+<div><h1>페이지를 찾을 수 없습니다</h1><p>잠시 후 첫 화면으로 이동합니다.</p><a id="home" href="./">첫 화면으로 가기</a></div>
 <script>
 /* github.io 임시 주소에서는 /gacha.co.kr/ 아래에, 자체 도메인에서는 / 에 홈이 있음 */
 var home = /github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
