@@ -3,13 +3,81 @@
 // - 새 상품은 이 배열 맨 앞에 같은 형식으로 추가하면 목록 첫 페이지 맨 위에 올라가고 상세 페이지도 자동으로 생깁니다.
 //   id: 다른 상품과 겹치지 않는 값 (등록일시 숫자 등) / name: 상품명 / price: 1개 가격(숫자) / date: 등록일 / maker: 제조사(없으면 "")
 //   barcode, code: 바코드·관리코드(없으면 "") / img: 상품 사진(큰 것) / thumb: 목록용 작은 사진 경로 (아직 없으면 "")
-//   brand: 브랜드별 분류(POP 오른쪽 위 회사명) / cat: 상품군 분류("산리오","포켓몬","귀멸의 칼날","하이큐","주술회전","일본애니"(나머지 애니),"디즈니", 없으면 "") — 3천원 이하는 가격으로 자동 분류
+//   brand: 브랜드별 분류(POP 오른쪽 위 회사명)
+//   cat: 캐릭터별 분류("산리오","포켓몬","귀멸의 칼날","하이큐","주술회전","일본애니"(나머지 애니),"디즈니","톰과 제리","미니언즈","해리포터","토미카","별의 커비","무민","빤쮸토끼","동물", 해당 없으면 "")
+//   hot: 인기상품 순서(1, 2, 3 …) — 최근 3개월 출고량 순. 인기상품이 아니면 hot 없음.
 //   pin: 첫 페이지 고정 순서(1, 2, 3 …) — 최신 상품 6개 바로 다음에 이 순서로 나옵니다. 고정하지 않을 상품은 pin 없음.
 // - 엑셀 파일을 다시 주시면 이 파일을 통째로 다시 만들어 드립니다.  (생성: 2026-11-13, 200종)
 // - 2026-11-30: 신상 카탈로그 상품 31종을 맨 앞에 추가 (총 231종)
 // - 2026-12-23: 천년경영 최근 등록 상품 19종을 맨 앞에 추가 (총 250종), 회사별·상품군별 분류 추가
 // - 2026-12-23: 예전에 등록했지만 빠져 있던 3종 추가 (총 253종)
+// - 2026-12-28: 천년경영 신규 5종 추가, 사진을 모두 가격 없는 버전(설명문 제외)으로 교체, 캐릭터 분류 추가, 인기 순위(hot) 추가 (총 257종, 두 번 등록된 해리 포터 마법 아이템 컬렉션은 하나만 남김)
 window.MC_PRODUCTS = [
+ {
+  "id": "700020455642",
+  "name": "애니메이션 「봇치 더 록!」 봇치짱이 가득 피규어 Vol.3 (455642)",
+  "price": 7000,
+  "date": "2026-12-28",
+  "maker": "플랙스씨",
+  "brand": "부시로드",
+  "cat": "일본애니",
+  "barcode": "455642",
+  "code": "700020455642",
+  "img": "",
+  "thumb": ""
+ },
+ {
+  "id": "600030719463",
+  "name": "오네무탄 귀멸의 칼날 제7탄 (719463)",
+  "price": 6000,
+  "date": "2026-12-28",
+  "maker": "플랙스씨",
+  "brand": "스탠드스톤즈",
+  "cat": "귀멸의 칼날",
+  "barcode": "719463",
+  "code": "600030719463",
+  "img": "images/products/600030719463.jpg",
+  "thumb": "images/products/600030719463-s.jpg"
+ },
+ {
+  "id": "600030719456",
+  "name": "귀멸의 칼날 캐릭터 반창고 메지루시 마스코트 제4탄 (719456)",
+  "price": 6000,
+  "date": "2026-12-28",
+  "maker": "플랙스씨",
+  "brand": "스탠드스톤즈",
+  "cat": "귀멸의 칼날",
+  "barcode": "719456",
+  "code": "600030719456",
+  "img": "",
+  "thumb": ""
+ },
+ {
+  "id": "800020335953",
+  "name": "산리오 캐릭터즈 박스 워치 4 (335953)",
+  "price": 8000,
+  "date": "2026-12-28",
+  "maker": "플랙스씨",
+  "brand": "키탄클럽",
+  "cat": "산리오",
+  "barcode": "335953",
+  "code": "800020335953",
+  "img": "images/products/800020335953.jpg",
+  "thumb": "images/products/800020335953-s.jpg"
+ },
+ {
+  "id": "450040719128",
+  "name": "데코라PIC 아크릴 괴수 8호 vol.2 (719128)",
+  "price": 4500,
+  "date": "2026-12-28",
+  "maker": "플랙스씨",
+  "brand": "스탠드스톤즈",
+  "cat": "일본애니",
+  "barcode": "719128",
+  "code": "450040719128",
+  "img": "",
+  "thumb": ""
+ },
  {
   "id": "400050122301",
   "name": "변신 자동차 카-로봇 ONE",
@@ -20,8 +88,8 @@ window.MC_PRODUCTS = [
   "cat": "",
   "barcode": "2026122301",
   "code": "400050122301",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/400050122301.jpg",
+  "thumb": "images/products/400050122301-s.jpg"
  },
  {
   "id": "400040051524",
@@ -121,7 +189,7 @@ window.MC_PRODUCTS = [
   "date": "2026-12-16",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "토미카",
   "barcode": "901577",
   "code": "400040901577",
   "img": "images/products/400040901577.jpg",
@@ -150,8 +218,8 @@ window.MC_PRODUCTS = [
   "cat": "",
   "barcode": "2026110501",
   "code": "300050110501",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/300050110501.jpg",
+  "thumb": "images/products/300050110501-s.jpg"
  },
  {
   "id": "300050121502",
@@ -163,8 +231,8 @@ window.MC_PRODUCTS = [
   "cat": "",
   "barcode": "2026121502",
   "code": "300050121502",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/300050121502.jpg",
+  "thumb": "images/products/300050121502-s.jpg"
  },
  {
   "id": "3000502121501",
@@ -176,8 +244,8 @@ window.MC_PRODUCTS = [
   "cat": "",
   "barcode": "2026121501",
   "code": "3000502121501",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/3000502121501.jpg",
+  "thumb": "images/products/3000502121501-s.jpg"
  },
  {
   "id": "500030903663",
@@ -216,7 +284,8 @@ window.MC_PRODUCTS = [
   "barcode": "903991",
   "code": "400040903991",
   "img": "images/products/400040903991.jpg",
-  "thumb": "images/products/400040903991-s.jpg"
+  "thumb": "images/products/400040903991-s.jpg",
+  "hot": 47
  },
  {
   "id": "400040903328",
@@ -268,7 +337,8 @@ window.MC_PRODUCTS = [
   "barcode": "095047",
   "code": "500030095047",
   "img": "images/products/500030095047.jpg",
-  "thumb": "images/products/500030095047-s.jpg"
+  "thumb": "images/products/500030095047-s.jpg",
+  "hot": 6
  },
  {
   "id": "500030903601",
@@ -281,7 +351,8 @@ window.MC_PRODUCTS = [
   "barcode": "903601",
   "code": "500030903601",
   "img": "images/products/500030903601.jpg",
-  "thumb": "images/products/500030903601-s.jpg"
+  "thumb": "images/products/500030903601-s.jpg",
+  "hot": 10
  },
  {
   "id": "600020090646",
@@ -294,7 +365,8 @@ window.MC_PRODUCTS = [
   "barcode": "090646",
   "code": "600020090646",
   "img": "images/products/600020090646.jpg",
-  "thumb": "images/products/600020090646-s.jpg"
+  "thumb": "images/products/600020090646-s.jpg",
+  "hot": 3
  },
  {
   "id": "400040098697",
@@ -307,7 +379,8 @@ window.MC_PRODUCTS = [
   "barcode": "098697",
   "code": "400040098697",
   "img": "images/products/400040098697.jpg",
-  "thumb": "images/products/400040098697-s.jpg"
+  "thumb": "images/products/400040098697-s.jpg",
+  "hot": 46
  },
  {
   "id": "500030099373",
@@ -411,7 +484,8 @@ window.MC_PRODUCTS = [
   "barcode": "086113",
   "code": "500030086113",
   "img": "images/products/500030086113.jpg",
-  "thumb": "images/products/500030086113-s.jpg"
+  "thumb": "images/products/500030086113-s.jpg",
+  "hot": 36
  },
  {
   "id": "400040901140",
@@ -537,7 +611,7 @@ window.MC_PRODUCTS = [
   "date": "2026-11-29",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "톰과 제리",
   "barcode": "900822",
   "code": "500030900822",
   "img": "images/products/500030900822.jpg",
@@ -550,7 +624,7 @@ window.MC_PRODUCTS = [
   "date": "2026-11-29",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "톰과 제리",
   "barcode": "901508",
   "code": "500030901508",
   "img": "images/products/500030901508.jpg",
@@ -563,7 +637,7 @@ window.MC_PRODUCTS = [
   "date": "2026-11-29",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "무민",
   "barcode": "094552",
   "code": "500030094552",
   "img": "images/products/500030094552.jpg",
@@ -576,7 +650,7 @@ window.MC_PRODUCTS = [
   "date": "2026-11-30",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "무민",
   "barcode": "902147",
   "code": "500030902147",
   "img": "images/products/500030902147.jpg",
@@ -628,7 +702,7 @@ window.MC_PRODUCTS = [
   "date": "2026-11-29",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "동물",
   "barcode": "903885",
   "code": "400040903885",
   "img": "images/products/400040903885.jpg",
@@ -671,7 +745,8 @@ window.MC_PRODUCTS = [
   "barcode": "058318",
   "code": "",
   "img": "images/products/400040058318.jpg",
-  "thumb": "images/products/400040058318-s.jpg"
+  "thumb": "images/products/400040058318-s.jpg",
+  "hot": 17
  },
  {
   "id": "500030094156",
@@ -697,7 +772,8 @@ window.MC_PRODUCTS = [
   "barcode": "098710",
   "code": "400040098710",
   "img": "images/products/400040098710.jpg",
-  "thumb": "images/products/400040098710-s.jpg"
+  "thumb": "images/products/400040098710-s.jpg",
+  "hot": 19
  },
  {
   "id": "400040098840",
@@ -736,7 +812,8 @@ window.MC_PRODUCTS = [
   "barcode": "083181",
   "code": "400040083831",
   "img": "images/products/400040083831.jpg",
-  "thumb": "images/products/400040083831-s.jpg"
+  "thumb": "images/products/400040083831-s.jpg",
+  "hot": 23
  },
  {
   "id": "600020092954",
@@ -762,7 +839,8 @@ window.MC_PRODUCTS = [
   "barcode": "MC001",
   "code": "400050MC001",
   "img": "images/products/20261104085507.jpg",
-  "thumb": "images/products/20261104085507-s.jpg"
+  "thumb": "images/products/20261104085507-s.jpg",
+  "hot": 20
  },
  {
   "id": "20261103174102",
@@ -775,7 +853,8 @@ window.MC_PRODUCTS = [
   "barcode": "097287",
   "code": "500030097287",
   "img": "images/products/20261103174102.jpg",
-  "thumb": "images/products/20261103174102-s.jpg"
+  "thumb": "images/products/20261103174102-s.jpg",
+  "hot": 48
  },
  {
   "id": "20261102134641",
@@ -814,7 +893,8 @@ window.MC_PRODUCTS = [
   "barcode": "719074",
   "code": "",
   "img": "images/products/20261102133641.jpg",
-  "thumb": "images/products/20261102133641-s.jpg"
+  "thumb": "images/products/20261102133641-s.jpg",
+  "hot": 5
  },
  {
   "id": "20261102133408",
@@ -827,7 +907,8 @@ window.MC_PRODUCTS = [
   "barcode": "719043",
   "code": "600030719043",
   "img": "images/products/20261102133408.jpg",
-  "thumb": "images/products/20261102133408-s.jpg"
+  "thumb": "images/products/20261102133408-s.jpg",
+  "hot": 9
  },
  {
   "id": "20261020132523",
@@ -836,7 +917,7 @@ window.MC_PRODUCTS = [
   "date": "2026-10-20",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "해리포터",
   "barcode": "904271",
   "code": "500030904271",
   "img": "images/products/20261020132523.jpg",
@@ -853,7 +934,8 @@ window.MC_PRODUCTS = [
   "barcode": "90257",
   "code": "500030090257",
   "img": "images/products/20261019120906.jpg",
-  "thumb": "images/products/20261019120906-s.jpg"
+  "thumb": "images/products/20261019120906-s.jpg",
+  "hot": 1
  },
  {
   "id": "20261019120519",
@@ -866,7 +948,8 @@ window.MC_PRODUCTS = [
   "barcode": "905919",
   "code": "500030905919",
   "img": "images/products/20261019120519.jpg",
-  "thumb": "images/products/20261019120519-s.jpg"
+  "thumb": "images/products/20261019120519-s.jpg",
+  "hot": 4
  },
  {
   "id": "20261016110500",
@@ -892,7 +975,8 @@ window.MC_PRODUCTS = [
   "barcode": "718893",
   "code": "600030718893",
   "img": "images/products/20261016105647.jpg",
-  "thumb": "images/products/20261016105647-s.jpg"
+  "thumb": "images/products/20261016105647-s.jpg",
+  "hot": 7
  },
  {
   "id": "20261016105024",
@@ -904,8 +988,9 @@ window.MC_PRODUCTS = [
   "cat": "일본애니",
   "barcode": "718763",
   "code": "600030718763",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/20261016105024.jpg",
+  "thumb": "images/products/20261016105024-s.jpg",
+  "hot": 38
  },
  {
   "id": "20261016104601",
@@ -918,7 +1003,8 @@ window.MC_PRODUCTS = [
   "barcode": "718534",
   "code": "600030718534",
   "img": "images/products/20261016104601.jpg",
-  "thumb": "images/products/20261016104601-s.jpg"
+  "thumb": "images/products/20261016104601-s.jpg",
+  "hot": 2
  },
  {
   "id": "20261015130211",
@@ -927,11 +1013,12 @@ window.MC_PRODUCTS = [
   "date": "2026-10-15",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "동물",
   "barcode": "084447-r",
   "code": "200050084447-r",
   "img": "images/products/20261015130211.jpg",
-  "thumb": "images/products/20261015130211-s.jpg"
+  "thumb": "images/products/20261015130211-s.jpg",
+  "hot": 26
  },
  {
   "id": "20261015113556",
@@ -966,7 +1053,7 @@ window.MC_PRODUCTS = [
   "date": "2026-10-15",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "미니언즈",
   "barcode": "905858",
   "code": "500030905858",
   "img": "images/products/20261015112959.jpg",
@@ -979,7 +1066,7 @@ window.MC_PRODUCTS = [
   "date": "2026-10-15",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "빤쮸토끼",
   "barcode": "900709",
   "code": "500030900709",
   "img": "images/products/20261015112645.jpg",
@@ -1005,7 +1092,7 @@ window.MC_PRODUCTS = [
   "date": "2026-10-08",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "미니언즈",
   "barcode": "901560",
   "code": "500030901560",
   "img": "images/products/20261008141641.jpg",
@@ -1031,7 +1118,7 @@ window.MC_PRODUCTS = [
   "date": "2026-09-22",
   "maker": "",
   "brand": "미디어캡슐",
-  "cat": "",
+  "cat": "동물",
   "barcode": "12332",
   "code": "20005012332",
   "img": "images/products/20260922093400.jpg",
@@ -1061,7 +1148,8 @@ window.MC_PRODUCTS = [
   "barcode": "900648",
   "code": "600020900648",
   "img": "images/products/20260914092615.jpg",
-  "thumb": "images/products/20260914092615-s.jpg"
+  "thumb": "images/products/20260914092615-s.jpg",
+  "hot": 11
  },
  {
   "id": "20260914092207",
@@ -1074,7 +1162,8 @@ window.MC_PRODUCTS = [
   "barcode": "093166",
   "code": "500030093166",
   "img": "images/products/20260914092207.jpg",
-  "thumb": "images/products/20260914092207-s.jpg"
+  "thumb": "images/products/20260914092207-s.jpg",
+  "hot": 12
  },
  {
   "id": "20260904112042",
@@ -1087,7 +1176,8 @@ window.MC_PRODUCTS = [
   "barcode": "378620",
   "code": "800020378620",
   "img": "images/products/20260904112042.jpg",
-  "thumb": "images/products/20260904112042-s.jpg"
+  "thumb": "images/products/20260904112042-s.jpg",
+  "hot": 25
  },
  {
   "id": "20260904111805",
@@ -1100,7 +1190,8 @@ window.MC_PRODUCTS = [
   "barcode": "378613",
   "code": "800020378613",
   "img": "images/products/20260904111805.jpg",
-  "thumb": "images/products/20260904111805-s.jpg"
+  "thumb": "images/products/20260904111805-s.jpg",
+  "hot": 27
  },
  {
   "id": "20260904111022",
@@ -1113,7 +1204,8 @@ window.MC_PRODUCTS = [
   "barcode": "437358",
   "code": "800020437358",
   "img": "images/products/20260904111022.jpg",
-  "thumb": "images/products/20260904111022-s.jpg"
+  "thumb": "images/products/20260904111022-s.jpg",
+  "hot": 14
  },
  {
   "id": "20260904104451",
@@ -1122,11 +1214,12 @@ window.MC_PRODUCTS = [
   "date": "2026-09-04",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "빤쮸토끼",
   "barcode": "901423",
   "code": "500030901423",
   "img": "images/products/20260904104451.jpg",
-  "thumb": "images/products/20260904104451-s.jpg"
+  "thumb": "images/products/20260904104451-s.jpg",
+  "hot": 15
  },
  {
   "id": "600020093340",
@@ -1139,7 +1232,8 @@ window.MC_PRODUCTS = [
   "barcode": "093340",
   "code": "600020093340",
   "img": "images/products/600020093340.jpg",
-  "thumb": "images/products/600020093340-s.jpg"
+  "thumb": "images/products/600020093340-s.jpg",
+  "hot": 33
  },
  {
   "id": "20260903151545",
@@ -1187,7 +1281,7 @@ window.MC_PRODUCTS = [
   "date": "2026-08-25",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "톰과 제리",
   "barcode": "098659",
   "code": "500030098659",
   "img": "images/products/20260825135752.jpg",
@@ -1213,7 +1307,7 @@ window.MC_PRODUCTS = [
   "date": "2026-08-25",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "미니언즈",
   "barcode": "901546",
   "code": "500030901546",
   "img": "images/products/20260825135106.jpg",
@@ -1278,7 +1372,7 @@ window.MC_PRODUCTS = [
   "date": "2026-08-25",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "별의 커비",
   "barcode": "905643",
   "code": "400040905643",
   "img": "images/products/20260825124804.jpg",
@@ -1295,7 +1389,8 @@ window.MC_PRODUCTS = [
   "barcode": "900624",
   "code": "400040900624",
   "img": "images/products/20260825124448.jpg",
-  "thumb": "images/products/20260825124448-s.jpg"
+  "thumb": "images/products/20260825124448-s.jpg",
+  "hot": 30
  },
  {
   "id": "20260825123945",
@@ -1304,7 +1399,7 @@ window.MC_PRODUCTS = [
   "date": "2026-08-25",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "토미카",
   "barcode": "901867",
   "code": "400040901867",
   "img": "images/products/20260825123945.jpg",
@@ -1317,7 +1412,7 @@ window.MC_PRODUCTS = [
   "date": "2026-08-25",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "동물",
   "barcode": "904226",
   "code": "400040904226",
   "img": "images/products/20260825123701.jpg",
@@ -1330,7 +1425,7 @@ window.MC_PRODUCTS = [
   "date": "2026-08-25",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "동물",
   "barcode": "904813",
   "code": "400040904813",
   "img": "images/products/20260825123259.jpg",
@@ -1361,7 +1456,8 @@ window.MC_PRODUCTS = [
   "barcode": "099526",
   "code": "400040099526",
   "img": "images/products/20260825122355.jpg",
-  "thumb": "images/products/20260825122355-s.jpg"
+  "thumb": "images/products/20260825122355-s.jpg",
+  "hot": 16
  },
  {
   "id": "20260818181218",
@@ -1441,7 +1537,8 @@ window.MC_PRODUCTS = [
   "code": "400040901614",
   "img": "images/products/20260813163835.jpg",
   "thumb": "images/products/20260813163835-s.jpg",
-  "pin": 3
+  "pin": 3,
+  "hot": 22
  },
  {
   "id": "20260813163209",
@@ -1454,7 +1551,8 @@ window.MC_PRODUCTS = [
   "barcode": "093197",
   "code": "500030093197",
   "img": "images/products/20260813163209.jpg",
-  "thumb": "images/products/20260813163209-s.jpg"
+  "thumb": "images/products/20260813163209-s.jpg",
+  "hot": 24
  },
  {
   "id": "20260813162823",
@@ -1463,11 +1561,11 @@ window.MC_PRODUCTS = [
   "date": "2026-08-13",
   "maker": "",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "미니언즈",
   "barcode": "900792",
   "code": "500030900792",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/20260813162823.jpg",
+  "thumb": "images/products/20260813162823-s.jpg"
  },
  {
   "id": "20260813161402",
@@ -1480,7 +1578,8 @@ window.MC_PRODUCTS = [
   "barcode": "089640",
   "code": "600020089640",
   "img": "images/products/20260813161402.jpg",
-  "thumb": "images/products/20260813161402-s.jpg"
+  "thumb": "images/products/20260813161402-s.jpg",
+  "hot": 35
  },
  {
   "id": "20260810143541",
@@ -1502,11 +1601,11 @@ window.MC_PRODUCTS = [
   "date": "2026-08-10",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "동물",
   "barcode": "907494",
   "code": "400040907494",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/20260810123939.jpg",
+  "thumb": "images/products/20260810123939-s.jpg"
  },
  {
   "id": "20260810103900",
@@ -1532,7 +1631,8 @@ window.MC_PRODUCTS = [
   "barcode": "083044",
   "code": "500030083044",
   "img": "images/products/20260810103320.jpg",
-  "thumb": "images/products/20260810103320-s.jpg"
+  "thumb": "images/products/20260810103320-s.jpg",
+  "hot": 28
  },
  {
   "id": "20260806101220",
@@ -1567,11 +1667,11 @@ window.MC_PRODUCTS = [
   "date": "2026-07-28",
   "maker": "",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "동물",
   "barcode": "902215",
   "code": "400040902215",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/20260728105403.jpg",
+  "thumb": "images/products/20260728105403-s.jpg"
  },
  {
   "id": "20260723104606",
@@ -1593,7 +1693,7 @@ window.MC_PRODUCTS = [
   "date": "2026-07-20",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "무민",
   "barcode": "094576",
   "code": "50003009457",
   "img": "images/products/20260720154532.jpg",
@@ -1650,8 +1750,8 @@ window.MC_PRODUCTS = [
   "cat": "일본애니",
   "barcode": "695884",
   "code": "450040695884",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/20260710152333.jpg",
+  "thumb": "images/products/20260710152333-s.jpg"
  },
  {
   "id": "20260709112617",
@@ -1717,7 +1817,8 @@ window.MC_PRODUCTS = [
   "code": "600020094453",
   "img": "images/products/20260630094535.jpg",
   "thumb": "images/products/20260630094535-s.jpg",
-  "pin": 6
+  "pin": 6,
+  "hot": 13
  },
  {
   "id": "20260630093019",
@@ -1752,7 +1853,7 @@ window.MC_PRODUCTS = [
   "date": "2026-06-30",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "해리포터",
   "barcode": "077968",
   "code": "500030077968",
   "img": "images/products/20260630092219.jpg",
@@ -1791,7 +1892,7 @@ window.MC_PRODUCTS = [
   "date": "2026-06-01",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "동물",
   "barcode": "901928",
   "code": "200050901928",
   "img": "images/products/20260601132512.jpg",
@@ -1821,7 +1922,8 @@ window.MC_PRODUCTS = [
   "barcode": "092084",
   "code": "500030092084",
   "img": "images/products/20260524193124.jpg",
-  "thumb": "images/products/20260524193124-s.jpg"
+  "thumb": "images/products/20260524193124-s.jpg",
+  "hot": 29
  },
  {
   "id": "20260524192540",
@@ -1843,7 +1945,7 @@ window.MC_PRODUCTS = [
   "date": "2026-05-24",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "톰과 제리",
   "barcode": "903113",
   "code": "500030903113",
   "img": "images/products/20260524192509.jpg",
@@ -1976,8 +2078,8 @@ window.MC_PRODUCTS = [
   "cat": "디즈니",
   "barcode": "096433",
   "code": "500030096433",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/20260524191717.jpg",
+  "thumb": "images/products/20260524191717-s.jpg"
  },
  {
   "id": "20260524191644",
@@ -2012,7 +2114,7 @@ window.MC_PRODUCTS = [
   "date": "2026-05-24",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "해리포터",
   "barcode": "085925",
   "code": "400040085925",
   "img": "images/products/20260524191525.jpg",
@@ -2038,11 +2140,12 @@ window.MC_PRODUCTS = [
   "date": "2026-05-24",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "동물",
   "barcode": "900419",
   "code": "400040900419",
   "img": "images/products/20260524191259.jpg",
-  "thumb": "images/products/20260524191259-s.jpg"
+  "thumb": "images/products/20260524191259-s.jpg",
+  "hot": 41
  },
  {
   "id": "20260524191140",
@@ -2051,11 +2154,11 @@ window.MC_PRODUCTS = [
   "date": "2026-05-24",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "별의 커비",
   "barcode": "902888",
   "code": "400040902888",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/20260524191140.jpg",
+  "thumb": "images/products/20260524191140-s.jpg"
  },
  {
   "id": "20260524191056",
@@ -2132,8 +2235,8 @@ window.MC_PRODUCTS = [
   "cat": "",
   "barcode": "865763",
   "code": "400040865763",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/20260519101458.jpg",
+  "thumb": "images/products/20260519101458-s.jpg"
  },
  {
   "id": "20260519101406",
@@ -2142,7 +2245,7 @@ window.MC_PRODUCTS = [
   "date": "2026-05-19",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "동물",
   "barcode": "099502",
   "code": "400040099502",
   "img": "images/products/20260519101406.jpg",
@@ -2159,7 +2262,8 @@ window.MC_PRODUCTS = [
   "barcode": "098581",
   "code": "400040098581",
   "img": "images/products/20260513094726.jpg",
-  "thumb": "images/products/20260513094726-s.jpg"
+  "thumb": "images/products/20260513094726-s.jpg",
+  "hot": 42
  },
  {
   "id": "20260513094645",
@@ -2172,7 +2276,8 @@ window.MC_PRODUCTS = [
   "barcode": "087189",
   "code": "400040087189",
   "img": "images/products/20260513094645.jpg",
-  "thumb": "images/products/20260513094645-s.jpg"
+  "thumb": "images/products/20260513094645-s.jpg",
+  "hot": 21
  },
  {
   "id": "20260513094529",
@@ -2185,7 +2290,8 @@ window.MC_PRODUCTS = [
   "barcode": "067624",
   "code": "400040067624",
   "img": "images/products/20260513094529.jpg",
-  "thumb": "images/products/20260513094529-s.jpg"
+  "thumb": "images/products/20260513094529-s.jpg",
+  "hot": 31
  },
  {
   "id": "20260513083444",
@@ -2223,8 +2329,8 @@ window.MC_PRODUCTS = [
   "cat": "일본애니",
   "barcode": "2026042102",
   "code": "40006426042102",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/20260421201817.jpg",
+  "thumb": "images/products/20260421201817-s.jpg"
  },
  {
   "id": "20260421160923",
@@ -2285,11 +2391,12 @@ window.MC_PRODUCTS = [
   "date": "2026-04-21",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "토미카",
   "barcode": "902932",
   "code": "400040902932",
   "img": "images/products/20260421160523.jpg",
-  "thumb": "images/products/20260421160523-s.jpg"
+  "thumb": "images/products/20260421160523-s.jpg",
+  "hot": 44
  },
  {
   "id": "20260421160424",
@@ -2298,7 +2405,7 @@ window.MC_PRODUCTS = [
   "date": "2026-04-21",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "톰과 제리",
   "barcode": "902895",
   "code": "400040902895",
   "img": "images/products/20260421160424.jpg",
@@ -2337,7 +2444,7 @@ window.MC_PRODUCTS = [
   "date": "2026-04-13",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "토미카",
   "barcode": "900952",
   "code": "400040900952",
   "img": "images/products/20260413100736.jpg",
@@ -2363,7 +2470,7 @@ window.MC_PRODUCTS = [
   "date": "2026-04-13",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "톰과 제리",
   "barcode": "095573",
   "code": "500030095573",
   "img": "images/products/20260413094833.jpg",
@@ -2415,7 +2522,7 @@ window.MC_PRODUCTS = [
   "date": "2026-04-13",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "동물",
   "barcode": "094958",
   "code": "400040094958",
   "img": "images/products/20260413093706.jpg",
@@ -2428,7 +2535,7 @@ window.MC_PRODUCTS = [
   "date": "2026-03-31",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "토미카",
   "barcode": "098475",
   "code": "400040098475",
   "img": "images/products/20260331132002.jpg",
@@ -2454,7 +2561,7 @@ window.MC_PRODUCTS = [
   "date": "2026-03-30",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "미니언즈",
   "barcode": "098482",
   "code": "500030098482",
   "img": "images/products/20260330084700.jpg",
@@ -2467,24 +2574,11 @@ window.MC_PRODUCTS = [
   "date": "2026-03-30",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "톰과 제리",
   "barcode": "900754",
   "code": "400040900754",
   "img": "images/products/20260330084519.jpg",
   "thumb": "images/products/20260330084519-s.jpg"
- },
- {
-  "id": "20260318135744",
-  "name": "해리 포터 마법 아이템 컬렉션 (077968)",
-  "price": 5000,
-  "date": "2026-03-18",
-  "maker": "티아츠코리아",
-  "brand": "타카라토미아츠",
-  "cat": "",
-  "barcode": "077968",
-  "code": "500030077968",
-  "img": "images/products/20260318135744.jpg",
-  "thumb": "images/products/20260318135744-s.jpg"
  },
  {
   "id": "20260318135640",
@@ -2506,7 +2600,7 @@ window.MC_PRODUCTS = [
   "date": "2026-03-18",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "별의 커비",
   "barcode": "095863",
   "code": "400040095863",
   "img": "images/products/20260318135501.jpg",
@@ -2519,7 +2613,7 @@ window.MC_PRODUCTS = [
   "date": "2026-03-11",
   "maker": "Standstones",
   "brand": "키탄클럽",
-  "cat": "",
+  "cat": "동물",
   "barcode": "301004",
   "code": "450040301004",
   "img": "images/products/20260311132514.jpg",
@@ -2532,7 +2626,7 @@ window.MC_PRODUCTS = [
   "date": "2026-03-11",
   "maker": "JUICE",
   "brand": "키탄클럽",
-  "cat": "",
+  "cat": "동물",
   "barcode": "332655",
   "code": "650030332655",
   "img": "images/products/20260311131827.jpg",
@@ -2545,20 +2639,21 @@ window.MC_PRODUCTS = [
   "date": "2026-03-11",
   "maker": "Standstones",
   "brand": "키탄클럽",
-  "cat": "",
+  "cat": "동물",
   "barcode": "332594",
   "code": "500040332594",
   "img": "images/products/20260311125846.jpg",
-  "thumb": "images/products/20260311125846-s.jpg"
+  "thumb": "images/products/20260311125846-s.jpg",
+  "hot": 34
  },
  {
   "id": "20260303153849",
-  "name": "판다노아나 묶인 동물들 (332594)",
+  "name": "판다노아나 묶인 동물들 (092770)",
   "price": 6000,
   "date": "2026-03-03",
   "maker": "티아츠코리아",
   "brand": "판다노아나",
-  "cat": "",
+  "cat": "동물",
   "barcode": "092770",
   "code": "600020092770",
   "img": "images/products/20260303153849.jpg",
@@ -2584,7 +2679,7 @@ window.MC_PRODUCTS = [
   "date": "2026-03-03",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "동물",
   "barcode": "098871",
   "code": "400040098871",
   "img": "images/products/20260303150935.jpg",
@@ -2636,7 +2731,7 @@ window.MC_PRODUCTS = [
   "date": "2026-02-15",
   "maker": "YELL(옐)",
   "brand": "기타",
-  "cat": "",
+  "cat": "동물",
   "barcode": "200429",
   "code": "450040200429",
   "img": "images/products/20260215130135.jpg",
@@ -2652,8 +2747,8 @@ window.MC_PRODUCTS = [
   "cat": "디즈니",
   "barcode": "096471",
   "code": "500030096471",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/20260210140748.jpg",
+  "thumb": "images/products/20260210140748-s.jpg"
  },
  {
   "id": "20260210140418",
@@ -2701,7 +2796,7 @@ window.MC_PRODUCTS = [
   "date": "2026-01-20",
   "maker": "Kitanclub",
   "brand": "키탄클럽",
-  "cat": "",
+  "cat": "동물",
   "barcode": "307549",
   "code": "650030307549",
   "img": "images/products/20260120091311.jpg",
@@ -2727,7 +2822,7 @@ window.MC_PRODUCTS = [
   "date": "2026-01-06",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "해리포터",
   "barcode": "060922",
   "code": "400040060922",
   "img": "images/products/20260106113250.jpg",
@@ -2757,7 +2852,8 @@ window.MC_PRODUCTS = [
   "barcode": "097621",
   "code": "400040097621",
   "img": "images/products/20251230141521.jpg",
-  "thumb": "images/products/20251230141521-s.jpg"
+  "thumb": "images/products/20251230141521-s.jpg",
+  "hot": 32
  },
  {
   "id": "20251230141442",
@@ -2779,7 +2875,7 @@ window.MC_PRODUCTS = [
   "date": "2025-12-23",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "톰과 제리",
   "barcode": "900082",
   "code": "400040900082",
   "img": "images/products/20251223151117.jpg",
@@ -2818,11 +2914,12 @@ window.MC_PRODUCTS = [
   "date": "2025-12-23",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "동물",
   "barcode": "098314",
   "code": "200050098314",
   "img": "images/products/20251223150739.jpg",
-  "thumb": "images/products/20251223150739-s.jpg"
+  "thumb": "images/products/20251223150739-s.jpg",
+  "hot": 43
  },
  {
   "id": "20251217101607",
@@ -2831,7 +2928,7 @@ window.MC_PRODUCTS = [
   "date": "2025-12-17",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "빤쮸토끼",
   "barcode": "672487",
   "code": "600020672487",
   "img": "images/products/20251217101607.jpg",
@@ -2857,7 +2954,7 @@ window.MC_PRODUCTS = [
   "date": "2025-12-05",
   "maker": "Standstones",
   "brand": "스탠드스톤즈",
-  "cat": "",
+  "cat": "동물",
   "barcode": "717780",
   "code": "450040717780",
   "img": "images/products/20251205132726.jpg",
@@ -2870,7 +2967,7 @@ window.MC_PRODUCTS = [
   "date": "2025-12-05",
   "maker": "Standstones",
   "brand": "스탠드스톤즈",
-  "cat": "",
+  "cat": "동물",
   "barcode": "717049",
   "code": "450040717049",
   "img": "images/products/20251205132550.jpg",
@@ -2887,7 +2984,8 @@ window.MC_PRODUCTS = [
   "barcode": "2025112501",
   "code": "300050251125",
   "img": "images/products/20251125094237.jpg",
-  "thumb": "images/products/20251125094237-s.jpg"
+  "thumb": "images/products/20251125094237-s.jpg",
+  "hot": 8
  },
  {
   "id": "20251124091324",
@@ -2909,7 +3007,7 @@ window.MC_PRODUCTS = [
   "date": "2025-11-24",
   "maker": "미디어캡슐",
   "brand": "미디어캡슐",
-  "cat": "",
+  "cat": "동물",
   "barcode": "2025112403",
   "code": "300050251124",
   "img": "images/products/20251124091210.jpg",
@@ -2922,7 +3020,7 @@ window.MC_PRODUCTS = [
   "date": "2025-11-24",
   "maker": "미디어캡슐",
   "brand": "미디어캡슐",
-  "cat": "",
+  "cat": "동물",
   "barcode": "2025112402",
   "code": "300050251124",
   "img": "images/products/20251124091135.jpg",
@@ -2939,7 +3037,8 @@ window.MC_PRODUCTS = [
   "barcode": "20251124",
   "code": "300050251124",
   "img": "images/products/20251124085642.jpg",
-  "thumb": "images/products/20251124085642-s.jpg"
+  "thumb": "images/products/20251124085642-s.jpg",
+  "hot": 18
  },
  {
   "id": "20251101192027",
@@ -2978,7 +3077,8 @@ window.MC_PRODUCTS = [
   "barcode": "097553",
   "code": "400040097553",
   "img": "images/products/20251101191410.jpg",
-  "thumb": "images/products/20251101191410-s.jpg"
+  "thumb": "images/products/20251101191410-s.jpg",
+  "hot": 45
  },
  {
   "id": "20251101191158",
@@ -3055,8 +3155,8 @@ window.MC_PRODUCTS = [
   "cat": "하이큐",
   "barcode": "090653",
   "code": "40004009834",
-  "img": "",
-  "thumb": ""
+  "img": "images/products/20251021144059.jpg",
+  "thumb": "images/products/20251021144059-s.jpg"
  },
  {
   "id": "20251018100906",
@@ -3173,7 +3273,8 @@ window.MC_PRODUCTS = [
   "barcode": "073939",
   "code": "1000100076",
   "img": "images/products/20250826202505.jpg",
-  "thumb": "images/products/20250826202505-s.jpg"
+  "thumb": "images/products/20250826202505-s.jpg",
+  "hot": 40
  },
  {
   "id": "20250826201719",
@@ -3182,7 +3283,7 @@ window.MC_PRODUCTS = [
   "date": "2025-08-26",
   "maker": "티아츠코리아",
   "brand": "타카라토미아츠",
-  "cat": "",
+  "cat": "동물",
   "barcode": "087196",
   "code": "2000500070",
   "img": "images/products/20250826201719.jpg",
@@ -3212,7 +3313,8 @@ window.MC_PRODUCTS = [
   "barcode": "082450",
   "code": "200050082450",
   "img": "images/products/20250826201305.jpg",
-  "thumb": "images/products/20250826201305-s.jpg"
+  "thumb": "images/products/20250826201305-s.jpg",
+  "hot": 39
  },
  {
   "id": "20250826200912",
@@ -3234,7 +3336,7 @@ window.MC_PRODUCTS = [
   "date": "2025-08-26",
   "maker": "미디어캡슐",
   "brand": "미디어캡슐",
-  "cat": "",
+  "cat": "동물",
   "barcode": "250829",
   "code": "3000500060",
   "img": "images/products/20250826200047.jpg",
@@ -3273,11 +3375,12 @@ window.MC_PRODUCTS = [
   "date": "2025-08-26",
   "maker": "미디어캡슐",
   "brand": "미디어캡슐",
-  "cat": "",
+  "cat": "동물",
   "barcode": "250827",
   "code": "4000500044",
   "img": "images/products/20250826192256.jpg",
-  "thumb": "images/products/20250826192256-s.jpg"
+  "thumb": "images/products/20250826192256-s.jpg",
+  "hot": 37
  },
  {
   "id": "20250826190300",
