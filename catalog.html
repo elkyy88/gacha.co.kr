@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>가챠 도매 카탈로그 — 가격대별 정품 캡슐토이 | 미디어캡슐</title>
 <!-- SEO -->
 <meta name="description" content="가챠샵·문구점·소품샵·오락실에 공급하는 가챠 도매 카탈로그. 정품 캡슐토이를 가격대별로 보고 상품 코드, 거래 조건(최소 주문 금액 없음·선입금·당일 배송), 주문 연락처를 확인하고 PDF로 내려받으세요.">
@@ -19,62 +19,588 @@
 <meta property="og:image:alt" content="미디어캡슐 — 가챠·캡슐토이 도매, 가챠머신 설치, 가챠샵 창업">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className+=' js'</script>
-<style>.js .seo-list{display:none}</style>
+<style>.js .seo-list{display:none}/* 모아보기 링크 */
+.group-links{margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+.group-links h2{font-size:16px;margin:0 0 10px}
+.group-links ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.group-links a{display:inline-block;padding:7px 0;font-size:14px;color:var(--body);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.group-links a:hover{color:var(--brand-ink);text-decoration-color:var(--brand-ink)}
+@media print{.group-links{display:none}}
+</style>
 <!-- /SEO -->
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<meta name="theme-color" content="#004F9D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="site.css?v=15607be0">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="catalog-print.css?v=15607be0" media="print">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
+<style>
+/* 레이아웃: 캡슐 선반 — 메인 페이지와 같은 띠 구조. 색·글꼴 토큰은 메인 페이지와 동일하게 유지. */
+:root{
+  --bg:#FBF8F3; --surface:#FFFFFF; --fg:#14213D; --muted:#5F6878; --line:#E6DED1;
+  --brand:#14213D; --brand-ink:#14213D; --brand-soft:#F2ECE2; --brand-deep:#0D1629;
+  --accent:#D62839; --accent-deep:#B81F2E; --accent-soft:#FBE6E8; --accent-line:#F2C4C9; --on-accent:#FFFFFF;
+  --hero-fg:#FFFFFF; --cap-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2314213D'/%3E%3Cpath d='M7 32a25 25 0 0 1 50 0z' fill='%23D62839'/%3E%3Cpath d='M7 32a25 25 0 0 0 50 0z' fill='%23FBF8F3'/%3E%3Crect x='7' y='29.5' width='50' height='5' fill='%2314213D'/%3E%3C/svg%3E");
+  --font-display:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-logo:"Montserrat","Noto Sans KR",Arial,sans-serif;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* 다크 모드와 상관없이 항상 밝은 색으로 고정 */
+
+*{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1100px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-logo);font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-deep);line-height:1.2}
+.eyebrow::before{content:"";width:24px;height:24px;flex:none;background:var(--cap-img) no-repeat center/contain}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;line-height:1.25;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,40px);margin:8px 0 12px}
+h3{font-size:20px}
+p{margin:0}
+.lead{color:var(--muted);max-width:60ch}
+.section-head{max-width:640px;margin-bottom:36px}
+.band{padding-block:64px}
+.band.tint{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sample{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);vertical-align:middle;margin-left:6px}
+.note{font-size:13px;color:var(--muted)}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--font-body);font-size:15px;line-height:1.2}
+.btn-primary{background:var(--accent);color:#FBF8F3;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn-ghost{background:transparent;color:var(--hero-fg);border-color:rgba(255,255,255,.65)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-brand{background:var(--brand);color:#FBF8F3;border-color:var(--brand)}
+.btn-brand:hover{filter:brightness(1.12)}
+.btn-outline{background:transparent;color:var(--brand-ink);border-color:var(--brand-ink)}
+.btn-outline:hover{background:var(--brand-soft)}
+
+/* 헤더 */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;position:relative}
+.logo{display:block;line-height:0}
+.logo img{height:54px;width:auto;display:block}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.nav a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--brand-ink)}
+.nav a:hover,.nav a:focus-visible,.nav a[aria-current="page"]{background:var(--brand-soft);color:var(--brand-ink)}
+.nav .cta a{background:var(--brand);color:#FBF8F3;font-weight:700}
+.nav li.cta+li.cta{margin-left:4px}
+.nav .cta a:hover{background:var(--brand);filter:brightness(1.12)}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:12px;color:var(--fg);cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:22px;height:22px;display:block}
+@media (max-width:860px){
+  .site-header{position:static}
+  .site-header .wrap{flex-wrap:wrap;padding-block:10px 12px;gap:10px}
+  .logo img{height:42px}
+  .menu-btn{display:none}
+  .nav{width:100%}
+  .nav ul{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .nav li{grid-column:span 2}
+  .nav a{text-align:center;padding:9px 4px;font-size:14px;font-weight:600;background:var(--brand-soft);color:var(--brand-ink);white-space:nowrap}
+  .nav a[aria-current="page"]{box-shadow:0 0 0 2px var(--brand-ink) inset}
+  .nav .cta a{background:var(--brand);color:#FBF8F3}
+}
+
+/* 캡슐 그림 (로고 모티프) */
+.cap-ico{width:40px;height:40px;display:block;flex:none}
+.cap-ico.sm{width:18px;height:18px}
+.cap-ico.navy{--cap-top:#14213D;--cap-bottom:#FBF8F3}
+.cap-ico.flip{--cap-top:#FBF8F3;--cap-bottom:#D62839}
+.cap{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+  .cap{animation:float 6s ease-in-out infinite}
+  .cap:nth-child(2){animation-delay:-1.5s}.cap:nth-child(3){animation-delay:-3s}.cap:nth-child(4){animation-delay:-4.5s}.cap:nth-child(5){animation-delay:-2.2s}.cap:nth-child(6){animation-delay:-0.8s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+}
+
+/* 페이지 머리: 남색 바탕 + 흰 글씨 + 주황 포인트, 오른쪽에 떠다니는 캡슐 */
+.page-hero{background:var(--brand);color:var(--hero-fg);overflow:hidden;--mc-ink:#FBF8F3}
+.page-hero .wrap{padding-block:52px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.page-hero .txt{display:grid;gap:14px;min-width:0}
+.page-hero .eyebrow{color:var(--accent)}
+.page-hero h1{font-size:clamp(32px,4.6vw,52px);color:#FBF8F3}
+.page-hero p{max-width:52ch;opacity:.92;font-size:17px}
+.page-hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.page-hero .caps{width:230px;height:auto;display:block}
+@media (max-width:760px){ .page-hero .wrap{grid-template-columns:1fr;gap:8px;padding-block:40px 30px} .page-hero .caps{width:140px;justify-self:end;margin-top:-2px} }
+
+/* 상품 */
+.products{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.product{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0;display:grid;grid-template-rows:auto 1fr;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.product:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,33,61,.12);border-color:#E0D5C5}
+.product .ph{position:relative;aspect-ratio:1/1;max-width:100%;background:var(--brand-soft);display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center;padding:12px;border-bottom:1px dashed var(--line)}
+.product .ph .cap-ico{width:40px;height:40px;margin:0 auto 8px}
+.product .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#FFFFFF}
+.product .ph.has-img{padding:0;border-bottom:1px solid var(--line);background:#FFFFFF}
+.product .body{padding:14px 16px 16px;display:grid;gap:6px;align-content:start}
+.product h3{font-size:15px;line-height:1.4;font-weight:700;letter-spacing:0}
+.product .price{font-weight:800;color:var(--accent-deep);font-variant-numeric:tabular-nums;font-size:16px}
+@media (max-width:640px){ .products{grid-template-columns:repeat(2,1fr);gap:12px} .product .body{padding:12px 12px 14px} .product h3{font-size:14px} }
+.lead #total{color:var(--brand-ink)}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:32px}
+.pager button{min-width:40px;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:14px;font-weight:700;color:var(--brand-ink);cursor:pointer}
+.pager button:hover{background:var(--brand-soft)}
+.pager button[aria-current="page"]{background:var(--brand);color:#FBF8F3;border-color:var(--brand)}
+.pager button:disabled{opacity:.35;cursor:default;background:var(--surface)}
+.pager .gap{color:var(--muted);padding:0 2px}
+.empty{padding:40px 0;color:var(--muted)}
+
+/* 문의 띠 */
+.cta-band{background:var(--accent-soft);border-top:1px solid var(--accent-line);border-bottom:1px solid var(--accent-line)}
+.cta-band .wrap{padding-block:48px;display:grid;gap:16px;justify-items:start}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+
+/* 푸터 */
+.site-footer{background:var(--brand);color:#FBF8F3;padding-block:48px 56px;overflow:hidden}
+.site-footer .wrap{display:grid;gap:22px;position:relative}
+.site-footer .logo{background:#FFFFFF;padding:8px 14px;border-radius:14px;width:max-content;max-width:100%}
+.site-footer .logo img{height:46px}
+.site-footer .deco{position:absolute;right:0;top:-6px;width:150px;height:auto}
+@media (max-width:860px){ .site-footer .deco{width:84px;top:4px} }
+.site-footer .info{display:grid;gap:4px;font-size:13px;opacity:.88;max-width:70ch}
+.site-footer .info span{display:inline-block}
+.site-footer .info .sep{opacity:.45;margin:0 8px}
+.site-footer .links{display:flex;flex-wrap:wrap;gap:16px;font-size:13px}
+.site-footer .links a{text-decoration:none;opacity:.85;display:inline-block;padding:6px 0}
+.site-footer .links a:hover{opacity:1;text-decoration:underline}
+.site-footer .copy{font-size:12px;letter-spacing:.06em;opacity:.7;font-family:var(--font-logo);font-weight:800}
+@media (max-width:640px){ .site-footer .info span{display:block} .site-footer .info .sep{display:none} .site-footer .info{gap:8px} }
+
+/* 안내 토스트 */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--brand);color:#FBF8F3;padding:12px 18px;border-radius:999px;font-size:14px;z-index:40;max-width:calc(100% - 32px);text-align:center}
+
+/* =====================================================================
+   디자인: 회사 소개서 컨셉 — 크림 바탕 · 네이비 · 레드, 제목은 Noto Sans KR 굵은체
+   (위의 규칙보다 뒤에 있어서 이 블록이 우선 적용됨)
+   ===================================================================== */
+:root{
+  --bg:#FBF8F3; --surface:#FFFDF8; --tint:#F2ECE2; --fg:#14213D; --body:#4A5568; --muted:#5F6878; --line:#E6DED1;
+  --brand:#14213D; --brand-ink:#14213D; --brand-2:#22335A; --brand-soft:#F2ECE2; --brand-deep:#0D1629;
+  --brand-mid:#D62839; --brand-light:#E0D5C5;
+  --accent:#D62839; --accent-deep:#B81F2E; --accent-pop:#FF7A85; --accent-soft:#FBE6E8; --accent-line:#F2C4C9; --on-accent:#FBF8F3;
+  --cream:#FBF8F3; --mist:#C9D3E3; --muted-dark:#8E9BB8; --hero-fg:#FBF8F3; --warn-bg:#FBE6E8; --warn-ink:#B81F2E;
+  --font-display:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-logo:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+body{background:var(--bg);color:var(--fg)}
+h1,h2,h3{font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.lead{color:var(--body)}
+.note{color:var(--muted)}
+.eyebrow{font-family:var(--font-body);font-size:15px;font-weight:700;letter-spacing:.18em;text-transform:none;color:var(--accent-deep);gap:0}
+.eyebrow::before{display:none}
+.band.tint{background:var(--tint);border-color:var(--line)}
+.band.tint .card,.band.tint .step,.band.tint .machine,.band.tint .store,.band.tint .area,.band.tint .sites li,.band.tint .tl,.band.tint .chip{background:var(--surface)}
+@media (max-width:640px){ td:first-child{font-weight:800} }
+
+/* 머리글 */
+.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.logo img{height:44px}
+.nav a{color:var(--brand-ink)}
+.nav a:hover,.nav a:focus-visible,.nav a[aria-current="page"]{background:var(--tint);color:var(--brand-ink)}
+.nav .cta a,.nav .cta a:hover{background:var(--accent);color:var(--cream);filter:none}
+.nav .cta a:hover{background:var(--accent-deep)}
+@media (max-width:860px){ .logo img{height:36px} .nav .cta a{background:var(--accent);color:var(--cream)} }
+
+/* 버튼 */
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--cream)}
+.btn-primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn-brand{background:var(--brand);border-color:var(--brand);color:var(--cream)}
+.btn-brand:hover{filter:none;background:var(--brand-2);border-color:var(--brand-2)}
+.btn-outline{background:transparent;color:var(--brand-ink);border-color:var(--brand-ink)}
+.btn-outline:hover{background:var(--tint)}
+.btn-ghost{color:var(--cream);border-color:rgba(251,248,243,.6)}
+.btn-ghost:hover{background:rgba(251,248,243,.1)}
+
+/* 남색 띠: 대문 · 페이지 머리 (소개서 표지) */
+.hero,.page-hero{background:var(--brand);color:var(--cream);--cap-ink:#E9E0D2;--mc-ink:#FBF8F3}
+.hero .eyebrow,.page-hero .eyebrow{color:var(--accent-pop)}
+.hero h1,.page-hero h1{color:var(--cream)}
+.hero h1 em{color:var(--accent-pop)}
+.hero p,.page-hero p{color:var(--mist);opacity:1}
+
+/* 카드 공통 */
+.card,.step,.machine,.store,.panel,.form,.done,.tl,.faq details,.chip,.partner-grid li,.table-wrap,.prevnext a,.product,.radio{background:var(--surface);border-color:var(--line)}
+.card p,.step p,.machine p,.tl p,.faq details p{color:var(--body)}
+.card h3,.step h3,.machine h3,.tl h3{color:var(--brand-ink)}
+.step{border-top:6px solid var(--accent)}
+.step .num{font-family:var(--font-body);font-weight:700;letter-spacing:.16em;color:var(--accent-deep)}
+.step .num b{background:var(--brand);color:var(--cream);font-family:var(--font-display);font-weight:800;font-size:15px;font-synthesis:none}
+.step li,.machine li{background:var(--tint);color:var(--brand-ink)}
+.tl::before{background:var(--brand);color:var(--cream);font-weight:800}
+th{background:var(--tint);color:var(--brand-ink)}
+.photo,.ph{background:var(--tint)}
+.photo figcaption{background:rgba(20,33,61,.86);color:var(--cream)}
+
+/* 매장 목록 */
+.store h3{font-family:var(--font-body);font-weight:700;font-size:18px}
+.store h3 a{text-decoration-color:var(--line)}
+.store h3 a:hover{text-decoration-color:var(--accent)}
+.store-filter .chip{background:var(--surface);border-color:var(--line)}
+.store-filter .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--cream)}
+.store-filter .chip[aria-pressed="true"] span{color:rgba(251,248,243,.75)}
+
+/* 빨간 띠: 문의 · 환불 (소개서의 연락처 장) */
+.cta-band,.band.refund{background:var(--accent);border:0;color:var(--cream)}
+.cta-band .eyebrow,.band.refund .eyebrow,.cta-band h2,.band.refund h2,.cta-band .lead,.band.refund .lead{color:var(--cream)}
+.cta-band .btn-brand,.band.refund .btn-brand{background:var(--brand);border-color:var(--brand);color:var(--cream)}
+.cta-band .btn-outline{color:var(--cream);border-color:rgba(251,248,243,.85)}
+.cta-band .btn-outline:hover{background:rgba(251,248,243,.12)}
+.band.refund .card{background:var(--surface);border-color:transparent;color:var(--fg)}
+.band.refund .card p{color:var(--body)}
+.band.refund .card .note{color:var(--muted)}
+.band.refund .card .btn-primary{background:var(--brand);border-color:var(--brand)}
+.band.refund .card .btn-primary:hover{background:var(--brand-2);border-color:var(--brand-2)}
+
+/* 푸터 */
+.site-footer{background:var(--brand);color:var(--cream);--cap-ink:#E9E0D2}
+.site-footer .logo{background:none;padding:0;border-radius:0}
+.site-footer .logo img{height:40px}
+.site-footer .info{color:var(--mist);opacity:1}
+.site-footer .links a{color:var(--cream)}
+.site-footer .copy{font-family:var(--font-body);font-weight:700;letter-spacing:.16em;color:var(--muted-dark);opacity:1}
+.toast{background:var(--brand);color:var(--cream)}
+
+/* 상품 (캡슐토이 · 상품 상세) */
+.product h3{font-family:var(--font-body);font-weight:700}
+.product .price,.detail .price{color:var(--accent)}
+.product:hover{box-shadow:0 10px 24px rgba(20,33,61,.12);border-color:#D8CCBA}
+.product .ph{background:var(--tint)}
+.pager button{background:var(--surface);border-color:var(--line)}
+.pager button:hover{background:var(--tint)}
+.pager button[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:var(--cream)}
+.pager button:disabled{background:var(--surface)}
+.detail .photo{background:var(--tint)}
+.prevnext span{color:var(--accent-deep)}
+
+/* 환불 문의 양식 */
+.control{background:var(--surface);border-color:var(--line)}
+.control:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.seg{background:var(--tint)}
+.seg input:checked+span{background:var(--surface);box-shadow:0 0 0 1.5px var(--accent) inset}
+.radio:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.panel.soft,.callout{background:var(--tint);border-color:var(--line)}
+.panel li::before{color:var(--accent)}
+.help{background:var(--bg);border-color:var(--line)}
+.modal-box .art{background:var(--tint)}
+/* 보완: 빨간 띠 안의 작은 글씨, 자주 묻는 질문 +/− 표시 */
+.cta-band .note,.cta-band .note a{color:var(--cream)}
+.faq summary::after{font-family:var(--font-body);font-weight:700;font-size:22px;line-height:1;color:var(--accent)}
+
+/* =====================================================================
+   휴대폰 화면 효율 (PC 화면은 그대로)
+   ===================================================================== */
+@media (max-width:860px){
+  /* 머리글: 로고 아래에 메뉴 6칸(3칸 × 2줄)을 항상 보이게 */
+  .site-header .wrap{flex-wrap:wrap;align-items:center;padding-block:10px 12px;gap:10px}
+  .logo img{height:34px}
+  .menu-btn{display:none}
+  .nav{display:block;width:100%}
+  .nav a{padding:9px 4px;font-size:14px}
+}
+
+@media (max-width:820px){
+  /* 메인 대문: 여백 줄이고 캡슐 그림은 버튼 옆에 작게 */
+  .hero .wrap{position:relative;padding-block:30px 28px;gap:0}
+  .hero h1{font-size:30px;margin:10px 0 12px}
+  .hero p{font-size:15px}
+  .hero .actions{margin-top:20px;padding-right:96px}
+  .hero-art{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:16px;width:84px;max-width:none;margin:0}
+}
+@media (max-width:640px){
+  /* 하위 페이지 머리: 그림 숨기고 여백 줄이기 */
+  .page-hero .wrap{padding-block:28px 26px;gap:0}
+  .page-hero .caps{display:none}
+  .page-hero .txt{gap:10px}
+  .page-hero h1{font-size:28px}
+  .page-hero p{font-size:15px}
+  .page-hero .actions{margin-top:6px}
+  .page-head{padding-block:28px 4px;gap:8px}
+  .page-head .caps{width:96px}
+
+  /* 띠 여백 · 제목 간격 */
+  .band{padding-block:44px}
+  .section-head{margin-bottom:22px}
+  h2{font-size:25px;margin:6px 0 10px}
+  .lead{font-size:15px}
+  .cta-row{margin-top:22px}
+  .cta-band .wrap{padding-block:38px}
+  .site-footer{padding-block:34px 40px}
+
+  /* 같은 모양 카드 묶음 → 옆으로 넘기는 한 줄 카드 (다음 카드가 살짝 보여서 넘길 수 있음을 알려줌) */
+  .m-swipe{display:flex!important;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:16px;
+           gap:12px;margin-left:-16px;margin-right:-16px;padding:2px 16px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .m-swipe::-webkit-scrollbar{display:none}
+  .m-swipe>*{flex:0 0 84%;max-width:330px;scroll-snap-align:start;min-width:0}
+  .m-swipe.photos>*{flex-basis:80%;max-width:none}
+  .swipe-hint{display:flex;align-items:center;gap:6px;margin:-4px 0 0;font-size:13px;color:var(--muted)}
+  .band.navy .swipe-hint{color:var(--muted-dark)}
+  .swipe-hint::after{content:"→"}
+
+  /* 카드 안쪽 여백 조금 줄이기 */
+  .card,.step,.area,.feature{padding:20px}
+  .card h3{margin:10px 0 6px}
+
+  /* 매장 목록 */
+  .store-filter{flex-wrap:nowrap;overflow-x:auto;margin:-8px -16px 14px;padding:0 16px 6px;scrollbar-width:none}
+  .store-filter::-webkit-scrollbar{display:none}
+  .store-filter .chip{flex:none;padding:8px 13px}
+  .stores{gap:10px}
+  .store{padding:14px 16px;gap:4px;border-radius:14px}
+  .store h3{font-size:16px}
+  .store .row{font-size:13px}
+}
+.swipe-hint{display:none}
+@media (max-width:640px){ .swipe-hint{display:flex} }
+
+/* =====================================================================
+   업체용 상품 카탈로그 (화면)
+   ===================================================================== */
+:root{--font-body:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--font-display:var(--font-body)}
+.page-hero .cat-meta{margin:2px 0 0;font-size:14px;line-height:1.6;color:var(--mist);max-width:60ch}
+.page-hero .cat-meta b{color:var(--cream)}
+.band.cat-terms{padding-block:30px}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center}
+.term .cap-ico{grid-row:span 2;width:42px;height:42px}
+.term h3{font-size:17px;margin:0;line-height:1.35}
+.term p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.order-line{margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:15px}
+.order-line b{font-weight:800}
+.order-line a{font-weight:800;color:var(--accent-deep);text-decoration:none;font-variant-numeric:tabular-nums}
+.cat-tools{display:grid;gap:12px;margin-bottom:6px}
+.tier-chips{display:flex;flex-wrap:wrap;gap:8px}
+.tier-chips button{border:1px solid var(--line);background:var(--surface);color:var(--brand-ink);border-radius:999px;padding:9px 15px;font:inherit;font-size:14px;font-weight:700;line-height:1.2;cursor:pointer}
+.tier-chips button:hover{border-color:var(--brand-ink)}
+.tier-chips button span{color:var(--muted);font-weight:500;margin-left:4px;font-variant-numeric:tabular-nums}
+.tier-chips button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--cream)}
+.tier-chips button[aria-pressed="true"] span{color:rgba(251,248,243,.75)}
+.cat-search{position:relative;display:block;max-width:440px}
+.cat-search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.cat-search input{width:100%;height:46px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:0 18px 0 44px;font:inherit;font-size:15px;color:var(--fg);-webkit-appearance:none;appearance:none}
+.cat-search input:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:transparent}
+.cat-count{margin:0;color:var(--muted);font-size:14px}
+.tier{margin-top:34px}
+.tier-head{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--brand)}
+.tier-head .cap-ico{width:26px;height:26px}
+.tier-head h3{font-size:24px;margin:0;font-variant-numeric:tabular-nums}
+.tier-head span{color:var(--muted);font-weight:700;font-size:15px}
+.product .ph .new{position:absolute;left:10px;top:10px;z-index:1;background:var(--accent);color:var(--cream);font-size:11px;font-weight:800;letter-spacing:.06em;line-height:1;padding:5px 8px;border-radius:999px}
+.product .series{margin:0;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.product h4{margin:0;font-size:15px;line-height:1.4;font-weight:700;letter-spacing:0}
+.product .meta{margin:2px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px}
+.product .code{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#cat-list .empty{padding:36px 0}
+@media (max-width:760px){ .terms{grid-template-columns:1fr;gap:10px} .term{padding:14px 16px} }
+@media (max-width:640px){
+  .band.cat-terms{padding-block:24px}
+  .tier-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+  .tier-chips::-webkit-scrollbar{display:none}
+  .tier-chips button{flex:none;padding:8px 13px}
+  .tier{margin-top:26px}
+  .tier-head h3{font-size:21px}
+  .product h4{font-size:14px}
+  .product .series{font-size:12px}
+}
+
+/* =====================================================================
+   A4 인쇄·PDF (표지 → 회사·거래 안내 → 가격대별 상품 → 뒤표지)
+   ===================================================================== */
+#print-root{display:none}
+@page{size:A4;margin:0}
+@media print{
+  html,body{margin:0!important;padding:0!important;background:#fff!important}
+  body::before{display:none!important}
+  body>*:not(#print-root):not(.svg-defs){display:none!important}
+  #print-root{display:block}
+}
+#print-root{color:#14213D;font-family:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;line-height:1.5;word-break:keep-all}
+#print-root *{animation:none!important;box-sizing:border-box}
+#print-root p,#print-root h1,#print-root h2,#print-root h3{margin:0}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;background:#FBF8F3;break-after:page;page-break-after:always}
+.pg:last-child{break-after:auto;page-break-after:auto}
+.pg-head{height:9mm;display:flex;align-items:center;gap:4mm;border-bottom:.35mm solid #14213D;padding-bottom:2.2mm;margin-bottom:4mm}
+.pg-logo{height:6.4mm;width:auto;display:block}
+.pg-title{margin-left:auto;font-size:8.5pt;font-weight:700;color:#5F6878}
+.pg-tier{font-size:8.5pt;font-weight:700;color:#FBF8F3;background:#14213D;border-radius:99mm;padding:.8mm 3.2mm;white-space:nowrap}
+.pg-foot{height:5mm;margin-top:3mm;display:flex;justify-content:space-between;align-items:center;gap:4mm;font-size:6.8pt;color:#5F6878;border-top:.25mm solid #E6DED1;padding-top:1.4mm}
+.pg-foot .no{font-weight:700;color:#14213D;font-variant-numeric:tabular-nums}
+/* 상품 쪽 */
+.pg.prod{padding:10mm 12mm;display:flex;flex-direction:column}
+.pg-body{flex:1;min-height:0}
+.p-tier{height:11mm;display:flex;align-items:center;gap:2.6mm;background:#14213D;color:#FBF8F3;border-radius:2.5mm;padding:0 4mm;margin-bottom:3mm;--cap-ink:#E9E0D2}
+.p-tier.gap{margin-top:5mm}
+.p-tier .p-cap{width:6.4mm;height:6.4mm;flex:none}
+.p-tier b{font-size:13.5pt;font-weight:900;font-variant-numeric:tabular-nums}
+.p-tier span{font-size:8.5pt;color:#C9D3E3}
+.p-row{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;height:58mm}
+.p-row+.p-row{margin-top:3mm}
+.p-card{background:#fff;border:.3mm solid #E6DED1;border-radius:2.5mm;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.p-ph{height:38mm;flex:none;position:relative;background:#fff;border-bottom:.3mm solid #EFE8DC}
+.p-ph img{position:absolute;left:1.4mm;top:1.4mm;width:calc(100% - 2.8mm);height:calc(100% - 2.8mm);object-fit:contain;display:block}
+.p-new{position:absolute;left:1.6mm;top:1.6mm;background:#D62839;color:#fff;font-size:5.8pt;font-weight:900;letter-spacing:.05em;line-height:1;padding:.9mm 1.8mm;border-radius:99mm}
+.p-txt{flex:1;min-height:0;padding:1.7mm 2.2mm 1.6mm;display:flex;flex-direction:column}
+.p-series{font-size:6.1pt;line-height:1.35;color:#5F6878;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-name{font-size:7.4pt;font-weight:700;line-height:1.3;margin-top:.3mm!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.p-name.l3{-webkit-line-clamp:3}
+.p-meta{margin-top:auto!important;display:flex;justify-content:space-between;align-items:baseline;gap:1mm}
+.p-price{font-size:8.4pt;font-weight:900;color:#D62839;font-variant-numeric:tabular-nums}
+.p-code{font-size:6pt;color:#5F6878;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 표지·뒤표지 */
+.pg.cover,.pg.back{background:#14213D;color:#FBF8F3;padding:16mm 16mm 14mm;display:flex;flex-direction:column;--cap-ink:#E9E0D2;--mc-ink:#FBF8F3}
+.cv-logo{height:11mm;width:auto;display:block;align-self:flex-start}
+.cv-main{margin-top:46mm;position:relative;z-index:1}
+.cv-eyebrow{font-size:10pt;font-weight:700;letter-spacing:.28em;color:#FF7A85;margin-bottom:5mm!important}
+.cover h1{font-size:44pt;line-height:1.2;font-weight:900;color:#FBF8F3;letter-spacing:-.01em}
+.cv-sub{font-size:13pt;line-height:1.65;color:#C9D3E3;margin-top:8mm!important}
+.cv-sub b{color:#FBF8F3}
+.cv-art{position:absolute;right:8mm;bottom:50mm;width:118mm;height:auto}
+.cv-foot{margin-top:auto;border-top:.3mm solid rgba(201,211,227,.35);padding-top:5mm;font-size:9pt;line-height:1.75;color:#C9D3E3;position:relative;z-index:1}
+.cv-foot b{color:#FBF8F3}
+.cv-date{font-size:11pt;font-weight:700;color:#FBF8F3}
+.cv-logo2{height:9mm;width:auto;display:block;margin-bottom:3mm}
+.back .bk-main{margin-top:26mm;position:relative;z-index:1}
+.back h2{font-size:26pt;line-height:1.3;font-weight:900;color:#FBF8F3}
+.bk-lines{margin-top:11mm;display:grid;gap:4.5mm}
+.bk-lines p{display:flex;align-items:baseline;gap:6mm;font-size:16pt;font-weight:900;font-variant-numeric:tabular-nums}
+.bk-lines span{font-size:10pt;font-weight:500;color:#C9D3E3;min-width:22mm}
+.bk-qr{margin-top:13mm;display:flex;align-items:center;gap:6mm}
+.bk-qr .qr{width:33mm;height:33mm;border-radius:2.5mm;flex:none;display:block}
+.bk-qr p{font-size:10pt;line-height:1.65;color:#C9D3E3}
+.bk-qr b{color:#FBF8F3}
+.bk-art{position:absolute;right:10mm;top:18mm;width:74mm;height:auto}
+/* 회사·거래 안내 쪽 */
+.pg.intro{padding:10mm 14mm;display:flex;flex-direction:column}
+.in-eyebrow{font-size:8.5pt;font-weight:700;letter-spacing:.25em;color:#B81F2E;margin-bottom:2mm!important}
+.intro h2{font-size:20pt;line-height:1.32;font-weight:900;color:#14213D}
+.in-lead{font-size:9.4pt;line-height:1.7;color:#3B4458;margin-top:3mm!important;max-width:160mm}
+.in-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:6mm}
+.in-stats div{background:#F2ECE2;border-radius:3mm;padding:4mm}
+.in-stats b{display:block;font-size:18pt;font-weight:900;color:#D62839;line-height:1.1}
+.in-stats small{font-size:9pt;color:#14213D;margin-left:.6mm}
+.in-stats span{display:block;font-size:7.8pt;line-height:1.45;margin-top:2mm}
+.intro h3{font-size:11.5pt;font-weight:900;color:#14213D;margin-bottom:3mm!important}
+.in-terms{margin-top:8mm}
+.in-term-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.in-term-grid div{background:#fff;border:.3mm solid #E6DED1;border-radius:3mm;padding:4mm 3.6mm;display:grid;grid-template-columns:9mm 1fr;gap:1mm 3mm;align-items:center}
+.in-term-grid .ic{grid-row:span 2;width:9mm;height:9mm}
+.in-term-grid b{font-size:9.6pt;font-weight:900;line-height:1.3}
+.in-term-grid span{font-size:7.6pt;line-height:1.45;color:#5F6878}
+.ic.navy{--cap-top:#14213D;--cap-bottom:#FBF8F3}
+.ic.flip{--cap-top:#FBF8F3;--cap-bottom:#D62839}
+.in-cols{display:grid;grid-template-columns:1.2fr 1fr;gap:6mm;margin-top:8mm;flex:1;min-height:0}
+.in-how ol{list-style:none;margin:0;padding:0;display:grid;gap:2.6mm;counter-reset:s}
+.in-how ol li{counter-increment:s;display:grid;grid-template-columns:7mm 1fr;gap:.4mm 3mm;align-items:start}
+.in-how ol li::before{content:counter(s);grid-row:span 2;width:7mm;height:7mm;border-radius:50%;background:#14213D;color:#FBF8F3;font-size:9pt;font-weight:900;display:grid;place-items:center}
+.in-how ol li b{font-size:9.4pt;line-height:1.35}
+.in-how ol li span{font-size:7.9pt;line-height:1.5;color:#5F6878}
+.toc-h{margin-top:7mm!important}
+.toc{list-style:none;margin:0;padding:0;columns:2;column-gap:6mm}
+.toc li{display:flex;align-items:baseline;gap:2mm;padding:1.5mm 0;border-bottom:.25mm dashed #D8CCBA;break-inside:avoid;font-size:8.8pt}
+.toc li b{font-weight:900;min-width:14mm;font-variant-numeric:tabular-nums}
+.toc li span{color:#5F6878}
+.toc li em{margin-left:auto;font-style:normal;font-weight:700;color:#B81F2E;font-variant-numeric:tabular-nums}
+.in-contact{background:#14213D;color:#FBF8F3;border-radius:4mm;padding:6mm;display:flex;flex-direction:column;align-self:start}
+.in-contact h3{color:#FBF8F3}
+.in-contact dl{display:grid;grid-template-columns:auto 1fr;gap:2.2mm 4mm;margin:0;font-size:9pt}
+.in-contact dt{color:#C9D3E3}
+.in-contact dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.qr-box{margin-top:6mm;display:flex;align-items:center;gap:4mm;padding-top:5mm;border-top:.3mm solid rgba(201,211,227,.3)}
+.qr-box .qr{width:25mm;height:25mm;border-radius:2mm;flex:none;display:block}
+.qr-box p{font-size:8pt;line-height:1.55;color:#C9D3E3}
+.qr-box b{color:#FBF8F3}
+.pg.intro .pg-foot{margin-top:6mm}
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" class="svg-defs"><defs><symbol id="cap" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#fff" stroke="#C9D2DC" stroke-width="1.6"/><path d="M4.4 27.9A20 20 0 0 1 43.6 20.1z" fill="var(--a,#fff)"/><path d="M4.4 27.9A20 20 0 0 0 43.6 20.1z" fill="var(--b,#E73062)"/><path d="M4.4 27.9L43.6 20.1" stroke="#14181D" stroke-width="1.5"/></symbol><symbol id="m" viewBox="0 0 104 172"><rect x=".8" y=".8" width="102.4" height="170.4" rx="3" fill="#FDFEFF" stroke="#B9C5D2" stroke-width="1.6"/><clipPath id="mw"><rect x="6" y="6" width="92" height="86" rx="6"/></clipPath><rect x="5" y="5" width="94" height="88" rx="7" fill="#DCE9F7" stroke="#C6D3E1" stroke-width="2"/><g clip-path="url(#mw)"><g transform="translate(2 66) rotate(85.7)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--j)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(15.4 66) rotate(47)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--j)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(28.8 66) rotate(170.7)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--j)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(42.2 66) rotate(23.6)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--h)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(55.6 66) rotate(327.2)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--i)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(69 66) rotate(93.4)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--h)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(82.4 66) rotate(69)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--j)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(95.8 66) rotate(169.3)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--j)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(9 76) rotate(171.5)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--j)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(22.4 76) rotate(310)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--h)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(35.8 76) rotate(228.5)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--j)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(49.2 76) rotate(140.4)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--h)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(62.6 76) rotate(241.7)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--h)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(76 76) rotate(57.4)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--j)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(89.4 76) rotate(15.4)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--h)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(102.8 76) rotate(296.5)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--i)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(2 86) rotate(170.2)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--j)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(15.4 86) rotate(331.3)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--i)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(28.8 86) rotate(257.1)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--i)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(42.2 86) rotate(142.2)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--j)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(55.6 86) rotate(160.1)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--h)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(69 86) rotate(316.4)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--h)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(82.4 86) rotate(12.9)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--i)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g><g transform="translate(95.8 86) rotate(78.1)"><path d="M-7.5 0a7.5 7.5 0 0 1 15 0z" fill="var(--j)"/><path d="M-7.5 0a7.5 7.5 0 0 0 15 0z" fill="#fff" fill-opacity=".78"/></g></g><rect x="12" y="10" width="80" height="50" fill="var(--c)" stroke="#fff" stroke-width="2"/><rect x="16" y="14" width="40" height="6.5" rx="3.2" fill="#fff"/><circle cx="84" cy="17.4" r="4.6" fill="var(--d)"/><g stroke="#fff" stroke-width="2"><rect x="19" y="33" width="17.5" height="17.5" rx="2.6" fill="var(--e)"/><circle cx="52.5" cy="42" r="9.2" fill="var(--f)"/><path d="M76.5 32l10.4 18H66z" fill="var(--g)" stroke-linejoin="round"/></g><rect x="5" y="97" width="94" height="48" rx="4" fill="#EAEEF4" stroke="#D5DDE6" stroke-width="1.4"/><circle cx="34" cy="121" r="16" fill="#fff" stroke="#D3DAE3" stroke-width="2.4"/><circle cx="34" cy="121" r="11.6" fill="#105FAD"/><path d="M22.6 123.2L43.6 114l1.8 5.6-21 9.4z" fill="#fff"/><rect x="61" y="102" width="33" height="17" rx="2.5" fill="#D6DDE6"/><rect x="70" y="105" width="15" height="2.8" rx="1.4" fill="#2F353C"/><rect x="71" y="111" width="19" height="5" rx="1.2" fill="#fff"/><rect x="61" y="123" width="33" height="17" rx="3" fill="#E73062"/><rect x="17" y="149.5" width="70" height="17.5" rx="5.5" fill="#14181D" stroke="#CBD3DD" stroke-width="2.2"/></symbol></defs></svg>
+
+<svg class="svg-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="cap" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="var(--cap-ink,#14213D)"/>
+      <path d="M7 32a25 25 0 0 1 50 0z" fill="var(--cap-top,#D62839)"/>
+      <path d="M7 32a25 25 0 0 0 50 0z" fill="var(--cap-bottom,#FBF8F3)"/>
+      <rect x="7" y="29.5" width="50" height="5" fill="var(--cap-ink,#14213D)"/>
+    </symbol>
+    <symbol id="machine" viewBox="0 0 320 480">
+      <circle cx="160" cy="150" r="132" fill="var(--mc-glass,#FBF8F3)" stroke="var(--mc-ink,#14213D)" stroke-width="16"/>
+      <ellipse cx="96" cy="74" rx="15" ry="30" transform="rotate(-35 96 74)" fill="var(--mc-hl,#F2ECE2)"/>
+      <use href="#cap" x="122" y="86" width="62" height="62"/>
+      <use href="#cap" x="182" y="122" width="58" height="58"/>
+      <use href="#cap" x="78" y="140" width="62" height="62"/>
+      <use href="#cap" x="140" y="178" width="62" height="62"/>
+      <rect x="16" y="270" width="288" height="38" rx="15" fill="var(--mc-ink,#14213D)"/>
+      <rect x="40" y="304" width="240" height="166" rx="30" fill="var(--mc-ink,#14213D)"/>
+      <rect x="58" y="320" width="204" height="132" rx="20" fill="var(--mc-body,#D62839)"/>
+      <circle cx="160" cy="368" r="40" fill="#FFFFFF"/>
+      <use href="#cap" x="134" y="342" width="52" height="52"/>
+      <rect x="104" y="424" width="112" height="16" rx="8" fill="var(--mc-slot,#B81F2E)"/>
+    </symbol>
+  </defs>
+</svg>
+
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="미디어캡슐 홈으로"><img src="images/logo-main.png" alt="MEDIA CAPSULE 미디어캡슐" width="929" height="184"></a>
-    <a class="call" href="tel:15226602" aria-label="전화 상담 1522-6602"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.6l1.7 4.6-2.2 1.7a13 13 0 0 0 6.1 6.1l1.7-2.2 4.6 1.7V19a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 3 5.7a2 2 0 0 1 2-2.2z"/></svg>1522-6602</a>
+    <a class="logo" href="index.html" aria-label="미디어캡슐 홈으로"><img src="images/logo-main.png" alt="MEDIA CAPSULE 미디어캡슐"></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       <ul>
-        <li><a href="index.html">회사소개</a></li><li><a href="machines.html">캡슐머신</a></li><li><a href="toys.html" aria-current="page">캡슐토이</a></li><li><a href="business.html">창업 안내</a></li><li class="cta"><a href="business.html#contact">창업 문의</a></li><li><a href="refund.html">환불 문의</a></li>
+        <li><a href="index.html">회사소개</a></li>
+        <li><a href="machines.html">캡슐머신</a></li>
+        <li><a href="toys.html" aria-current="page">캡슐토이</a></li>
+        <li><a href="business.html">창업 안내</a></li>
+        <li class="cta"><a href="business.html#contact">창업 문의</a></li>
+        <li><a href="refund.html">환불 문의</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="sign">
-    <div class="plate">
-      <h1>가챠 도매 카탈로그</h1>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="txt">
+      <span class="eyebrow">가챠 도매 · 업체용 상품 카탈로그</span>
+      <h1>캡슐토이 상품 카탈로그</h1>
       <p>가챠샵·문구점·소품샵·오락실에 정품 가챠(캡슐토이)를 도매로 공급합니다. 필요한 상품의 코드와 수량을 알려 주세요.</p>
       <div class="actions">
-        <a class="btn btn-pink" href="#" data-form="purchase">도매 문의하기</a>
-        <a class="btn btn-line" href="catalog.pdf" download="미디어캡슐_캡슐토이_상품카탈로그_2026-12.pdf">PDF 내려받기</a>
+        <a class="btn btn-primary" href="catalog.pdf" download="미디어캡슐_캡슐토이_상품카탈로그_2026-12.pdf">PDF 내려받기</a>
+        <a class="btn btn-ghost" href="#" data-form="purchase">도매 문의하기</a>
       </div>
-      <p class="fine">PDF는 2026년 12월 28일 기준 252종이고, 이 페이지는 신상이 올라오면 바로 바뀝니다.</p>
+      <p class="cat-meta">총 <b id="cat-total">0</b>종 · PDF는 2026년 12월 4일 기준이고, 이 페이지는 신상이 올라오면 바로 바뀝니다.</p>
+      </div>
+      <svg class="caps" viewBox="0 0 230 190" aria-hidden="true"><use href="#machine" x="60" y="4" width="122" height="183"/><use class="cap" href="#cap" x="4" y="30" width="52" height="52"/><use class="cap" href="#cap" x="182" y="14" width="44" height="44" style="--cap-top:#FBF8F3;--cap-bottom:#FF7A85"/><use class="cap" href="#cap" x="176" y="110" width="50" height="50"/><use class="cap" href="#cap" x="12" y="120" width="40" height="40" style="--cap-top:#FBF8F3;--cap-bottom:#FF7A85"/></svg>
     </div>
   </section>
 
-  <section class="sec tight" id="terms">
+  <section class="band cat-terms" id="terms">
     <div class="wrap">
-      <ul class="rules">
-        <li><svg class="cap" aria-hidden="true"><use href="#cap"/></svg><h2>최소 주문 금액 없음</h2><p>소량 주문도 부담 없이 시작할 수 있습니다.</p></li>
-        <li><svg class="cap blue" aria-hidden="true"><use href="#cap"/></svg><h2>선입금 결제</h2><p>입금이 확인되면 상품을 보내 드립니다.</p></li>
-        <li><svg class="cap" aria-hidden="true"><use href="#cap"/></svg><h2>당일 주문, 당일 배송</h2><p>300평 창고의 재고를 자체 차량으로 바로 납품합니다.</p></li>
-      </ul>
-      <p class="order-line"><span>영업 담당 정세환 <a href="tel:01091621692">010-9162-1692</a></span><span>대표번호 <a href="tel:15226602">1522-6602</a></span></p>
+      <div class="terms">
+        <div class="term"><svg class="cap-ico" aria-hidden="true"><use href="#cap"/></svg><h3>최소 주문 금액 없음</h3><p>소량 주문도 부담 없이 시작할 수 있습니다.</p></div>
+        <div class="term"><svg class="cap-ico navy" aria-hidden="true"><use href="#cap"/></svg><h3>선입금 결제</h3><p>입금이 확인되면 상품을 보내 드립니다.</p></div>
+        <div class="term"><svg class="cap-ico flip" aria-hidden="true"><use href="#cap"/></svg><h3>당일 주문·당일 배송</h3><p>300평 창고의 재고를 자체 차량으로 바로 납품합니다.</p></div>
+      </div>
+      <p class="order-line"><b>주문·문의</b><span>영업 담당 정세환 <a href="tel:01091621692">010-9162-1692</a></span><span>대표번호 <a href="tel:15226602">1522-6602</a></span></p>
     </div>
   </section>
 
-  <section class="sec tight gray" id="items">
+  <section class="band tint" id="items">
     <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">상품 목록</span>
+        <h2>가격대별 상품</h2>
+        <p class="lead">캡슐 1회 가격별로 묶었고, 같은 가격 안에서는 최신 상품부터 보여 드립니다. 상품을 누르면 큰 사진이 열립니다.</p>
+      </div>
       <div class="cat-tools">
-        <div><h2>가격대별 상품 <span id="cat-total">0</span>종</h2><p>캡슐 1회 가격별로 묶었고, 같은 가격 안에서는 최신 상품부터 보여 드립니다.</p></div>
-        <label class="cat-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cat-q" type="search" placeholder="상품명, 캐릭터, 코드 검색" autocomplete="off" aria-label="상품 검색"></label>
-        <div class="chips tier-chips" id="tier-chips" role="group" aria-label="가격대 고르기"></div>
+        <div class="tier-chips" id="tier-chips" role="group" aria-label="가격대 고르기"></div>
+        <label class="cat-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cat-q" type="search" placeholder="상품명·캐릭터·코드 검색" autocomplete="off" aria-label="상품 검색"></label>
         <p class="cat-count" id="cat-count" aria-live="polite"></p>
       </div>
       <div id="cat-list"><!-- SEO-LIST --><div class="seo-list"><p>캡슐토이 도매 카탈로그 상품 252종 (가격대별)</p><h3>1,000원 (2종)</h3><ul><li><a href="item/20250911121933.html">복불복 50개</a></li><li><a href="item/073939.html">캔 속 곤충 시리즈 PART 34</a></li></ul><h3>2,000원 (13종)</h3><ul><li><a href="item/908217.html">포켓몬스터 / 몬스터볼로 잡아라! 포켓몬 스티커 컬렉션 3</a></li><li><a href="item/20261015130211.html">Pokefasu 커피 뿜는 고양이</a></li><li><a href="item/12332.html">컵 고양이</a></li><li><a href="item/901928.html">눈부시다냥 2</a></li><li><a href="item/098314.html">동물모양 모찌3</a></li><li><a href="item/2025112501.html">스퀴시 쫀득쫀득 마시멜로 말랑이</a></li><li><a href="item/095740.html">산리오 시나모롤 스위트♡프린세스 마스코트 코튼캔디 컬러</a></li><li><a href="item/081736.html">산리오 캐릭터즈 보석 팔찌</a></li><li><a href="item/250901.html">모찌니 말랑이 키링</a></li><li><a href="item/087196.html">모찌니얼 모찌가 되고 싶은 동물들 제2탄</a></li><li><a href="item/087233.html">산리오 캐릭터즈 납작 마스코트 Team 팬시</a></li><li><a href="item/082450.html">시나모롤 트렌드 컬러 애니멀 마스코트</a></li><li><a href="item/070266.html">포켓몬 페이스 링 마스코트 PART 3</a></li></ul><h3>3,000원 (16종)</h3><ul><li><a href="item/2026110501.html">푸드 키캡 키링 / Food keycap keyring</a></li><li><a href="item/2026121502.html">과일 키캡 키링 / Fruit keycap keyring</a></li><li><a href="item/2026121501.html">쫀득달콤 말랑이 크림빵</a></li><li><a href="item/20261016.html">[말랑이] 쫀득쫀득 계란 후라이 말랑이 키링</a></li><li><a href="item/202606160002.html">DIY 푸드 시리즈 12종 레진아트 키링만들기</a></li><li><a href="item/2026061601.html">LED 키캡 스타 키링</a></li><li><a href="item/2025112404.html">변신 문어인형 타코</a></li><li><a href="item/2025112403.html">아기 판다 피규어2 (6종)</a></li><li><a href="item/2025112402.html">아기 판다 피규어 (5종)</a></li><li><a href="item/20251124.html">파스텔 친구들 4종</a></li><li><a href="item/251018.html">케도리</a></li><li><a href="item/2509012.html">케익과 햄버거의 부드럽고 푹신한 인형</a></li><li><a href="item/2509011.html">코무땅 인형 5종</a></li><li><a href="item/2509010.html">무표정 아기 곰돌이 제발 데려가 주세요</a></li><li><a href="item/250829.html">고민하는 고양이</a></li><li><a href="item/250828.html">플러쉬 참 인기스타인형키링</a></li></ul><h3>4,000원 (92종)</h3><ul><li><a href="item/2026122301.html">변신 자동차 카-로봇 ONE</a></li><li><a href="item/051524.html">나츠메 우인장 / 야옹 선생 소프비 콜렉션</a></li><li><a href="item/901577.html">토미카 키홀더 / 구급차량 대집합 스페셜</a></li><li><a href="item/903861.html">디즈니 Pixar / 토이스토리 5 미니 캡슐머신</a></li><li><a href="item/903991.html">포켓몬스터 / 새근새근 프렌즈 - 사이좋게 꾸벅꾸벅</a></li><li><a href="item/903328.html">포켓몬스터 / 기술포착! 여러가지 기술 Part.3</a></li><li><a href="item/098826.html">못말리는 어린양 숀 / 흔들흔들 연결되는 마스코트</a></li><li><a href="item/901140.html">그노시아 / 데포러버! 키홀더</a></li><li><a href="item/099038.html">New PANTY &amp; STOCKING with GARTERBELT / 꽈당 러버 마스코트 키홀더</a></li><li><a href="item/906633.html">나츠메 우인장 / 야옹선생 일상 스트랩 Part 8</a></li><li><a href="item/098284.html">MOTHER 2 / 참 마스코트</a></li><li><a href="item/901959.html">슈가버터 샌드트리 키홀더</a></li><li><a href="item/903885.html">개구리 합창단</a></li><li><a href="item/906480.html">호러 가챠 / 장난감 카메라를 아이가 무서워하는 이야기</a></li><li><a href="item/905841.html">판다노아나 / 머슬 성냥</a></li><li><a href="item/098697.html">하이큐!! / 연결되는 고리 참 마스코트 Vol.2</a></li><li><a href="item/098710.html">장송의 프리렌 / 데포러버! 키홀더</a></li><li><a href="item/098840.html">케이온! / 데포러버! 키홀더</a></li><li><a href="item/099687.html">도라에몽 / 연결하는 마킹 참</a></li><li><a href="item/083181.html">산리오 캐릭터즈 / 미니미 인형과 함께 피규어</a></li><li><a href="item/MC001.html">쫀득쫀득 아이스크림 말랑이 크런치</a></li><li><a href="item/905230.html">상어 보기 좋은 날 / 마킹 가챠 마스코트</a></li><li><a href="item/099762.html">영화 스미코구라시 / 하늘 왕국과 두 아이 마킹 가챠 마스코트</a></li><li><a href="item/905643.html">커비의 에어라이더 / 파워업! 아크릴 키링</a></li><li><a href="item/900624.html">시나모롤 / 큰 귀로 대롱대롱 반짝반짝 마스코트</a></li><li><a href="item/901867.html">토미카 프리미엄 박스아트 아크릴 키체인 2</a></li><li><a href="item/904226.html">운타네코 / 연결되는 고리 키링</a></li><li><a href="item/904813.html">시바이누 언덕</a></li><li><a href="item/902048.html">포켓몬스터 / 포켓피스 다이너 마스코트 키홀더</a></li><li><a href="item/099526.html">포켓몬스터 / 찾았다! 마스코트 -상자로 놀자</a></li><li><a href="item/098574.html">산리오 캐릭터즈 / 반짝이는 비눗방울</a></li><li><a href="item/901614.html">산리오 캐릭터즈 / 폭신폭신 플로키 마스코트</a></li><li><a href="item/902086.html">디즈니 / 디즈니프린세스의 비밀 아이템 &lt;보석함&gt;</a></li><li><a href="item/907494.html">Nobism / 기지개 하는 동물들 마킹 가챠 마스코트</a></li><li><a href="item/902215.html">동글동글동물 / 동글동글멍멍이 마킹 가챠 마스코트</a></li><li><a href="item/093395.html">하이큐!! / 연결되는 고리 마스코트</a></li><li><a href="item/098550.html">산리오 캐릭터즈 / 캔 속 캐릭!</a></li><li><a href="item/099434.html">포켓몬스터 / 우리 집 포켓몬 마스코트 모르는척</a></li><li><a href="item/097430.html">판다노아나 / 미니어쳐 스나이퍼 4</a></li><li><a href="item/903724.html">하이큐!! 데포러버 마킹 가챠 마스코트</a></li><li><a href="item/097645.html">극장판 닌자보이 란타로 / 데포러버 키홀더 2</a></li><li><a href="item/085925.html">해리 포터 / 납작 마스코트 -호그와트 마법학교</a></li><li><a href="item/901355.html">디즈니 곰돌이 푸 / 100 에이커 숲에 어서와요!</a></li><li><a href="item/900419.html">응~참아볼개 3</a></li><li><a href="item/902888.html">별의 커비 / KIRBY Play with WADDLE DEE! 라미네이트 핀 뱃지 컬렉션</a></li><li><a href="item/099564.html">나츠메 우인장 / 야옹 선생 일본 민속공예와 만나다 2</a></li><li><a href="item/091841.html">리카쨩 / Licca closet series 클리어 슈즈 컬렉션</a></li><li><a href="item/090660.html">하이큐!! / 고등학교 모티브 핀 뱃지 3 전국편</a></li><li><a href="item/099601.html">신카리온 / 신카리온 체인지 더 월드 키홀더 컬렉션</a></li><li><a href="item/865763.html">그렘린 / 기즈모 가득 컬렉션</a></li><li><a href="item/099502.html">구르메라니안</a></li><li><a href="item/098581.html">산리오 캐릭터즈 말랑한 스모어 샌드</a></li><li><a href="item/087189.html">산리오 캐릭터즈 꽈아악! 파카 피규어</a></li><li><a href="item/067624.html">산리오 캐릭터즈 릴렉스 스타일 피규어</a></li><li><a href="item/900990.html">가챠머신 꾸벅꾸벅 Fig.</a></li><li><a href="item/2026042102.html">짱구는 못말려! 페이스 체인지 미니카</a></li><li><a href="item/902932.html">포켓 토미카 같이 놀자! 로지스틱 차량 편</a></li><li><a href="item/902895.html">톰과 제리 새근새근 프렌드</a></li><li><a href="item/095856.html">산리오 시나모롤 반짝반짝 하늘과 잠자는 피규어</a></li><li><a href="item/093104.html">문호 스트레이독스 데포러버! 키홀더</a></li><li><a href="item/900952.html">포켓 토미카 집합! 경찰 차량 편</a></li><li><a href="item/099816.html">스미코구라시 하늘 왕국과 두 아이 미니 캡슐머신</a></li><li><a href="item/099700.html">냥츄 마킹 가챠 마스코트</a></li><li><a href="item/099557.html">나츠메 우인장 야옹 선생 일본의 민속 공예와 만나다</a></li><li><a href="item/094958.html">검은 고양이와 목걸이 피규어 컬렉션</a></li><li><a href="item/098475.html">토미카 키홀더 6</a></li><li><a href="item/900754.html">톰과 제리 맛있는 음식 마스코트 컬렉션 2</a></li><li><a href="item/095863.html">별의 커비 웨이들 디 가득 컬렉션</a></li><li><a href="item/098871.html">가지고 노는 동물 시리즈 황제 펭귄</a></li><li><a href="item/092992.html">포켓몬스터 포케피스 마킹 가챠 마스코트</a></li><li><a href="item/099069.html">하이큐!! 포트레이트 반짝이는 캔뱃지</a></li><li><a href="item/092718.html">하이큐!! 찰싹! 데포르메 키홀더 vol.2</a></li><li><a href="item/093388.html">하이큐!! Morning 가랜드 컬렉션</a></li><li><a href="item/094910.html">산리오 캐릭터즈 메르헨공방 네임플레이트 미니어처 러버 마스코트</a></li><li><a href="item/060922.html">해리 포터 / 허니 듀크 간식 컬렉션</a></li><li><a href="item/095641.html">디즈니 미녀와 야수 벨의 드레스업 컬렉션</a></li><li><a href="item/097621.html">산리오 캐릭터즈 유령놀이 피규어 이불 유령 대집합</a></li><li><a href="item/097591.html">산리오 캐릭터즈 별빛천사 참</a></li><li><a href="item/900082.html">톰과 제리 Chill 타임 톰과 제리</a></li><li><a href="item/091674.html">산리오 캐릭터즈 새근새근 베이비 믹스 마스코트3</a></li><li><a href="item/094170.html">포켓몬 뜨아거 가득 컬렉션</a></li><li><a href="item/090028.html">산리오 캐릭터즈 쉬는 날</a></li><li><a href="item/090776.html">산리오 시나모롤 하늘색 이모션 참</a></li><li><a href="item/097553.html">산리오 마이멜로디&amp;쿠로미 애니버서리 컬렉션 꾸벅꾸벅 마스코트</a></li><li><a href="item/097652.html">극장판 닌자보이 란타로 꾸벅꾸벅 마스코트</a></li><li><a href="item/091834.html">Licca Closet series 베니티백 컬렉션</a></li><li><a href="item/090653.html">하이큐!! 고등학교 모티브 핀 뱃지2</a></li><li><a href="item/093258.html">산리오 마이멜로디 스위트 프린세스 마스코트</a></li><li><a href="item/096327.html">산리오 캐릭터즈 마이 멜로디, 쿠로미 스위트 프린세스 마스코트 하늘색</a></li><li><a href="item/250827.html">시바견의 일상</a></li><li><a href="item/089824.html">하이큐 폰 탭 컬렉션</a></li><li><a href="item/058318.html">산리오 / 폼폼푸린 마이컬러 피규어</a></li></ul><h3>4,500원 (7종)</h3><ul><li><a href="item/718800.html">귀멸의 칼날 일륜도 메지루시 마스코트</a></li><li><a href="item/695884.html">극장판 은하철도 999 아크릴 키홀더</a></li><li><a href="item/718626.html">데코라 PIC 아크릴 주술회전 -사멸회유-</a></li><li><a href="item/301004.html">귀여운 귀여운 고양이 변신 모자 피규어</a></li><li><a href="item/200429.html">운세뽑기 작은 새</a></li><li><a href="item/717780.html">시바 쿠라시 2</a></li><li><a href="item/717049.html">코기산책(느긋한 코기)</a></li></ul><h3>5,000원 (91종)</h3><ul><li><a href="item/905971.html">디즈니 / 응원해줘 마스코트 2 클리어라미네이트 플레이트</a></li><li><a href="item/905216.html">후지호로 / Red HORO 미니 콜렉션</a></li><li><a href="item/904479.html">디즈니 베이맥스 / 코스튬 Hide&amp;Seek 숨바꼭질 피규어</a></li><li><a href="item/903717.html">디즈니 프린세스 / 꼬옥 피규어</a></li><li><a href="item/903410.html">디즈니 캐릭터즈 / 둥실둥실 플로트타임</a></li><li><a href="item/903137.html">디즈니 / 곰돌이 푸 Hide&amp;Seek 숨바꼭질 피규어</a></li><li><a href="item/903663.html">포켓몬스터 / 몽글몽글 파우치</a></li><li><a href="item/904462.html">디즈니 프린세스 / Hide&amp;Seek 숨바꼭질 피규어</a></li><li><a href="item/900945.html">디즈니 곰돌이 푸 / 코스튬 피규어 컬렉션 4</a></li><li><a href="item/906268.html">디즈니 곰돌이 푸 / 흔들흔들 연결되는 마스코트 -빨간 셔츠 친구들-</a></li><li><a href="item/902147.html">MOOMIN / 몽글몽글 파우치</a></li><li><a href="item/910456.html">슈퍼 마리오 / 아장아장 요시</a></li><li><a href="item/095047.html">극장판 『체인소 맨 레제편』 / 데포Fig! 키홀더</a></li><li><a href="item/903601.html">디즈니 Pixar 토이 스토리 5 / 흔들흔들 연결되는 마스코트 Part 1</a></li><li><a href="item/099373.html">디즈니 / HAHAHA! Fig 토이 스토리</a></li><li><a href="item/902420.html">디즈니 프린세스 / 메모리 라이트</a></li><li><a href="item/902901.html">디즈니 / 베이맥스 냠냠 Fig.</a></li><li><a href="item/906770.html">디즈니 / 릴로&amp;스티치 코스튬 피규어 마스코트</a></li><li><a href="item/906671.html">디즈니 Pixar / 몬스터 주식회사에 어서오세요</a></li><li><a href="item/904837.html">디즈니 모아나 / 흔들흔들 연결되는 마스코트</a></li><li><a href="item/086113.html">디즈니 트위스티드 원더랜드 / 꾸벅Fig. 하츠라뷸 기숙사</a></li><li><a href="item/099137.html">지옥선생 누베 / 귀신의 손 마스코트 컬렉션</a></li><li><a href="item/099595.html">나츠메 우인장 / 헤어 밴드</a></li><li><a href="item/097362.html">ZOIDS / 꾸벅꾸벅 Fig.</a></li><li><a href="item/099571.html">포켓몬스터 / 립스틱 케이스 Part 4</a></li><li><a href="item/900822.html">톰과 제리 / 맛있는 음식 컬렉션 3</a></li><li><a href="item/901508.html">톰과 제리 / 천사와 악마 마킹 가챠 마스코트</a></li><li><a href="item/094552.html">MOOMIN / 꾸벅꾸벅 Fig. Part 4</a></li><li><a href="item/097041.html">그렘린 / Hide&amp;Seek 숨바꼭질 피규어</a></li><li><a href="item/094156.html">포켓몬스터 / 아장아장 팽도리</a></li><li><a href="item/097287.html">도라에몽 / 비밀도구 모션 피규어 마스코트</a></li><li><a href="item/904271.html">해리 포터·신비한 동물사전 / 마법생물 마킹 가챠 마스코트</a></li><li><a href="item/90257.html">강철의 연금술사 / 꾸벅꾸벅 마스코트</a></li><li><a href="item/905919.html">주술회전 / 꾸벅Fig. 제 3탄.</a></li><li><a href="item/905858.html">미니언즈 &amp; 몬스터즈 / 스탠드 피규어</a></li><li><a href="item/900709.html">카와이소니 / 맛있는 간식 마스코트</a></li><li><a href="item/906961.html">디즈니 / 곰돌이 푸 코스튬 피규어 마스코트</a></li><li><a href="item/901560.html">미니언즈 / Belloworld 세계여행 피규어 2</a></li><li><a href="item/093166.html">문호 스트레이독스 / 꾸벅 Fig.</a></li><li><a href="item/901423.html">카와이소니! 꾸벅꾸벅 Fig</a></li><li><a href="item/903922.html">문호 스트레이독스 / 찰싹! 데포르메 아크릴 스탠드</a></li><li><a href="item/098659.html">톰과 제리 / 싸여버린 피규어</a></li><li><a href="item/900914.html">기관차 토마스와 친구들 / 꽈당 피규어</a></li><li><a href="item/901546.html">미니언즈 / 냠냠 Fig 2</a></li><li><a href="item/901362.html">디즈니 / 릴로&amp;스티치 꾸벅꾸벅 Fig . Part2</a></li><li><a href="item/099359.html">디즈니 Pixar 몬스터 주식회사 / Charmy Roomettes</a></li><li><a href="item/900921.html">디즈니 베이맥스 / 흔들흔들 연결되는 마스코트</a></li><li><a href="item/905957.html">디즈니 / 디즈니 캐릭터즈 MIX Hide &amp; Seek 숨바꼭질 피규어</a></li><li><a href="item/093197.html">가정교사 히트맨 REBORN! / 꾸벅꾸벅 피규어 vol.2</a></li><li><a href="item/900792.html">미니언즈 / 연결되는 고리 마스코트</a></li><li><a href="item/097058.html">카드캡터 사쿠라 / 립스틱 케이스</a></li><li><a href="item/083044.html">카드캡터 사쿠라 / 꾸벅꾸벅 마스코트</a></li><li><a href="item/900808.html">못 말리는 어린 양 숀 / 꾸벅꾸벅 Fig.</a></li><li><a href="item/084560.html">디즈니 베이맥스 / 베이맥스 가득 컬렉션 2</a></li><li><a href="item/094576.html">MOOMIN / 클리어 소프비 피규어</a></li><li><a href="item/076398.html">디즈니 곰돌이 푸 비밀이야기 Fig. [리피트]</a></li><li><a href="item/094262.html">디즈니 캐릭터즈 / 정중한 인사 2</a></li><li><a href="item/098796.html">퍼글러 / HAHAHA! Fig.</a></li><li><a href="item/077968.html">해리 포터 / 마법 아이템 컬렉션</a></li><li><a href="item/099076.html">WIND BREAKER / 꽈당 피규어</a></li><li><a href="item/092084.html">하이큐!! / 꾸벅꾸벅 Fig. 아오바죠사이·후쿠로다니학원 교복</a></li><li><a href="item/092824.html">판다노아나 / PET HOOD</a></li><li><a href="item/903113.html">톰과 제리 / 꼬옥! 톰과 제리</a></li><li><a href="item/901348.html">디즈니 프린세스 / Have a Dream</a></li><li><a href="item/094255.html">디즈니 / 꾸벅꾸벅 Fig. 몬스터 대학교</a></li><li><a href="item/900976.html">디즈니 캐릭터 / MeltyMelt</a></li><li><a href="item/093470.html">하이큐!! / 데포Fig! 아오바죠사이, 후쿠로다니학원 키홀더</a></li><li><a href="item/097423.html">디즈니 프린세스 / 싸여버린 Fig.</a></li><li><a href="item/099656.html">극장판 『체인소 맨 레제편』 / 디럭스 파우치</a></li><li><a href="item/099458.html">곰돌이 푸 / 북 스탠드</a></li><li><a href="item/901645.html">디즈니 / 덤보 가득 컬렉션</a></li><li><a href="item/084157.html">디즈니 / 꾸벅꾸벅 Fig. 라푼젤</a></li><li><a href="item/096433.html">디즈니 릴로&amp;스티치2 / 코스튬 피규어 컬렉션</a></li><li><a href="item/087592.html">디즈니 캐릭터 / 루시퍼 가득 컬렉션</a></li><li><a href="item/094231.html">디즈니 인어공주 / Hide&amp;Seek 숨바꼭질 피규어</a></li><li><a href="item/099786.html">영화 스미코구라시 하늘 왕국와 두 아이 / 몽글몽글 파우치</a></li><li><a href="item/098536.html">디즈니 코코 꾸벅꾸벅 Fig.</a></li><li><a href="item/092442.html">디즈니 캐릭터즈 삐졌어요 피규어 컬렉션 2</a></li><li><a href="item/903014.html">디즈니 PIXAR 에일리언과 좋아하는 음식</a></li><li><a href="item/902949.html">THE 가챠핸들! 리턴즈</a></li><li><a href="item/095573.html">톰과 제리 제리와 터피가 있는 집 피규어</a></li><li><a href="item/093111.html">주문은 토끼입니까 꾸벅꾸벅 피규어</a></li><li><a href="item/098482.html">미니언즈 BelloWorld 세계여행 피규어</a></li><li><a href="item/091599.html">디즈니 인어공주 꾸벅꾸벅 마스코트 Part.2</a></li><li><a href="item/332594.html">손과 다람쥐</a></li><li><a href="item/096235.html">디즈니 토이스토리 30주년 에일리언 초밥장인 피규어 컬렉션</a></li><li><a href="item/096471.html">디즈니 베이맥스 푹신푹신 소프비</a></li><li><a href="item/672487.html">빤쮸토끼 랜덤 피규어</a></li><li><a href="item/084461.html">WIND BREAKER 꾸벅꾸벅 마스코트</a></li><li><a href="item/088797.html">KIYATA 목공예 미니어처 컬렉션</a></li><li><a href="item/088919.html">디즈니 피터팬 꾸벅꾸벅 피규어 마스코트</a></li></ul><h3>6,000원 (20종)</h3><ul><li><a href="item/719463.html">오네무탄 귀멸의 칼날 제7탄</a></li><li><a href="item/090646.html">죠죠의 기묘한 모험 / 꾸벅Fig. 스톤오션</a></li><li><a href="item/092954.html">카드캡터 체리 / Hide&amp;Seek 숨바꼭질 마스코트</a></li><li><a href="item/719111.html">오네무탄 / 귀멸의 칼날 제 6형</a></li><li><a href="item/719074.html">귀멸의 칼날 캐릭터 반창고 메지루시 마스코트 3 / 상현편</a></li><li><a href="item/719043.html">귀멸의 칼날 캐릭터 반창고 메지루시 마스코트 2 / 귀살대편</a></li><li><a href="item/718893.html">오네무탄 귀멸의 칼날 -제 14형-</a></li><li><a href="item/718763.html">오네무탄 블루록 스페셜 리믹스 vol.1</a></li><li><a href="item/718534.html">오네무탄 주술회전 – 사멸회유 –</a></li><li><a href="item/086847.html">그 비스크 돌은 사랑을 한다 / 돌아봐주세요 Fig.</a></li><li><a href="item/900648.html">하이큐!! / 공부시간Fig.</a></li><li><a href="item/093340.html">토이스토리, 앤디가 왔어!!</a></li><li><a href="item/718695.html">비질랜티 / 나의 히어로 아카데미아 &lt;iLLEGALS&gt;</a></li><li><a href="item/089640.html">죠죠의 기묘한 모험 / 꾸벅꾸벅 Fig. 황금의 바람 vol.1</a></li><li><a href="item/094453.html">귀멸의 칼날 / 꾸벅Fig. 제 4 탄</a></li><li><a href="item/085680.html">Playstation 미니어처 시리즈 -Playstation™-</a></li><li><a href="item/093227.html">디즈니 트위스티드 원더랜드 꾸벅꾸벅 피규어 vol.4 스카라비아&amp;폼피오레 기숙사</a></li><li><a href="item/092770.html">판다노아나 묶인 동물들</a></li><li><a href="item/718183.html">오네무탄 마법소녀 마도카 마기카</a></li><li><a href="item/718169.html">버블탕 블루록</a></li></ul><h3>6,500원 (2종)</h3><ul><li><a href="item/332655.html">작은 새의 휴일 게으른 참새</a></li><li><a href="item/307549.html">미이라 캣</a></li></ul><h3>7,000원 (4종)</h3><ul><li><a href="item/429841.html">나 혼자만 레벨업 / 컬렉션 피규어 RICH</a></li><li><a href="item/426291.html">승리의 여신 니케 컬렉션 피규어 Vol.4</a></li><li><a href="item/424284.html">승리의 여신 니케 컬렉션 피규어 Vol.3</a></li><li><a href="item/426260.html">전생했더니 슬라임이었던 건에 대하여 / 쏙! 컬렉션 피규어</a></li></ul><h3>8,000원 (5종)</h3><ul><li><a href="item/335953.html">산리오 캐릭터즈 박스 워치 4</a></li><li><a href="item/378620.html">귀멸의 칼날 찰싹 태엽 마스코트 vol.2</a></li><li><a href="item/378613.html">귀멸의 칼날 찰싹 태엽 마스코트 vol.1</a></li><li><a href="item/437358.html">주술회전 컬렉션 피규어 RICH</a></li><li><a href="item/333850.html">산리오 캐릭터즈 박스 워치3</a></li></ul></div><!-- /SEO-LIST --></div>
@@ -82,38 +608,71 @@
     </div>
   </section>
 
-  <section class="close center" id="order">
+  <section class="cta-band" id="order">
     <div class="wrap">
-      <div class="plate">
-        <h2>필요한 상품을 코드와 수량으로 알려 주세요</h2>
-        <p class="lead">전화나 문자로 편하게 연락 주세요. 상권에 맞는 상품도 함께 추천해 드립니다.</p>
-        <div class="actions">
-          <a class="btn btn-pink" href="#" data-form="purchase">도매 문의하기</a>
-          <a class="btn btn-line" href="tel:01091621692">영업 담당 010-9162-1692</a>
-        </div>
+      <span class="eyebrow">ORDER</span>
+      <h2>필요한 상품을 코드와 수량으로 알려 주세요</h2>
+      <p class="lead">전화나 문자로 편하게 연락 주세요. 상권에 맞는 상품도 함께 추천해 드립니다.</p>
+      <div class="cta-row">
+        <a class="btn btn-brand" href="#" data-form="purchase">도매 문의하기</a>
+        <a class="btn btn-outline" href="tel:01091621692">영업 담당 010-9162-1692</a>
+        <a class="btn btn-outline" href="catalog.pdf" download="미디어캡슐_캡슐토이_상품카탈로그_2026-12.pdf">PDF 내려받기</a>
       </div>
     </div>
   </section>
 </main>
 
-
 <footer class="site-footer">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="미디어캡슐 홈으로"><img src="images/logo-main-light.png" alt="MEDIA CAPSULE 미디어캡슐" width="929" height="184"></a>
-    <div>
-      <p class="co"><span>(주)미디어캡슐</span><span>대표 정태선</span><span>경상남도 양산시 상북면 소석1길 11-1</span></p>
-      <p class="co"><span>사업자등록번호 607-10-88688</span><span>대표번호 <a href="tel:15226602">1522-6602</a></span><span>이메일 <a href="mailto:elkyy@naver.com">elkyy@naver.com</a></span></p>
-      <p class="links"><a href="#" data-form="privacy">개인정보처리방침</a><a href="stores.html">매장 목록</a><a href="catalog.html">업체용 카탈로그</a><a href="refund.html">환불 문의</a></p>
-      <p class="copy">© Media Capsule. All rights reserved.</p>
+    <svg class="deco" viewBox="0 0 160 120" aria-hidden="true">
+      <use class="cap" href="#cap" x="0" y="30" width="56" height="56"/>
+      <use class="cap" href="#cap" x="70" y="0" width="44" height="44" style="--cap-top:#FBF8F3;--cap-bottom:#FF7A85"/>
+      <use class="cap" href="#cap" x="104" y="56" width="52" height="52"/>
+    </svg>
+    <a class="logo" href="index.html" aria-label="미디어캡슐"><img src="images/logo-main-light.png" alt="MEDIA CAPSULE 미디어캡슐"></a>
+    <div class="info">
+      <div><span>(주)미디어캡슐</span><span class="sep">|</span><span>대표: 정태선</span><span class="sep">|</span><span>주소: 경상남도 양산시 상북면 소석1길 11-1</span></div>
+      <div><span>사업자등록번호: 607-10-88688</span><span class="sep">|</span><span>대표번호: <a href="tel:15226602" style="color:inherit;text-decoration:none">1522-6602</a></span><span class="sep">|</span><span>이메일: <a href="mailto:elkyy@naver.com" style="color:inherit;text-decoration:none">elkyy@naver.com</a></span></div>
     </div>
+    <div class="links">
+      <a href="#" data-form="privacy">개인정보처리방침</a>
+      <a href="index.html">회사소개</a>
+      <a href="business.html">창업 안내</a>
+      <a href="refund.html">환불 문의</a>
+    </div>
+    <div class="copy">COPYRIGHT © MEDIA CAPSULE. ALL RIGHTS RESERVED.</div>
   </div>
 </footer>
 
-<script src="site.js?v=15607be0" defer></script>
+<div class="toast" id="toast" role="status" hidden>개인정보처리방침 페이지는 다음 단계에서 연결됩니다.</div>
+
 <div id="print-root" aria-hidden="true"></div>
-<template id="qr-tpl"><svg class="qr" viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><rect width="100%" height="100%" fill="#fff"/><path d="M2 2h7v1h-7zM11 2h5v1h-5zM17 2h1v1h-1zM21 2h2v1h-2zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM14 3h4v1h-4zM19 3h2v1h-2zM22 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM15 4h1v1h-1zM17 4h2v1h-2zM20 4h2v1h-2zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h2v1h-2zM13 5h2v1h-2zM16 5h1v1h-1zM19 5h3v1h-3zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h2v1h-2zM18 6h5v1h-5zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h3v1h-3zM17 7h3v1h-3zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM10 9h2v1h-2zM13 9h2v1h-2zM16 9h3v1h-3zM21 9h2v1h-2zM2 10h1v1h-1zM4 10h5v1h-5zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h5v1h-5zM4 11h1v1h-1zM6 11h1v1h-1zM11 11h3v1h-3zM15 11h2v1h-2zM18 11h1v1h-1zM20 11h2v1h-2zM23 11h4v1h-4zM30 11h1v1h-1zM3 12h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h8v1h-8zM19 12h2v1h-2zM22 12h1v1h-1zM3 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM17 13h2v1h-2zM21 13h2v1h-2zM24 13h2v1h-2zM27 13h1v1h-1zM29 13h1v1h-1zM4 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h3v1h-3zM16 14h4v1h-4zM21 14h1v1h-1zM27 14h2v1h-2zM2 15h1v1h-1zM4 15h3v1h-3zM10 15h1v1h-1zM12 15h3v1h-3zM18 15h1v1h-1zM20 15h5v1h-5zM26 15h1v1h-1zM30 15h1v1h-1zM2 16h4v1h-4zM8 16h2v1h-2zM11 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM22 16h2v1h-2zM25 16h1v1h-1zM27 16h2v1h-2zM3 17h2v1h-2zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM16 17h2v1h-2zM21 17h1v1h-1zM25 17h2v1h-2zM29 17h1v1h-1zM4 18h1v1h-1zM8 18h1v1h-1zM11 18h4v1h-4zM19 18h1v1h-1zM25 18h1v1h-1zM27 18h2v1h-2zM2 19h1v1h-1zM4 19h1v1h-1zM9 19h4v1h-4zM15 19h2v1h-2zM18 19h1v1h-1zM21 19h6v1h-6zM28 19h1v1h-1zM30 19h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM7 20h2v1h-2zM12 20h2v1h-2zM15 20h3v1h-3zM23 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM13 21h3v1h-3zM18 21h1v1h-1zM20 21h3v1h-3zM24 21h3v1h-3zM29 21h1v1h-1zM2 22h1v1h-1zM5 22h4v1h-4zM11 22h1v1h-1zM13 22h2v1h-2zM16 22h1v1h-1zM19 22h1v1h-1zM21 22h6v1h-6zM28 22h3v1h-3zM10 23h2v1h-2zM20 23h1v1h-1zM22 23h1v1h-1zM26 23h5v1h-5zM2 24h7v1h-7zM11 24h1v1h-1zM14 24h1v1h-1zM17 24h2v1h-2zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h3v1h-3zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h2v1h-2zM16 25h1v1h-1zM18 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM29 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM22 26h5v1h-5zM28 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h3v1h-3zM15 27h2v1h-2zM18 27h4v1h-4zM25 27h1v1h-1zM27 27h4v1h-4zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h4v1h-4zM16 28h3v1h-3zM23 28h7v1h-7zM2 29h1v1h-1zM8 29h1v1h-1zM13 29h2v1h-2zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h4v1h-4zM27 29h1v1h-1zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM25 30h4v1h-4z" fill="#14181D"/></svg></template>
-<template id="wall-tpl"><svg viewBox="0 0 168 86.4" aria-hidden="true"><rect x="0" y="79.38461538461539" width="168.0" height="7" fill="#004F9D"/><use href="#m" x="0.0" y="0.0" width="24.0" height="39.7" style="--c:#2EC4B6;--d:#4C95FF;--e:#B57EFF;--f:#FF8A5B;--g:#4C95FF;--h:#FFC93C;--i:#4C95FF;--j:#2EC4B6"/><use href="#m" x="24.0" y="0.0" width="24.0" height="39.7" style="--c:#4C95FF;--d:#FFC93C;--e:#7F86FF;--f:#2EC4B6;--g:#FF8A5B;--h:#FF5C63;--i:#FFC93C;--j:#4C95FF"/><use href="#m" x="48.0" y="0.0" width="24.0" height="39.7" style="--c:#5FCB72;--d:#FFC93C;--e:#FFC93C;--f:#FF8A5B;--g:#B57EFF;--h:#FF5C63;--i:#FF8A5B;--j:#4C95FF"/><use href="#m" x="72.0" y="0.0" width="24.0" height="39.7" style="--c:#2EC4B6;--d:#4C95FF;--e:#B57EFF;--f:#FF8A5B;--g:#4C95FF;--h:#FFC93C;--i:#4C95FF;--j:#2EC4B6"/><use href="#m" x="96.0" y="0.0" width="24.0" height="39.7" style="--c:#4C95FF;--d:#FFC93C;--e:#7F86FF;--f:#2EC4B6;--g:#FF8A5B;--h:#FF5C63;--i:#FFC93C;--j:#4C95FF"/><use href="#m" x="120.0" y="0.0" width="24.0" height="39.7" style="--c:#5FCB72;--d:#FFC93C;--e:#FFC93C;--f:#FF8A5B;--g:#B57EFF;--h:#FF5C63;--i:#FF8A5B;--j:#4C95FF"/><use href="#m" x="144.0" y="0.0" width="24.0" height="39.7" style="--c:#2EC4B6;--d:#4C95FF;--e:#B57EFF;--f:#FF8A5B;--g:#4C95FF;--h:#FFC93C;--i:#4C95FF;--j:#2EC4B6"/><use href="#m" x="0.0" y="39.7" width="24.0" height="39.7" style="--c:#FF8A5B;--d:#4C95FF;--e:#4C95FF;--f:#FFC93C;--g:#FF6FA5;--h:#1C82C4;--i:#2EC4B6;--j:#7A4FA3"/><use href="#m" x="24.0" y="39.7" width="24.0" height="39.7" style="--c:#2EC4B6;--d:#4C95FF;--e:#B57EFF;--f:#FF8A5B;--g:#4C95FF;--h:#FFC93C;--i:#4C95FF;--j:#2EC4B6"/><use href="#m" x="48.0" y="39.7" width="24.0" height="39.7" style="--c:#FF8A5B;--d:#4C95FF;--e:#4C95FF;--f:#FFC93C;--g:#FF6FA5;--h:#1C82C4;--i:#2EC4B6;--j:#7A4FA3"/><use href="#m" x="72.0" y="39.7" width="24.0" height="39.7" style="--c:#2EC4B6;--d:#4C95FF;--e:#B57EFF;--f:#FF8A5B;--g:#4C95FF;--h:#FFC93C;--i:#4C95FF;--j:#2EC4B6"/><use href="#m" x="96.0" y="39.7" width="24.0" height="39.7" style="--c:#FF8A5B;--d:#4C95FF;--e:#4C95FF;--f:#FFC93C;--g:#FF6FA5;--h:#1C82C4;--i:#2EC4B6;--j:#7A4FA3"/><use href="#m" x="120.0" y="39.7" width="24.0" height="39.7" style="--c:#B57EFF;--d:#2EC4B6;--e:#4C95FF;--f:#FFC93C;--g:#7F86FF;--h:#7A4FA3;--i:#FF8A5B;--j:#2EC4B6"/><use href="#m" x="144.0" y="39.7" width="24.0" height="39.7" style="--c:#5FCB72;--d:#FFC93C;--e:#FFC93C;--f:#FF8A5B;--g:#B57EFF;--h:#FF5C63;--i:#FF8A5B;--j:#4C95FF"/></svg></template>
+<template id="qr-tpl"><svg class="qr" viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><rect width="100%" height="100%" fill="#fff"/><path d="M2 2h7v1h-7zM11 2h5v1h-5zM17 2h1v1h-1zM21 2h2v1h-2zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM14 3h4v1h-4zM19 3h2v1h-2zM22 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM15 4h1v1h-1zM17 4h2v1h-2zM20 4h2v1h-2zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h2v1h-2zM13 5h2v1h-2zM16 5h1v1h-1zM19 5h3v1h-3zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h2v1h-2zM18 6h5v1h-5zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h3v1h-3zM17 7h3v1h-3zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM10 9h2v1h-2zM13 9h2v1h-2zM16 9h3v1h-3zM21 9h2v1h-2zM2 10h1v1h-1zM4 10h5v1h-5zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h5v1h-5zM4 11h1v1h-1zM6 11h1v1h-1zM11 11h3v1h-3zM15 11h2v1h-2zM18 11h1v1h-1zM20 11h2v1h-2zM23 11h4v1h-4zM30 11h1v1h-1zM3 12h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h8v1h-8zM19 12h2v1h-2zM22 12h1v1h-1zM3 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM17 13h2v1h-2zM21 13h2v1h-2zM24 13h2v1h-2zM27 13h1v1h-1zM29 13h1v1h-1zM4 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h3v1h-3zM16 14h4v1h-4zM21 14h1v1h-1zM27 14h2v1h-2zM2 15h1v1h-1zM4 15h3v1h-3zM10 15h1v1h-1zM12 15h3v1h-3zM18 15h1v1h-1zM20 15h5v1h-5zM26 15h1v1h-1zM30 15h1v1h-1zM2 16h4v1h-4zM8 16h2v1h-2zM11 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM22 16h2v1h-2zM25 16h1v1h-1zM27 16h2v1h-2zM3 17h2v1h-2zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM16 17h2v1h-2zM21 17h1v1h-1zM25 17h2v1h-2zM29 17h1v1h-1zM4 18h1v1h-1zM8 18h1v1h-1zM11 18h4v1h-4zM19 18h1v1h-1zM25 18h1v1h-1zM27 18h2v1h-2zM2 19h1v1h-1zM4 19h1v1h-1zM9 19h4v1h-4zM15 19h2v1h-2zM18 19h1v1h-1zM21 19h6v1h-6zM28 19h1v1h-1zM30 19h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM7 20h2v1h-2zM12 20h2v1h-2zM15 20h3v1h-3zM23 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM13 21h3v1h-3zM18 21h1v1h-1zM20 21h3v1h-3zM24 21h3v1h-3zM29 21h1v1h-1zM2 22h1v1h-1zM5 22h4v1h-4zM11 22h1v1h-1zM13 22h2v1h-2zM16 22h1v1h-1zM19 22h1v1h-1zM21 22h6v1h-6zM28 22h3v1h-3zM10 23h2v1h-2zM20 23h1v1h-1zM22 23h1v1h-1zM26 23h5v1h-5zM2 24h7v1h-7zM11 24h1v1h-1zM14 24h1v1h-1zM17 24h2v1h-2zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h3v1h-3zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h2v1h-2zM16 25h1v1h-1zM18 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM29 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM22 26h5v1h-5zM28 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h3v1h-3zM15 27h2v1h-2zM18 27h4v1h-4zM25 27h1v1h-1zM27 27h4v1h-4zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h4v1h-4zM16 28h3v1h-3zM23 28h7v1h-7zM2 29h1v1h-1zM8 29h1v1h-1zM13 29h2v1h-2zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h4v1h-4zM27 29h1v1h-1zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM25 30h4v1h-4z" fill="#14213D"/></svg></template>
+
 <script src="products.js"></script>
+<script>
+/* 메뉴 버튼 · 개인정보처리방침 안내 */
+(function(){
+  var btn=document.getElementById('menu-btn'), nav=document.getElementById('nav');
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
+    btn.querySelector('path').setAttribute('d',open?'M6 6l12 12M18 6L6 18':'M4 7h16M4 12h16M4 17h16');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.querySelector('path').setAttribute('d','M4 7h16M4 12h16M4 17h16');}
+  });
+  var toast=document.getElementById('toast'), timer;
+  var links=document.querySelectorAll('[data-form="privacy"]');
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener('click',function(e){
+      e.preventDefault(); toast.hidden=false; clearTimeout(timer);
+      timer=setTimeout(function(){toast.hidden=true;},2800);
+    });
+  }
+})();
+</script>
 <script>
 /* 업체용 카탈로그: products.js 의 사진 있는 상품을 가격대별로 보여 주고, 인쇄할 때는 A4 쪽으로 다시 그림 */
 (function(){
@@ -149,10 +708,10 @@
   var cur='all', q='';
   function card(o){
     var p=o.p;
-    return '<a class="product" href="'+(p.u?'item/'+p.u+'.html':'product.html#id='+encodeURIComponent(p.id))+'">'
-      +'<span class="ph"><img src="'+esc(p.thumb||p.img)+'" alt="" width="480" height="480" loading="lazy">'+(isNew(p,NOW)?'<b class="rank">신상</b>':'')+'</span>'
-      +(o.series?'<span class="series">'+esc(o.series)+'</span>':'')+'<span class="nm">'+esc(o.item)+'</span>'
-      +'<span class="meta"><b class="price">'+won(p.price)+'</b>'+(o.code?'<span class="code">'+esc(o.code)+'</span>':'')+'</span></a>';
+    return '<a class="product" href="product.html#id='+encodeURIComponent(p.id)+'">'
+      +'<div class="ph has-img"><img src="'+esc(p.thumb||p.img)+'" alt="'+esc(p.name)+'" loading="lazy">'+(isNew(p,NOW)?'<span class="new">NEW</span>':'')+'</div>'
+      +'<div class="body">'+(o.series?'<p class="series">'+esc(o.series)+'</p>':'')+'<h4>'+esc(o.item)+'</h4>'
+      +'<p class="meta"><span class="price">'+won(p.price)+'</span>'+(o.code?'<span class="code">코드 '+esc(o.code)+'</span>':'')+'</p></div></a>';
   }
   function render(){
     var out='', n=0, qq=q.replace(/\s+/g,' ').trim().toLowerCase();
@@ -161,7 +720,7 @@
       var items=qq ? t.items.filter(function(o){ return o.key.indexOf(qq)>=0; }) : t.items;
       if(!items.length) return;
       n+=items.length;
-      out+='<section class="tier" id="tier-'+t.price+'"><div class="board"><h3>'+won(t.price)+'</h3><p class="d">'+items.length+'종</p></div>'
+      out+='<section class="tier" id="tier-'+t.price+'"><div class="tier-head"><svg class="cap-ico" aria-hidden="true"><use href="#cap"/></svg><h3>'+won(t.price)+'</h3><span>'+items.length+'종</span></div>'
          +'<div class="products">'+items.map(card).join('')+'</div></section>';
     });
     list.innerHTML = out || '<p class="empty">찾는 상품이 없습니다. 다른 이름으로 검색해 보세요.</p>';
@@ -171,8 +730,8 @@
     [].forEach.call(bar.children,function(b){ var t=b.getAttribute('data-t'); b.setAttribute('aria-pressed', String(t==='all' ? cur==='all' : Number(t)===cur)); });
   }
   if(list && bar && qin){
-    bar.innerHTML='<button class="chip" type="button" data-t="all">전체<span>'+ALL.length+'</span></button>'
-      +TIERS.map(function(t){ return '<button class="chip" type="button" data-t="'+t.price+'">'+won(t.price)+'<span>'+t.items.length+'</span></button>'; }).join('');
+    bar.innerHTML='<button type="button" data-t="all">전체<span>'+ALL.length+'</span></button>'
+      +TIERS.map(function(t){ return '<button type="button" data-t="'+t.price+'">'+won(t.price)+'<span>'+t.items.length+'</span></button>'; }).join('');
     bar.addEventListener('click',function(e){
       var b=e.target.closest ? e.target.closest('button') : null; if(!b) return;
       var t=b.getAttribute('data-t'); cur = t==='all' ? 'all' : Number(t); sync(); render();
@@ -185,8 +744,8 @@
   /* ---------- A4 인쇄·PDF ---------- */
   var root=document.getElementById('print-root'), built=false;
   var MM={H:256, tierH:14, tierGap:5, rowH:58, rowGap:3, per:4};   /* 상품 쪽 본문 높이 256mm 안에 띠·줄을 채움 */
-  var tpl=function(id){ return (document.getElementById(id)||{}).innerHTML||''; };
-  var QR=tpl('qr-tpl'), WALL=tpl('wall-tpl');
+  var CAPS="<use href=\"#machine\" x=\"60\" y=\"4\" width=\"122\" height=\"183\"/><use href=\"#cap\" x=\"4\" y=\"30\" width=\"52\" height=\"52\"/><use href=\"#cap\" x=\"182\" y=\"14\" width=\"44\" height=\"44\" style=\"--cap-top:#FBF8F3;--cap-bottom:#FF7A85\"/><use href=\"#cap\" x=\"176\" y=\"110\" width=\"50\" height=\"50\"/><use href=\"#cap\" x=\"12\" y=\"120\" width=\"40\" height=\"40\" style=\"--cap-top:#FBF8F3;--cap-bottom:#FF7A85\"/>";
+  var QR=(document.getElementById('qr-tpl')||{}).innerHTML||'';
   var CONTACT='주문 010-9162-1692 · 대표번호 1522-6602 · www.gacha.co.kr';
   function buildPrint(){
     if(built || !root) return; built=true;
@@ -212,43 +771,45 @@
     function foot(left,no){ return '<footer class="pg-foot"><span>'+left+'</span><span class="no">'+no+' / '+TOTAL+'</span></footer>'; }
     function pcard(o){
       var p=o.p;
-      return '<div class="p-card"><div class="p-ph"><img src="'+esc(p.thumb||p.img)+'" alt="">'+(isNew(p,REF)?'<span class="p-new">신상</span>':'')+'</div>'
+      return '<div class="p-card"><div class="p-ph"><img src="'+esc(p.thumb||p.img)+'" alt="">'+(isNew(p,REF)?'<span class="p-new">NEW</span>':'')+'</div>'
         +'<div class="p-txt">'+(o.series?'<p class="p-series">'+esc(o.series)+'</p>':'')+'<p class="p-name'+(o.series?'':' l3')+'">'+esc(o.item)+'</p>'
         +'<p class="p-meta"><span class="p-price">'+won(p.price)+'</span>'+(o.code?'<span class="p-code">코드 '+esc(o.code)+'</span>':'')+'</p></div></div>';
     }
-    var cover='<section class="pg cover"><div class="cv-sign"><div><img class="cv-logo" src="images/logo-main.png" alt="MEDIA CAPSULE"></div></div>'
-      +'<div class="cv-room"><h1>캡슐토이<br>상품 카탈로그</h1>'
-      +'<p class="cv-sub">미디어캡슐이 공급하는 정품 캡슐토이 <b>'+ALL.length+'종</b>을<br>캡슐 1회 가격별로 모았습니다.</p><p class="cv-date">'+ym+'</p><div class="cv-wall">'+WALL+'</div></div>'
-      +'<div class="cv-mat"><p><b>(주)미디어캡슐</b> · 타카라토미아츠(T-ARTS) 정식 벤더 · 2002년 설립<br>'+CONTACT+'</p></div></section>';
+    var cover='<section class="pg cover"><img class="cv-logo" src="images/logo-main-light.png" alt="MEDIA CAPSULE">'
+      +'<div class="cv-main"><p class="cv-eyebrow">CAPSULE TOY CATALOG</p><h1>캡슐토이<br>상품 카탈로그</h1>'
+      +'<p class="cv-sub">미디어캡슐이 공급하는 정품 캡슐토이 <b>'+ALL.length+'종</b>을<br>캡슐 1회 가격별로 모았습니다.</p></div>'
+      +'<svg class="cv-art" viewBox="0 0 230 190" aria-hidden="true">'+CAPS+'</svg>'
+      +'<div class="cv-foot"><p class="cv-date">'+ym+'</p><p><b>(주)미디어캡슐</b> · 타카라토미아츠(T-ARTS) 정식 벤더 · 2002년 설립</p><p>'+CONTACT+'</p></div></section>';
     var toc=TIERS.map(function(t){ return '<li><b>'+won(t.price)+'</b><span>'+t.items.length+'종</span><em>'+t.page+'쪽</em></li>'; }).join('');
     var intro='<section class="pg intro">'+head()
-      +'<div class="in-about"><h2>2002년부터 캡슐토이 한 길,<br>(주)미디어캡슐입니다</h2>'
+      +'<div class="in-about"><p class="in-eyebrow">ABOUT</p><h2>2002년부터 캡슐토이 한 길,<br>(주)미디어캡슐입니다</h2>'
       +'<p class="in-lead">문방구·시장·학교 앞 캡슐토이에서 시작해 대형 쇼핑몰의 가챠 매장까지 캡슐토이 한 길만 걸어왔습니다. 일본 타카라토미아츠(T-ARTS)의 정식 벤더로 공식 인증 정품만 공급합니다.</p>'
-      +'<div class="in-stats">'+[['25<small>년</small>','캡슐토이 한 길<br>(2002년 설립)'],['1,000<small>곳+</small>','함께해 온<br>거래처'],['300<small>평</small>','자체<br>물류 창고'],['T-ARTS','타카라토미아츠<br>정식 벤더']].map(function(s){ return '<div><b>'+s[0]+'</b><i class="dim"></i><span>'+s[1]+'</span></div>'; }).join('')+'</div></div>'
+      +'<div class="in-stats"><div><b>25<small>년</small></b><span>캡슐토이 한 길<br>(2002년 설립)</span></div><div><b>1,000<small>곳+</small></b><span>함께해 온<br>거래처</span></div><div><b>300<small>평</small></b><span>자체<br>물류 창고</span></div><div><b>T-ARTS</b><span>타카라토미아츠<br>정식 벤더</span></div></div></div>'
       +'<div class="in-terms"><h3>도매 거래 안내</h3><div class="in-term-grid">'
-      +'<div><svg class="cap" aria-hidden="true"><use href="#cap"/></svg><b>최소 주문 금액 없음</b><span>소량 주문도 부담 없이 시작할 수 있습니다.</span></div>'
-      +'<div><svg class="cap blue" aria-hidden="true"><use href="#cap"/></svg><b>선입금 결제</b><span>입금이 확인되면 상품을 보내 드립니다.</span></div>'
-      +'<div><svg class="cap" aria-hidden="true"><use href="#cap"/></svg><b>당일 주문·당일 배송</b><span>300평 창고의 재고를 자체 차량으로 바로 납품합니다.</span></div></div></div>'
+      +'<div><svg class="ic" aria-hidden="true"><use href="#cap"/></svg><b>최소 주문 금액 없음</b><span>소량 주문도 부담 없이 시작할 수 있습니다.</span></div>'
+      +'<div><svg class="ic navy" aria-hidden="true"><use href="#cap"/></svg><b>선입금 결제</b><span>입금이 확인되면 상품을 보내 드립니다.</span></div>'
+      +'<div><svg class="ic flip" aria-hidden="true"><use href="#cap"/></svg><b>당일 주문·당일 배송</b><span>300평 창고의 재고를 자체 차량으로 바로 납품합니다.</span></div></div></div>'
       +'<div class="in-cols"><div class="in-how"><h3>주문 방법</h3><ol>'
       +'<li><b>상품 고르기</b><span>카탈로그에서 상품과 상품 코드를 확인합니다.</span></li>'
       +'<li><b>주문 전달</b><span>영업 담당에게 상품 코드와 수량을 전화나 문자로 알려 주세요.</span></li>'
       +'<li><b>입금 · 배송</b><span>입금해 주시면 당일 주문·당일 배송으로 보내 드립니다.</span></li></ol>'
       +'<h3 class="toc-h">가격대별 목차</h3><ul class="toc">'+toc+'</ul></div>'
-      +'<div class="in-contact"><div><h3>주문·문의</h3><dl><dt>영업 담당</dt><dd>정세환 010-9162-1692</dd><dt>대표번호</dt><dd>1522-6602</dd><dt>이메일</dt><dd>elkyy@naver.com</dd><dt>홈페이지</dt><dd>www.gacha.co.kr</dd></dl>'
-      +'<div class="qr-box">'+QR+'<p>휴대폰 카메라로 찍으면<br><b>최신 상품 목록</b>이 열립니다.</p></div></div></div></div>'
+      +'<div class="in-contact"><h3>주문·문의</h3><dl><dt>영업 담당</dt><dd>정세환 010-9162-1692</dd><dt>대표번호</dt><dd>1522-6602</dd><dt>이메일</dt><dd>elkyy@naver.com</dd><dt>홈페이지</dt><dd>www.gacha.co.kr</dd></dl>'
+      +'<div class="qr-box">'+QR+'<p>휴대폰 카메라로 찍으면<br><b>최신 상품 목록</b>이 열립니다.</p></div></div></div>'
       +foot('(주)미디어캡슐 · 경상남도 양산시 상북면 소석1길 11-1', 2)+'</section>';
     var prod=pages.map(function(pg,k){
       var label=pg.tiers.filter(function(t,i,a){ return a.indexOf(t)===i; }).map(function(t){ return won(t.price); }).join(' · ');
       var body=pg.blocks.map(function(b){
-        if(b.h) return '<div class="p-tier'+(b.gap?' gap':'')+'"><b>'+won(b.h.price)+'</b><span>'+b.h.items.length+'종</span></div>';
+        if(b.h) return '<div class="p-tier'+(b.gap?' gap':'')+'"><svg class="p-cap" aria-hidden="true"><use href="#cap"/></svg><b>'+won(b.h.price)+'</b><span>'+b.h.items.length+'종</span></div>';
         return '<div class="p-row">'+b.row.map(pcard).join('')+'</div>';
       }).join('');
       return '<section class="pg prod">'+head('<span class="pg-tier">'+label+'</span>')+'<div class="pg-body">'+body+'</div>'+foot('(주)미디어캡슐 · '+CONTACT, k+3)+'</section>';
     }).join('');
-    var back='<section class="pg back"><div class="bk-main"><h2>필요한 상품을<br>코드와 수량으로 알려 주세요</h2>'
+    var back='<section class="pg back"><svg class="bk-art" viewBox="0 0 230 190" aria-hidden="true">'+CAPS+'</svg>'
+      +'<div class="bk-main"><p class="cv-eyebrow">ORDER &amp; CONTACT</p><h2>필요한 상품을<br>코드와 수량으로 알려 주세요</h2>'
       +'<div class="bk-lines"><p><span>영업 담당</span>정세환 010-9162-1692</p><p><span>대표번호</span>1522-6602</p><p><span>이메일</span>elkyy@naver.com</p></div>'
-      +'<div class="bk-qr">'+QR+'<p>최신 상품은 홈페이지에서 확인하세요<br><b>www.gacha.co.kr/catalog.html</b></p></div>'
-      +'<div class="bk-co"><img src="images/logo-main.png" alt="MEDIA CAPSULE"><p><b>(주)미디어캡슐</b> · 대표 정태선 · 경상남도 양산시 상북면 소석1길 11-1</p><p>타카라토미아츠(T-ARTS) 정식 벤더 · 2002년 설립</p></div></div></section>';
+      +'<div class="bk-qr">'+QR+'<p>최신 상품은 홈페이지에서 확인하세요<br><b>www.gacha.co.kr/catalog.html</b></p></div></div>'
+      +'<div class="cv-foot"><img class="cv-logo2" src="images/logo-main-light.png" alt="MEDIA CAPSULE"><p><b>(주)미디어캡슐</b> · 대표 정태선 · 경상남도 양산시 상북면 소석1길 11-1</p><p>타카라토미아츠(T-ARTS) 정식 벤더 · 2002년 설립</p></div></section>';
     root.innerHTML=cover+intro+prod+back;
   }
   if(/[?&]print\b/.test(location.search)) buildPrint();
