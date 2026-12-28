@@ -425,7 +425,6 @@ th{background:var(--tint);color:var(--brand-ink)}
             <span class="eyebrow">캡슐토이</span>
             <h1 id="p-name">상품을 불러오는 중…</h1>
           </div>
-          <p class="price"><span id="p-price"></span><small>캡슐 1개 기준</small></p>
           <dl class="spec" id="spec"></dl>
           <div class="actions">
             <a class="btn btn-outline" href="toys.html" id="back">목록으로</a>
@@ -495,12 +494,11 @@ th{background:var(--tint);color:var(--brand-ink)}
   })(window.MC_PRODUCTS||[]);
   var PRODUCTS=ORDER.list;
   function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function won(n){ return Number(n).toLocaleString('ko-KR')+'원'; }
   function card(p,i){
     var variants=['',' navy',' flip'];
     var ph = p.img ? '<div class="ph has-img"><img src="'+esc(p.thumb||p.img)+'" alt="'+esc(p.name)+'" loading="lazy"></div>'
                    : '<div class="ph"><div><svg class="cap-ico'+variants[i%3]+'" aria-hidden="true"><use href="#cap"/></svg>사진 준비 중</div></div>';
-    return '<a class="product" href="product.html#id='+encodeURIComponent(p.id)+'">'+ph+'<div class="body"><h3>'+esc(p.name)+'</h3><p class="price">'+won(p.price)+'</p></div></a>';
+    return '<a class="product" href="product.html#id='+encodeURIComponent(p.id)+'">'+ph+'<div class="body"><h3>'+esc(p.name)+'</h3></div></a>';   // 가격은 표시하지 않음 (업체용 카탈로그에서만 표시)
   }
   function render(){
     var m=/id=([^&]+)/.exec(location.hash||location.search||''), id=m?decodeURIComponent(m[1]):'';
@@ -509,14 +507,13 @@ th{background:var(--tint);color:var(--brand-ink)}
     if(idx<0){
       document.getElementById('p-name').textContent='상품을 찾을 수 없습니다.';
       document.getElementById('crumb-name').textContent='상품 상세';
-      document.getElementById('p-price').textContent=''; spec.innerHTML=''; pn.innerHTML='';
+      spec.innerHTML=''; pn.innerHTML='';
       document.title='상품 상세 — 미디어캡슐';
     } else {
       var p=PRODUCTS[idx];
       document.title=p.name+' — 미디어캡슐';
       document.getElementById('crumb-name').textContent=p.name;
       document.getElementById('p-name').textContent=p.name;
-      document.getElementById('p-price').textContent=won(p.price);
       if(p.img){ photo.className='photo has-img'; photo.innerHTML='<img src="'+esc(p.img)+'" alt="'+esc(p.name)+'">'; }
       else { photo.className='photo'; photo.innerHTML='<div><svg class="cap-ico" aria-hidden="true"><use href="#cap"/></svg>사진 준비 중</div>'; }
       var rows=[];
