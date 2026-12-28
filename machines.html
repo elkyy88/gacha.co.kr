@@ -377,6 +377,19 @@ th{background:var(--tint);color:var(--brand-ink)}
 .mc-spec dl div:last-child{border-bottom:0}
 .mc-spec dt{color:var(--muted);font-weight:600}
 .mc-spec dd{margin:0;color:var(--brand-ink);font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+/* 캡슐머신 페이지 색 — 본문(main)의 빨간색을 편안한 하늘색으로. 메뉴·하단은 모든 페이지 공통 색 그대로 */
+main{--accent:#93D1F5;--accent-deep:#1B6A98;--accent-pop:#A6DBF8;--accent-soft:#E4F3FC;--accent-line:#BFE1F3;--sky-band:#CDE9F9;
+     --cap-top:#93D1F5;--mc-body:#93D1F5;--mc-slot:#5FAFDB}
+main .btn-primary{color:var(--brand-ink)}
+main .btn-primary:hover{background:#76C3EF;border-color:#76C3EF;color:var(--brand-ink)}
+main :focus-visible,main .mc-spec summary:focus-visible{outline-color:var(--accent-deep)}
+main .page-hero :focus-visible{outline-color:var(--accent-pop)}
+main .mc-spec summary::after{color:var(--accent-deep)}
+main .cta-band{background:var(--sky-band);color:var(--brand-ink)}
+main .cta-band h2,main .cta-band .lead{color:var(--brand-ink)}
+main .cta-band .eyebrow{color:var(--accent-deep)}
+main .cta-band .btn-outline{color:var(--brand-ink);border-color:var(--brand-ink)}
+main .cta-band .btn-outline:hover{background:rgba(20,33,61,.07)}
 </style>
 </head>
 <body>
@@ -440,9 +453,9 @@ th{background:var(--tint);color:var(--brand-ink)}
       <svg class="caps" viewBox="0 0 230 190" aria-hidden="true">
         <use href="#machine" x="60" y="4" width="122" height="183"/>
         <use class="cap" href="#cap" x="4" y="30" width="52" height="52"/>
-        <use class="cap" href="#cap" x="182" y="14" width="44" height="44" style="--cap-top:#FBF8F3;--cap-bottom:#FF7A85"/>
+        <use class="cap" href="#cap" x="182" y="14" width="44" height="44" style="--cap-top:#FBF8F3;--cap-bottom:#C9E8FA"/>
         <use class="cap" href="#cap" x="176" y="110" width="50" height="50"/>
-        <use class="cap" href="#cap" x="12" y="120" width="40" height="40" style="--cap-top:#FBF8F3;--cap-bottom:#FF7A85"/>
+        <use class="cap" href="#cap" x="12" y="120" width="40" height="40" style="--cap-top:#FBF8F3;--cap-bottom:#C9E8FA"/>
       </svg>
     </div>
   </section>
