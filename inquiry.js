@@ -2,6 +2,7 @@
    창업·구매 문의 팝업 (모든 페이지 공통)
    - "창업 문의", "창업 문의하기", "구매 문의하기" 버튼을 누르면 팝업이 열립니다.
    - 버튼에 data-about="머신 이름"을 넣으면 그 머신의 "가격 문의"로 접수됩니다. (캡슐머신 페이지)
+   - 입력 항목: 휴대폰 번호(필수) / 이메일(선택) / 성함 또는 회사명(필수) / 관심 영역(여러 개 선택, 1개 이상) / 문의사항(선택)
    - 접수 연결: 아래 FORM 설정에 구글 설문지 주소와 항목 ID를 넣으면
      팝업에서 보낸 내용이 설문지(= 구글 시트)로 자동 저장됩니다.
    - 알림 메일: 접수와 동시에 MAIL 설정의 주소(elkyy@naver.com)로 메일이 갑니다.
@@ -13,10 +14,14 @@
   var FORM = {
     /* 구글 설문지 "미디어캡슐 창업 문의"의 formResponse 주소 */
     action: 'https://docs.google.com/forms/d/e/1FAIpQLScoQHkmNGn8AVeGNozVSdDCfmLgEmWlBgMudRt-3vhLdqgWLQ/formResponse',
-    /* 설문지 각 질문의 항목 ID (휴대폰 번호 / 성함 또는 회사명 / 문의 종류 / 문의 페이지) */
-    fields: { phone: 'entry.1053297654', name: 'entry.1740194914', type: 'entry.349837658', page: 'entry.1700384703' }
+    /* 설문지 각 질문의 항목 ID (휴대폰 번호 / 성함 또는 회사명 / 문의 종류 / 문의 페이지)
+       이메일·관심 영역·문의사항은 설문지에 칸이 따로 없어 '문의 페이지' 칸 앞에 함께 적어 둡니다.
+       설문지에 질문을 추가하면 아래 email / interest / message 에 그 항목 ID 를 넣으세요. 그러면 각 칸에 따로 저장됩니다. */
+    fields: { phone: 'entry.1053297654', name: 'entry.1740194914', type: 'entry.349837658', page: 'entry.1700384703', email: '', interest: '', message: '' }
   };
-  /* 문의 알림 메일 — 문의가 들어올 때마다 이 주소로 휴대폰 번호·성함이 담긴 메일이 바로 갑니다. */
+  /* 관심 영역 (여러 개 선택 가능) */
+  var INTERESTS = ['캡슐토이 구매', '캡슐머신 구매', '캡슐머신 위탁설치', '가챠샵 창업', '기타'];
+  /* 문의 알림 메일 — 문의가 들어올 때마다 이 주소로 연락처·관심 영역·문의사항이 담긴 메일이 바로 갑니다. */
   var MAIL = { to: 'elkyy@naver.com', endpoint: 'https://api.web3forms.com/submit', key: '377603d0-1314-4296-adb9-e9a12af36108' };
   /* claude.ai 미리보기 주소에서는 보안 제한으로 뒤에서 조용히 보내는 방식이 막혀 있어,
      구글 설문지의 '응답이 기록되었습니다' 페이지를 새 창으로 열어 접수합니다.
@@ -44,6 +49,17 @@
     '.iq-input::placeholder{color:#A39C90}',
     '.iq-input:focus{outline:none;border-color:#D62839;box-shadow:0 0 0 3px #FBE6E8}',
     '.bad .iq-input{border-color:#D62839}',
+    'textarea.iq-input{height:auto;min-height:96px;padding:13px 16px;line-height:1.5;resize:vertical}',
+    '.iq-group{border:0;margin:2px 0 0;padding:0;min-width:0}',
+    '.iq-group legend{padding:0;margin:0 0 8px;font-size:15px;font-weight:700;color:#14213D}',
+    '.iq-group legend span{margin-left:4px;font-size:13px;font-weight:400;color:#5F6878}',
+    '.iq-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
+    '.iq-opt{display:flex;align-items:center;gap:8px;min-width:0;min-height:46px;padding:6px 12px;border:1px solid #E6DED1;border-radius:10px;background:#FFFFFF;color:#14213D;font-size:15px;line-height:1.3;cursor:pointer}',
+    '.iq-opt input{width:18px;height:18px;accent-color:#D62839;margin:0;flex:none;cursor:pointer}',
+    '.iq-opt:has(input:checked){border-color:#D62839;background:#FBE6E8;font-weight:700}',
+    '.iq-opt:has(input:focus-visible){border-color:#D62839;box-shadow:0 0 0 3px #FBE6E8}',
+    '.iq-group .iq-err{margin-top:6px}',
+    '@media (max-width:360px){.iq-opt{padding:6px 9px;gap:6px;font-size:14px}}',
     '.iq-err{display:none;color:#C62828;font-size:13px}',
     '.bad>.iq-err{display:block}',
     '.iq-agree{display:grid;gap:8px;margin-top:6px}',
@@ -88,10 +104,24 @@
     '        <input class="iq-input" id="iq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="휴대폰 번호" maxlength="13">',
     '        <span class="iq-err">휴대폰 번호를 정확히 입력해 주세요.</span>',
     '      </div>',
+    '      <div class="iq-field" data-field="email">',
+    '        <label class="iq-sr" for="iq-email">이메일 (선택)</label>',
+    '        <input class="iq-input" id="iq-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="이메일 (선택)" maxlength="80">',
+    '        <span class="iq-err">이메일 주소를 정확히 입력해 주세요.</span>',
+    '      </div>',
     '      <div class="iq-field" data-field="name">',
     '        <label class="iq-sr" for="iq-name">성함 또는 회사명</label>',
     '        <input class="iq-input" id="iq-name" name="name" type="text" autocomplete="name" placeholder="성함 또는 회사명" maxlength="40">',
     '        <span class="iq-err">성함 또는 회사명을 입력해 주세요.</span>',
+    '      </div>',
+    '      <fieldset class="iq-group" data-field="interest">',
+    '        <legend>관심 영역 <span>(여러 개 선택 가능)</span></legend>',
+    '        <div class="iq-opts">' + INTERESTS.map(function (v) { return '<label class="iq-opt"><input type="checkbox" name="interest" value="' + v + '"><span>' + v + '</span></label>'; }).join('') + '</div>',
+    '        <span class="iq-err">관심 영역을 하나 이상 선택해 주세요.</span>',
+    '      </fieldset>',
+    '      <div class="iq-field" data-field="message">',
+    '        <label class="iq-sr" for="iq-message">문의사항 (선택)</label>',
+    '        <textarea class="iq-input" id="iq-message" name="message" rows="3" maxlength="1000" placeholder="문의사항 (선택)"></textarea>',
     '      </div>',
     '      <div class="iq-agree" data-field="agree">',
     '        <label class="iq-check"><input type="checkbox" id="iq-agree" name="agree"><span><b>필수</b> 필수 항목에 모두 동의합니다.</span></label>',
@@ -109,7 +139,7 @@
     '    <div class="iq-terms">',
     '      <p>(주)미디어캡슐은 문의 상담을 위해 아래와 같이 개인정보를 수집·이용합니다.</p>',
     '      <dl>',
-    '        <dt>수집 항목</dt><dd>휴대폰 번호, 성함 또는 회사명</dd>',
+    '        <dt>수집 항목</dt><dd id="iq-items">휴대폰 번호, 성함 또는 회사명</dd>',
     '        <dt>이용 목적</dt><dd>문의 내용 확인, 상담 연락, 창업·설치 안내</dd>',
     '        <dt>보유 기간</dt><dd>문의 접수일로부터 1년 보관 후 지체 없이 파기 (관계 법령에 따라 보존이 필요한 경우 해당 기간까지 보관)</dd>',
     '      </dl>',
@@ -138,7 +168,7 @@
     '</div>'
   ].join('\n');
 
-  var modal, box, form, phone, name, agree, submitBtn, failMsg;
+  var modal, box, form, phone, email, name, interests, message, agree, submitBtn, failMsg;
   var state = { type: 'business', about: '', standalone: false, prevFocus: null };
 
   function $(sel, root) { return (root || modal).querySelector(sel); }
@@ -156,6 +186,7 @@
     document.body.appendChild(modal);
 
     box = $('.iq-box'); form = $('#iq-form'); phone = $('#iq-phone'); name = $('#iq-name');
+    email = $('#iq-email'); message = $('#iq-message'); interests = form.querySelectorAll('input[name="interest"]');
     agree = $('#iq-agree'); submitBtn = $('#iq-submit'); failMsg = $('#iq-fail');
     if (!FORM.action) $('#iq-note').hidden = false;
 
@@ -170,7 +201,7 @@
     modal.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.preventDefault(); close(); return; }
       if (e.key !== 'Tab') return;
-      var items = box.querySelectorAll('button:not([disabled]),input:not([disabled]),[tabindex="0"]');
+      var items = box.querySelectorAll('button:not([disabled]),input:not([disabled]),textarea:not([disabled]),a[href],[tabindex="0"]');
       var list = [];
       for (var i = 0; i < items.length; i++) if (items[i].offsetParent !== null) list.push(items[i]);
       if (!list.length) return;
@@ -181,6 +212,9 @@
 
     phone.addEventListener('input', function () { phone.value = formatPhone(phone.value); clearBad('phone'); syncLink(); });
     name.addEventListener('input', function () { clearBad('name'); syncLink(); });
+    email.addEventListener('input', function () { clearBad('email'); syncLink(); });
+    message.addEventListener('input', syncLink);
+    for (var k = 0; k < interests.length; k++) interests[k].addEventListener('change', function () { clearBad('interest'); syncLink(); });
     agree.addEventListener('change', function () { clearBad('agree'); syncLink(); });
     form.addEventListener('submit', onSubmit);
 
@@ -203,13 +237,21 @@
 
   var submitLink = null;
 
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function phoneOk() { var d = phone.value.replace(/\D/g, ''); return d.length >= 9 && d.length <= 11 && d.charAt(0) === '0'; }
+  function emailOk() { var v = email.value.trim(); return v === '' || EMAIL_RE.test(v); }   /* 선택 항목: 비워도 되고, 적었으면 형식 확인 */
+  function picked() { var out = []; for (var i = 0; i < interests.length; i++) if (interests[i].checked) out.push(interests[i].value); return out; }
+
   function validate() {
-    var digits = phone.value.replace(/\D/g, '');
-    var badPhone = setBad('phone', !(digits.length >= 9 && digits.length <= 11 && digits.charAt(0) === '0'));
+    var badPhone = setBad('phone', !phoneOk());
+    var badEmail = setBad('email', !emailOk());
     var badName = setBad('name', name.value.trim() === '');
+    var badInterest = setBad('interest', !picked().length);
     var badAgree = setBad('agree', !agree.checked);
     if (badPhone) { phone.focus(); return false; }
+    if (badEmail) { email.focus(); return false; }
     if (badName) { name.focus(); return false; }
+    if (badInterest) { interests[0].focus(); return false; }
     if (badAgree) { agree.focus(); return false; }
     return true;
   }
@@ -217,23 +259,38 @@
   function currentPayload() {
     return {
       phone: phone.value,
+      email: email.value.trim(),
       name: name.value.trim(),
+      interests: picked(),
+      message: message.value.replace(/^\s+|\s+$/g, ''),
       type: state.type === 'purchase' ? '구매 문의' : '창업 문의',
       about: state.about,
-      /* 설문지의 '문의 종류'는 정해진 값만 받을 수 있어, 어떤 머신의 가격 문의인지는 '문의 페이지' 칸 앞에 적습니다. */
+      /* 어떤 머신의 가격 문의인지는 '문의 페이지' 칸 앞에 적습니다. */
       page: (state.about ? '[' + state.about + ' 가격 문의] ' : '') + (document.title || '') + ' · ' + location.href.replace(/[?#].*$/, '')
     };
   }
 
+  /* 설문지(구글 시트)에 보낼 값. 이메일·관심 영역·문의사항은 설문지에 칸이 따로 없으면(FORM.fields 의 ID 가 비어 있으면)
+     '문의 페이지' 칸 앞에 함께 적습니다. short: 주소(링크)로 보낼 때는 문의사항을 300자까지만 */
+  function formData(d, short) {
+    var f = FORM.fields, extra = [], msg = d.message.replace(/\s*\n\s*/g, ' / ');
+    if (short && msg.length > 300) msg = msg.slice(0, 300) + '…';
+    var out = { phone: d.phone, name: d.name, type: d.type };
+    if (f.interest) out.interest = d.interests.join(', '); else extra.push('관심 영역: ' + d.interests.join(', '));
+    if (f.email) out.email = d.email; else if (d.email) extra.push('이메일: ' + d.email);
+    if (f.message) out.message = short ? msg : d.message; else if (msg) extra.push('문의사항: ' + msg);
+    out.page = (extra.length ? extra.join(' | ') + ' | 보낸 곳: ' : '') + d.page;
+    return out;
+  }
+
   function submitUrl() {
-    return FORM.action + '?' + encode(currentPayload()).toString() + '&submit=Submit';
+    return FORM.action + '?' + encode(formData(currentPayload(), true)).toString() + '&submit=Submit';
   }
 
   /* 링크 주소를 입력값에 맞춰 항상 최신으로 유지 (값이 유효할 때만 실제 주소) */
   function syncLink() {
     if (!submitLink) return;
-    var digits = phone.value.replace(/\D/g, '');
-    var ok = digits.length >= 9 && digits.length <= 11 && digits.charAt(0) === '0' && name.value.trim() !== '' && agree.checked;
+    var ok = phoneOk() && emailOk() && name.value.trim() !== '' && picked().length > 0 && agree.checked;
     submitLink.href = ok ? submitUrl() : '#';
   }
 
@@ -261,6 +318,8 @@
       var en = state.standalone && document.documentElement.lang === 'en';
       var terms = modal.querySelectorAll('.iq-terms');
       for (var j = 0; j < terms.length; j++) terms[j].hidden = (terms[j].getAttribute('data-lang') === 'en') !== en;
+      /* 환불 문의 페이지에서 따로 여는 동의 창(standalone)은 예전 문구 그대로, 문의 창에서는 실제로 받는 항목을 모두 적음 */
+      $('#iq-items').textContent = state.standalone ? '휴대폰 번호, 성함 또는 회사명' : '휴대폰 번호, 이메일, 성함 또는 회사명, 관심 영역, 문의 내용';
       $('#iq-consent-title').textContent = en ? 'Consent to Collection and Use of Personal Information' : '개인정보 수집·이용 동의';
       $('[data-view="consent"] .iq-submit').textContent = en ? 'OK' : '확인';
     }
@@ -279,10 +338,17 @@
     h.appendChild(em);
   }
 
+  /* 어디서 열었는지에 맞춰 관심 영역을 미리 하나 골라 둠 (머신 가격·구매 문의 → 캡슐머신 구매, 카탈로그의 도매 문의 → 캡슐토이 구매). 고객이 바꿀 수 있음 */
+  function presetInterest() {
+    var v = state.about ? '캡슐머신 구매' : state.type !== 'purchase' ? '' : /catalog/.test(location.pathname) ? '캡슐토이 구매' : /machines/.test(location.pathname) ? '캡슐머신 구매' : '';
+    for (var i = 0; i < interests.length; i++) if (v && interests[i].value === v && !interests[i].checked) { interests[i].checked = true; clearBad('interest'); }
+  }
+
   function open(type, view, about) {
     state.type = type || 'business';
     state.about = about || '';
     setTitle();
+    if (view !== 'consent') presetInterest();
     state.standalone = view === 'consent';
     state.prevFocus = document.activeElement;
     failMsg.classList.remove('show');
@@ -334,7 +400,7 @@
   /* 구글 설문지에 저장 */
   function sendForm(data) {
     if (!FORM.action) return Promise.resolve(false);
-    return fetch(FORM.action, { method: 'POST', mode: 'no-cors', body: encode(data) })
+    return fetch(FORM.action, { method: 'POST', mode: 'no-cors', body: encode(formData(data)) })
       .then(function () { return true; }, function () { return false; });
   }
 
@@ -351,9 +417,13 @@
     body['문의 종류'] = data.about ? '가격 문의' : data.type;
     if (data.about) body['문의한 머신'] = data.about;
     body['휴대폰 번호'] = data.phone;
+    body['이메일'] = data.email || '(입력 안 함)';
     body['성함 또는 회사명'] = data.name;
+    body['관심 영역'] = data.interests.join(', ');
+    body['문의사항'] = data.message || '(입력 안 함)';
     body['보낸 페이지'] = data.page;
     body['접수 시각'] = when;
+    if (data.email) body.replyto = data.email;   /* 메일에서 '답장'을 누르면 고객 이메일로 바로 가도록 */
     return fetch(MAIL.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
