@@ -558,8 +558,9 @@ html:not(.js) .toy-tabs,html:not(.js) .toy-sub,html:not(.js) .toy-count{display:
   function any(){ return true; }
   var CHAR=[['sanrio','산리오'],['pokemon','포켓몬'],['kimetsu','귀멸의 칼날'],['haikyu','하이큐'],['jujutsu','주술회전'],['anime','일본애니'],['disney','디즈니'],['tomjerry','톰과 제리'],['minions','미니언즈'],['harrypotter','해리포터'],['tomica','토미카'],['kirby','별의 커비'],['moomin','무민'],['opanchu','빤쮸토끼'],['animal','동물']]
     .map(function(c){ return [c[0],c[1],by('cat',c[1])]; });
-  var BRAND=[['tarts','타카라토미아츠'],['standstones','스탠드스톤즈'],['bushiroad','부시로드'],['kitanclub','키탄클럽'],['pandanoana','판다노아나'],['mediacapsule','미디어캡슐']]
-    .map(function(c){ return [c[0],c[1],by('brand',c[1])]; }).concat([['etc','기타',function(p){ return !p.brand||p.brand==='기타'; }]]);
+  // 브랜드의 셋째 값: 상품 자료에 적힌 이름이 화면 이름과 다를 때만 적음 (자체 상품은 자료에 '미디어캡슐', 화면에는 'M-Capsule')
+  var BRAND=[['tarts','타카라토미아츠'],['standstones','스탠드스톤즈'],['bushiroad','부시로드'],['kitanclub','키탄클럽'],['pandanoana','판다노아나'],['mediacapsule','M-Capsule','미디어캡슐']]
+    .map(function(c){ return [c[0],c[1],by('brand',c[2]||c[1])]; }).concat([['etc','기타',function(p){ return !p.brand||p.brand==='기타'; }]]);
   // 신상품: 가장 최근 등록일이 속한 달부터 거꾸로 3개 달 (상품을 추가하면 저절로 바뀜)
   var MONTHS=[]; ALL.map(function(p){ return (p.date||'').slice(0,7); }).sort().reverse().forEach(function(m){ if(m&&MONTHS.indexOf(m)<0&&MONTHS.length<3) MONTHS.push(m); });
   function isNew(p){ return MONTHS.indexOf((p.date||'').slice(0,7))>=0; }
