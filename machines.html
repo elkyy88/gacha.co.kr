@@ -393,21 +393,13 @@ main .cta-band h2,main .cta-band .lead{color:var(--brand-ink)}
 main .cta-band .eyebrow{color:var(--accent-deep)}
 main .cta-band .btn-outline{color:var(--brand-ink);border-color:var(--brand-ink)}
 main .cta-band .btn-outline:hover{background:rgba(20,33,61,.07)}
-/* 2차 메뉴: 캡슐머신 아래의 두 페이지(캡슐머신 종류 · 캡슐머신 설치매장)를 오가는 줄. 위쪽 메뉴 바로 아래, 남색 띠 위에 놓인다.
-   stores.html 에도 같은 규칙이 있음 — 고칠 때 두 곳을 같이 고칠 것. */
-.subnav{background:var(--surface)}
-.subnav ul{list-style:none;margin:0;padding:0;display:flex;gap:30px}
-.subnav a{position:relative;display:flex;align-items:center;min-height:48px;text-decoration:none;font-size:15px;font-weight:600;color:var(--brand-ink);white-space:nowrap}
-.subnav a[aria-current="page"]{font-weight:800}
-.subnav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
-.subnav a:not([aria-current="page"]):hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--line)}
-.subnav a:focus-visible{outline-offset:-3px}
-.nav a[aria-current="true"]{background:var(--tint);color:var(--brand-ink)}
-@media (max-width:860px){
-  .subnav ul{display:grid;grid-template-columns:1fr 1fr;gap:0}
-  .subnav a{justify-content:center;min-height:48px;font-size:15px}
-  .subnav a[aria-current="page"]::after,.subnav a:not([aria-current="page"]):hover::after{left:16%;right:16%}
-  .nav a[aria-current="true"]{box-shadow:0 0 0 2px var(--brand-ink) inset}
+/* 머리글의 버튼 두 개(구매 문의하기 · 캡슐머신 설치 매장)가 휴대폰에서도 한 줄에 나란히 놓이도록 조금 작게 */
+@media (max-width:640px){
+  .page-hero .actions{gap:8px}
+  .page-hero .actions .btn{padding:12px 16px;font-size:14px;min-height:44px}
+}
+@media (max-width:340px){
+  .page-hero .actions .btn{padding:12px;font-size:13px}
 }
 </style>
 </head>
@@ -458,16 +450,6 @@ main .cta-band .btn-outline:hover{background:rgba(20,33,61,.07)}
   </div>
 </header>
 
-<!-- 2차 메뉴: 캡슐머신을 누르면 위쪽 메뉴 아래에 나오는 줄 (stores.html 에도 같은 줄이 있음) -->
-<nav class="subnav" aria-label="캡슐머신 하위 메뉴">
-  <div class="wrap">
-    <ul>
-      <li><a href="machines.html" aria-current="page">캡슐머신 종류</a></li>
-      <li><a href="stores.html">캡슐머신 설치매장</a></li>
-    </ul>
-  </div>
-</nav>
-
 <main>
   <section class="page-hero">
     <div class="wrap">
@@ -477,6 +459,7 @@ main .cta-band .btn-outline:hover{background:rgba(20,33,61,.07)}
       <p>카드, 토큰, 동전. 공간과 손님에 맞는 결제 방식의 가챠머신(캡슐 자판기)을 고를 수 있습니다.</p>
       <div class="actions">
         <a class="btn btn-primary" href="business.html#contact">구매 문의하기</a>
+        <a class="btn btn-ghost" href="stores.html">캡슐머신 설치 매장</a>
       </div>
       </div>
       <svg class="caps" viewBox="0 0 230 190" aria-hidden="true">
